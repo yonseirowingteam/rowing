@@ -63,8 +63,9 @@
         .gallery-item img, .photo-grid-item img { width: 100%; border-radius: 8px; display: block; margin-top: 10px; cursor: pointer; transition: 0.3s; }
         .gallery-item img:hover, .photo-grid-item img:hover { opacity: 0.8; }
         
-        /* 💡 다중 사진(2장 이상) 갤러리 그리드 */
+        /* 💡 다중 사진(2장 / 3장 이상) 갤러리 그리드 */
         .gallery-multi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .gallery-multi-grid.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .gallery-multi-grid img { margin-top: 0; }
         
         .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
@@ -312,10 +313,12 @@
         let urls = [];
         let parts = String(text).split(/[\s,]+/);
         parts.forEach(part => {
-            let match = part.match(/id=([a-zA-Z0-9_-]+)/) || part.match(/\/d\/([a-zA-Z0-9_-]+)/);
-            if (match) {
-                let url = `https://lh3.googleusercontent.com/d/${match[1]}`;
-                if (!urls.includes(url)) urls.push(url);
+            if (part.includes('drive.google.com') || part.includes('docs.google.com') || part.includes('googleusercontent.com')) {
+                let match = part.match(/id=([a-zA-Z0-9_-]+)/) || part.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                if (match) {
+                    let url = `https://lh3.googleusercontent.com/d/${match[1]}`;
+                    if (!urls.includes(url)) urls.push(url);
+                }
             }
         });
         return urls;
@@ -358,8 +361,7 @@
             for (let i = 1; i < results.data.length; i++) {
                 let row = results.data[i];
                 let rawDate = row[0] || ''; let rawName = row[1] || ''; let rawDist = row[2] || '0';
-                let rawType = row[3] || ''; let rawPhoto = row[4] || '';
-                let rawMemo = row.length > 6 ? (row[6] || '') : (row.length === 6 ? row[5] || '' : '');
+                let rawType = row[3] || '';
 
                 if (rawName.trim() !== '' && rawDate.trim() !== '') {
                     let cleanName = rawName.replace(/\s/g, '');
@@ -369,13 +371,22 @@
                     let isErgoStr = (rawType.includes('러닝') || rawType.includes('달리기') || rawType.includes('자전거') || rawType.includes('사이클') || rawType.includes('헬스')) ? false : true;
                     let ergoDist = isErgoStr ? dist : 0;
 
-                    // 💡 사진 링크 모두 추출 (row[4]의 다중 링크 + 혹시 row[5]에 추가 사진 열이 있는 경우까지 모두 지원)
-                    let photos = extractDriveUrls(rawPhoto);
-                    if (row.length > 6 && row[5] && String(row[5]).includes('drive.google.com')) {
-                        extractDriveUrls(row[5]).forEach(u => {
-                            if (!photos.includes(u)) photos.push(u);
-                        });
+                    // 💡 5번째 열(row[4]) 이후 모든 열에서 사진 링크(3장 이상 포함)와 메모 자동 분리
+                    let photos = [];
+                    let memoParts = [];
+                    for (let c = 4; c < row.length; c++) {
+                        let cell = (row[c] || '').trim();
+                        if (!cell) continue;
+                        let foundUrls = extractDriveUrls(cell);
+                        if (foundUrls.length > 0) {
+                            foundUrls.forEach(u => {
+                                if (!photos.includes(u)) photos.push(u);
+                            });
+                        } else {
+                            memoParts.push(cell);
+                        }
                     }
+                    let rawMemo = memoParts.join(' ');
 
                     // 💡 구글폼 제출 1개당 훈련 1회만 인정 (동일 타임스탬프·동일 이름의 중복 행은 1건으로 병합하고 사진만 합침)
                     let submissionKey = `${cleanName}__${rawDate.trim()}`;
@@ -764,7 +775,7 @@
         });
         document.querySelector('#my-table tbody').innerHTML = tb;
 
-        // 💡 내 인증 사진 모아보기: 2장 이상 올라온 경우 모두 표시
+        // 💡 내 인증 사진 모아보기: 2장, 3장 이상 올라온 경우 모두 표시
         let myP = myD.filter(r => r.photos && r.photos.length > 0);
         let phtml = myP.length ? '' : '<div style="color:var(--text-muted); font-size:0.9rem;">등록된 사진이 없습니다.</div>';
         myP.forEach(r => {
@@ -778,13 +789,15 @@
     }
 
     function renderGallery() {
-        // 💡 전체 훈련 갤러리: 2장 이상인 경우 나란히(2열) 표시
+        // 💡 전체 훈련 갤러리: 2장은 2열, 3장 이상은 3열로 표시
         let pData = curData.filter(r => r.photos && r.photos.length > 0).sort((a,b) => b.dateObj - a.dateObj || b.idx - a.idx);
         let html = pData.length ? '' : '<div style="color:var(--text-muted); font-size:0.9rem;">아직 사진이 없습니다.</div>';
         pData.slice(0, 10).forEach(r => {
             let mHtml = r.memo ? `<div class="gallery-memo">💬 ${r.memo}</div>` : '';
             let imgsHtml = '';
-            if (r.photos.length > 1) {
+            if (r.photos.length >= 3) {
+                imgsHtml = `<div class="gallery-multi-grid cols-3">` + r.photos.map(url => `<img src="${url}" onclick="openModal(this.src)">`).join('') + `</div>`;
+            } else if (r.photos.length === 2) {
                 imgsHtml = `<div class="gallery-multi-grid">` + r.photos.map(url => `<img src="${url}" onclick="openModal(this.src)">`).join('') + `</div>`;
             } else {
                 imgsHtml = `<img src="${r.photos[0]}" onclick="openModal(this.src)">`;
