@@ -19,6 +19,7 @@
             --card-bg: #f0f2f6;
             --font: 'Pretendard', -apple-system, sans-serif;
         }
+        html { scroll-behavior: smooth; }
         body { font-family: var(--font); color: var(--text-main); background-color: var(--bg); margin: 0; padding: 20px 10px; line-height: 1.6; }
         .container { max-width: 700px; margin: 0 auto; }
         h1 { text-align: center; margin: 0 0 5px 0; font-size: 2rem; color: var(--text-main); }
@@ -63,14 +64,15 @@
         .gallery-item img, .photo-grid-item img { width: 100%; border-radius: 8px; display: block; margin-top: 10px; cursor: pointer; transition: 0.3s; }
         .gallery-item img:hover, .photo-grid-item img:hover { opacity: 0.8; }
         
-        /* 💡 다중 사진(2장 이상) 갤러리 그리드 */
+        /* 다중 사진(2장 / 3장 이상) 갤러리 그리드 */
         .gallery-multi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .gallery-multi-grid.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .gallery-multi-grid img { margin-top: 0; }
         
         .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         .photo-grid-caption { font-size: 0.8rem; text-align: center; color: var(--text-muted); margin-top: 5px; }
 
-        /* 💡 11/12월 시상대 CSS */
+        /* 11/12월 시상대 CSS */
         .podium-wrap { display: flex; align-items: flex-end; justify-content: center; height: 190px; margin: 20px 0 40px 0; gap: 8px; }
         .podium-box { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; border-radius: 12px 12px 0 0; color: white; padding-top: 10px; font-weight: bold; position: relative; box-shadow: 0 -4px 10px rgba(0,0,0,0.1); }
         .podium-1 { width: 34%; height: 100%; background: linear-gradient(135deg, #fbc2eb, #a6c1ee); z-index: 3; }
@@ -81,18 +83,18 @@
         .podium-name { margin-top: 8px; font-size: 1.1rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.4); }
         .podium-score { font-size: 0.85rem; margin-top: 5px; font-weight: normal; }
 
-        /* 💡 공통 레이싱 래퍼 CSS */
+        /* 공통 레이싱 래퍼 CSS */
         .race-row { display: flex; align-items: center; margin-bottom: 15px; }
         .race-name { width: 75px; font-size: 0.9rem; font-weight: 600; text-align: right; margin-right: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-main); }
         .race-score { width: 100px; font-size: 0.8rem; text-align: left; margin-left: 20px; color: var(--text-muted); line-height: 1.2; }
         .race-score b { color: var(--text-main); font-size: 0.9rem; }
         
-        /* 💡 11월 1차 전용 레이싱 CSS (기존) */
+        /* 11월 1차 전용 레이싱 CSS */
         .race-track-wrapper { flex: 1; background: var(--border); border-radius: 20px; height: 26px; position: relative; }
         .race-fill.blue-grad { background: linear-gradient(90deg, #1a365d, #2b6cb0); height: 100%; border-radius: 20px; position: relative; transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); min-width: 5%; }
         .race-boat { position: absolute; right: -16px; top: -3px; font-size: 22px; line-height: 26px; filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.3)); }
 
-        /* 🔥 [아이디어 1,2,3 적용] 11월 2차(시즌4) 전용 PM5 스타일 레이싱 트랙 */
+        /* 11월 2차(시즌4) 전용 PM5 스타일 레이싱 트랙 */
         .pm5-track { 
             display: grid; 
             grid-template-columns: repeat(14, 1fr); 
@@ -104,49 +106,14 @@
             border-radius: 4px; 
             box-shadow: inset 1px 1px 3px rgba(0,0,0,0.1);
         }
-        .pm5-block { 
-            height: 100%; 
-            background: transparent; 
-            border-radius: 2px; 
-            transition: background-color 0.5s ease;
-        }
-        /* 기본 블록 (1~10) - 딥 오션 블루 */
+        .pm5-block { height: 100%; background: transparent; border-radius: 2px; transition: background-color 0.5s ease; }
         .pm5-block.blue { background: linear-gradient(180deg, #2b6cb0, #1a365d); box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
-        /* 오버드라이브 블록 (11~14) - 황금/불꽃 */
         .pm5-block.fire { background: linear-gradient(180deg, #f6d365, #ff5858); box-shadow: 0 0 6px rgba(255,88,88,0.8); }
-        
-        .pm5-finish {
-            position: absolute;
-            left: calc((100% / 14) * 10);
-            top: -16px;
-            font-size: 1.4rem;
-            transform: translateX(-50%);
-            z-index: 5;
-            filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.3));
-        }
-        .pm5-finish-line {
-            position: absolute;
-            left: calc((100% / 14) * 10);
-            top: -3px;
-            bottom: -3px;
-            width: 3px;
-            background: rgba(255, 215, 0, 0.9);
-            box-shadow: 0 0 5px rgba(255, 215, 0, 0.8);
-            z-index: 4;
-            border-radius: 2px;
-        }
+        .pm5-finish { position: absolute; left: calc((100% / 14) * 10); top: -16px; font-size: 1.4rem; transform: translateX(-50%); z-index: 5; filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.3)); }
+        .pm5-finish-line { position: absolute; left: calc((100% / 14) * 10); top: -3px; bottom: -3px; width: 3px; background: rgba(255, 215, 0, 0.9); box-shadow: 0 0 5px rgba(255, 215, 0, 0.8); z-index: 4; border-radius: 2px; }
+        .pm5-boat { position: absolute; top: -6px; font-size: 20px; z-index: 10; transition: left 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); transform: translateX(-50%); filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.4)); }
 
-        .pm5-boat {
-            position: absolute;
-            top: -6px;
-            font-size: 20px;
-            z-index: 10;
-            transition: left 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-            transform: translateX(-50%);
-            filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.4));
-        }
-
-        /* 💡 11/12월 전용 내 기록실 출석부(스탬프) UI CSS */
+        /* 11/12월 전용 내 기록실 출석부(스탬프) UI CSS */
         .stamp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-bottom: 20px; }
         .stamp-box { 
             aspect-ratio: 1; border: 2px dashed var(--border); border-radius: 10px; 
@@ -158,12 +125,137 @@
             animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
         }
         @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-        
+
+        /* 🏅 총결산 전용 UI CSS */
+        .summary-banner {
+            background: linear-gradient(135deg, #1a365d, #2b6cb0);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .summary-banner-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .summary-stat-val { font-size: 1.4rem; font-weight: 700; }
+        .summary-stat-lbl { font-size: 0.8rem; opacity: 0.85; }
+        .summary-sub { font-size: 0.85rem; margin-top: 12px; background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 20px; display: inline-block; }
+
+        .month-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .month-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 12px 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+        .month-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .month-card-title { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
+        .month-card-cnt { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin: 2px 0; }
+        .month-card-dist { font-size: 0.75rem; color: var(--text-muted); }
+
+        .quick-nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(4px);
+            padding: 10px 0;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            z-index: 50;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 15px;
+        }
+        .quick-btn {
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .quick-btn:hover, .quick-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .test-record-box {
+            background: #fff8f0;
+            border: 1px solid #ffd8a8;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+        .test-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 4px;
+        }
+        .photo-mini-btn {
+            padding: 3px 8px;
+            font-size: 0.75rem;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+        .photo-mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+        .month-divider-header {
+            background: var(--card-bg);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin: 20px 0 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            scroll-margin-top: 60px;
+        }
+        .load-more-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .load-more-btn:hover { background: #e2e6ee; }
+
         /* 모바일 환경 최적화 */
         @media (max-width: 450px) { 
             .stamp-grid { gap: 5px; } 
             .stamp-box { font-size: 0.8rem; border-radius: 6px; border-width: 1.5px; }
             .stamp-box.stamped { border-width: 1.5px; }
+            .month-summary-grid { grid-template-columns: repeat(2, 1fr); }
+            .summary-stat-val { font-size: 1.15rem; }
         }
 
         .modal { display: none; position: fixed; z-index: 1000; padding-top: 60px; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); backdrop-filter: blur(5px); }
@@ -186,7 +278,8 @@
 
     <div id="app" style="display: none;">
         <select id="season-select" onchange="loadSeason()">
-            <option value="12">🏆 11월 2차 (시즌4 - 진행중)</option>
+            <option value="0">🏅 2학기 총결산 (전체 기록 모아보기)</option>
+            <option value="12">🏆 11월 2차 (시즌4 - 종료)</option>
             <option value="11">🏆 11월 1차 (시즌3 - 종료)</option>
             <option value="10">🏆 10월 (시즌2 - 종료)</option>
             <option value="9">🏆 9월 (시즌1 - 종료)</option>
@@ -204,6 +297,16 @@
             <h3 style="margin-top:0;">🔥 <span class="month-txt"></span> 명예의 전당</h3>
             <div id="rule-caption" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;"></div>
             
+            <div id="rank-summary" style="display: none;">
+                <div id="team-summary-banner"></div>
+                <h4 style="margin-bottom: 10px;">🔥 최다 인증 횟수 (Top 3)</h4>
+                <div id="sum-top-count" class="rank-board"></div>
+                <h4 style="margin-bottom: 10px;">📅 최다 출석 일수 (Top 3)</h4>
+                <div id="sum-top-days" class="rank-board"></div>
+                <h4 style="margin-bottom: 10px;">🚣 2학기 에르고 누적 거리 (Top 5)</h4>
+                <div id="sum-top-dist"></div>
+            </div>
+
             <div id="rank-standard" style="display: none;">
                 <h4 style="margin-bottom: 10px;">🎟️ 추첨권 획득 순위</h4>
                 <div id="rank-tickets" class="rank-board"></div>
@@ -268,13 +371,34 @@
                     <div class="stamp-grid" id="stamp-grid-container"></div>
                 </div>
 
-                <h4 style="margin-top: 30px; margin-bottom: 10px;">📝 최근 인증 내역</h4>
-                <div style="overflow-x: auto;">
+                <!-- 🏅 총결산 전용: 월별 요약 + 1k/2k 측정 기록 + 빠른 이동 -->
+                <div id="summary-mypage-extra" style="display: none;">
+                    <h4 style="margin-bottom: 10px;">📅 월별 운동 요약 (클릭 시 이동)</h4>
+                    <div id="my-month-cards" class="month-summary-grid"></div>
+
+                    <div id="my-test-section" style="display: none;">
+                        <h4 style="margin-bottom: 10px;">⏱️ 1k / 2k 측정 기록</h4>
+                        <div class="test-record-box">
+                            <div style="overflow-x: auto;">
+                                <table id="my-test-table" style="margin-bottom: 0;">
+                                    <thead><tr><th>날짜</th><th>종목</th><th>거리</th><th>메모</th><th>사진</th></tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 30px; margin-bottom: 10px;" id="my-log-title">📝 최근 인증 내역</h4>
+                <div id="my-month-quick-nav" class="quick-nav" style="display: none;"></div>
+                
+                <div id="my-table-standard" style="overflow-x: auto;">
                     <table id="my-table">
                         <thead><tr><th>날짜</th><th>운동종류</th><th>내용(거리)</th><th>메모</th></tr></thead>
                         <tbody></tbody>
                     </table>
                 </div>
+                <div id="my-table-monthly" style="display: none;"></div>
 
                 <h4 style="margin-top: 30px; margin-bottom: 15px;">📸 내 인증 사진 모아보기</h4>
                 <div id="my-gallery" class="photo-grid"></div>
@@ -283,8 +407,10 @@
 
         <div id="tab-gallery" class="tab-content">
             <h3 style="margin-top:0;">📸 <span class="month-txt"></span> 훈련 갤러리</h3>
-            <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">부원들의 뜨거운 땀방울을 확인하세요!</div>
+            <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">부원들의 뜨거운 땀방울을 확인하세요!</div>
+            <div id="gallery-month-filter" class="quick-nav" style="display: none;"></div>
             <div id="global-gallery"></div>
+            <button id="gallery-load-more" class="load-more-btn" style="display: none;" onclick="loadMoreGallery()">사진 더보기</button>
         </div>
     </div>
 </div>
@@ -301,24 +427,43 @@
     let allData = [];
     let curData = [];
     let ticketStats = [];
-    let currentMonth = 12;
+    let currentMonth = 0; // 0: 2학기 총결산
+    let galleryFilterMonth = 'all';
+    let galleryLimit = 10;
 
     function openModal(src) { document.getElementById('image-modal').style.display = "block"; document.getElementById('expanded-img').src = src; }
     function closeModal() { document.getElementById('image-modal').style.display = "none"; }
 
-    // 💡 한 셀에 쉼표/공백으로 여러 장의 구글 드라이브 링크가 들어와도 모두 배열로 추출
     function extractDriveUrls(text) {
         if (!text) return [];
         let urls = [];
         let parts = String(text).split(/[\s,]+/);
         parts.forEach(part => {
-            let match = part.match(/id=([a-zA-Z0-9_-]+)/) || part.match(/\/d\/([a-zA-Z0-9_-]+)/);
-            if (match) {
-                let url = `https://lh3.googleusercontent.com/d/${match[1]}`;
-                if (!urls.includes(url)) urls.push(url);
+            if (part.includes('drive.google.com') || part.includes('docs.google.com') || part.includes('googleusercontent.com')) {
+                let match = part.match(/id=([a-zA-Z0-9_-]+)/) || part.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                if (match) {
+                    let url = `https://lh3.googleusercontent.com/d/${match[1]}`;
+                    if (!urls.includes(url)) urls.push(url);
+                }
             }
         });
         return urls;
+    }
+
+    // 💡 1k / 2k 측정 기록 자동 판별 함수
+    function isTestRecord(r) {
+        let combined = `${r.type} ${r.memo}`.toLowerCase();
+        if (combined.includes('인터벌') || combined.includes('interval')) return false;
+        if (/1k|2k|측정|테스트|test|tt\b/i.test(combined)) return true;
+        if (r.isErgo && (r.dist === 1000 || r.dist === 2000)) return true;
+        return false;
+    }
+
+    function scrollToMonth(monthNum) {
+        let target = document.getElementById(`my-month-sec-${monthNum}`);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     }
 
     function parseDate(str) {
@@ -354,33 +499,54 @@
         download: true, header: false, skipEmptyLines: true,
         complete: function(results) {
             allData = [];
+            let submissionMap = {};
             for (let i = 1; i < results.data.length; i++) {
                 let row = results.data[i];
                 let rawDate = row[0] || ''; let rawName = row[1] || ''; let rawDist = row[2] || '0';
-                let rawType = row[3] || ''; let rawPhoto = row[4] || '';
-                let rawMemo = row.length > 6 ? (row[6] || '') : (row.length === 6 ? row[5] || '' : '');
+                let rawType = row[3] || '';
 
                 if (rawName.trim() !== '' && rawDate.trim() !== '') {
+                    let cleanName = rawName.replace(/\s/g, '');
                     let dObj = parseDate(rawDate);
                     let dist = parseInt(String(rawDist).replace(/,/g, '')) || 0;
                     
                     let isErgoStr = (rawType.includes('러닝') || rawType.includes('달리기') || rawType.includes('자전거') || rawType.includes('사이클') || rawType.includes('헬스')) ? false : true;
                     let ergoDist = isErgoStr ? dist : 0;
 
-                    // 💡 사진 링크 모두 추출 (row[4]의 다중 링크 + 혹시 row[5]에 추가 사진 열이 있는 경우까지 모두 지원)
-                    let photos = extractDriveUrls(rawPhoto);
-                    if (row.length > 6 && row[5] && String(row[5]).includes('drive.google.com')) {
-                        extractDriveUrls(row[5]).forEach(u => {
-                            if (!photos.includes(u)) photos.push(u);
+                    let photos = [];
+                    let memoParts = [];
+                    for (let c = 4; c < row.length; c++) {
+                        let cell = (row[c] || '').trim();
+                        if (!cell) continue;
+                        let foundUrls = extractDriveUrls(cell);
+                        if (foundUrls.length > 0) {
+                            foundUrls.forEach(u => {
+                                if (!photos.includes(u)) photos.push(u);
+                            });
+                        } else {
+                            memoParts.push(cell);
+                        }
+                    }
+                    let rawMemo = memoParts.join(' ');
+
+                    let submissionKey = `${cleanName}__${rawDate.trim()}`;
+                    if (submissionMap[submissionKey]) {
+                        let existing = submissionMap[submissionKey];
+                        photos.forEach(u => {
+                            if (!existing.photos.includes(u)) existing.photos.push(u);
                         });
+                        if (!existing.photo && existing.photos.length > 0) existing.photo = existing.photos[0];
+                        if (!existing.memo && rawMemo) existing.memo = rawMemo;
+                        continue;
                     }
 
                     let dataObj = {
                         idx: i, dateObj: dObj, month: (dObj && !isNaN(dObj.getTime())) ? dObj.getMonth() + 1 : 0,
                         dateStr: formatDateTime(dObj), dateOnly: dObj ? `${dObj.getFullYear()}-${dObj.getMonth()+1}-${dObj.getDate()}` : '0-0-0',
-                        name: rawName.replace(/\s/g, ''), type: rawType, dist: dist, ergoDist: ergoDist,
+                        name: cleanName, type: rawType, dist: dist, ergoDist: ergoDist,
                         isErgo: isErgoStr, photos: photos, photo: photos[0] || null, memo: rawMemo
                     };
+                    submissionMap[submissionKey] = dataObj;
                     allData.push(dataObj);
                 }
             }
@@ -394,7 +560,8 @@
     function loadSeason() {
         currentMonth = parseInt(document.getElementById('season-select').value);
         let monthText = "";
-        if (currentMonth === 9) monthText = "9월";
+        if (currentMonth === 0) monthText = "2학기 총결산";
+        else if (currentMonth === 9) monthText = "9월";
         else if (currentMonth === 10) monthText = "10월";
         else if (currentMonth === 11) monthText = "11월 1차";
         else if (currentMonth === 12) monthText = "11월 2차";
@@ -403,7 +570,11 @@
         let infoBox = document.getElementById('season-info');
         let ruleBox = document.getElementById('rule-caption');
         
-        if (currentMonth === 9) {
+        if (currentMonth === 0) {
+            infoBox.innerHTML = "🏅 <b>2학기 운동인증 챌린지 총결산!</b> (9월 ~ 12월 전체 기록 및 월별 아카이브)";
+            ruleBox.innerHTML = "💡 2학기 동안 부원 모두가 함께 쌓아 올린 전체 훈련 기록입니다. (전원 포함 집계)";
+            curData = allData.filter(r => r.month >= 9 && r.month <= 12);
+        } else if (currentMonth === 9) {
             infoBox.innerHTML = "ℹ️ <b>9월 챌린지는 종료되었습니다.</b> (기존 부원 전용 / 러닝 미포함)";
             ruleBox.innerHTML = "💡 규칙: 인증 1회당 <b>1장</b> | 5만m 달성 <b>+3장</b>";
             curData = allData.filter(r => r.month === 9);
@@ -417,10 +588,8 @@
             ruleBox.innerHTML = "💡 규칙: 기간 내 최대 14회 (하루 1회만 인정) | 4명 이상 동점 시 에르고 횟수로 순위 결정";
             curData = allData.filter(r => r.month === 11 && r.dateObj.getDate() >= 4 && r.dateObj.getDate() <= 17); 
         } else if (currentMonth === 12) {
-            infoBox.innerHTML = "ℹ️ <b>11월 2차 챌린지 진행 중! (2학기 마지막)</b> (에르고만 인정 / 1등 5만 원 / 10회 달성 전원 3만 원)";
+            infoBox.innerHTML = "ℹ️ <b>11월 2차 챌린지는 종료되었습니다.</b> (에르고만 인정 / 1등 5만 원 / 10회 달성 전원 3만 원)";
             ruleBox.innerHTML = "💡 규칙: 11월 18일 ~ 12월 1일 | 하루 최대 2회 인정 | 에르고(로잉머신)만 인정";
-            
-            // 실제 기간 적용
             curData = allData.filter(r => {
                 let month = r.dateObj.getMonth() + 1;
                 let day = r.dateObj.getDate();
@@ -436,26 +605,40 @@
         [...new Set(curData.map(r => r.name))].sort().forEach(nm => { select.innerHTML += `<option value="${nm}">${nm}</option>`; });
         document.getElementById('mypage-content').style.display = 'none';
         
+        galleryFilterMonth = 'all';
+        galleryLimit = 10;
         renderGallery();
     }
 
     function calcStats() {
-        if (currentMonth === 11) {
+        if (currentMonth === 0) {
+            let map = {};
+            curData.forEach(r => {
+                if (!map[r.name]) map[r.name] = { name: r.name, count: 0, ergo: 0, daysSet: new Set() };
+                map[r.name].count++;
+                map[r.name].ergo += (r.month === 9 ? r.dist : r.ergoDist);
+                map[r.name].daysSet.add(r.dateOnly);
+            });
+            ticketStats = Object.values(map).map(s => ({
+                name: s.name,
+                total: s.count,
+                count: s.count,
+                ergo: s.ergo,
+                days: s.daysSet.size
+            }));
+        } else if (currentMonth === 11) {
             let userMap = {};
             curData.forEach(r => {
                 if(!userMap[r.name]) userMap[r.name] = {};
                 if(userMap[r.name][r.dateOnly] !== true) { userMap[r.name][r.dateOnly] = r.isErgo; }
             });
-            
-            ticketStats = Object.keys(userMap)
-                .map(name => {
-                    let days = userMap[name];
-                    let totalDays = Math.min(Object.keys(days).length, 14);
-                    let ergoDays = Object.values(days).filter(v => v).length;
-                    return { name: name, total: totalDays, ergo: ergoDays };
-                });
+            ticketStats = Object.keys(userMap).map(name => {
+                let days = userMap[name];
+                let totalDays = Math.min(Object.keys(days).length, 14);
+                let ergoDays = Object.values(days).filter(v => v).length;
+                return { name: name, total: totalDays, ergo: ergoDays };
+            });
             ticketStats.sort((a,b) => b.total - a.total || b.ergo - a.ergo);
-
         } else if (currentMonth === 12) {
             let userMap = {};
             curData.forEach(r => {
@@ -464,18 +647,13 @@
                     userMap[r.name][r.dateOnly] = (userMap[r.name][r.dateOnly] || 0) + 1;
                 }
             });
-            
-            ticketStats = Object.keys(userMap)
-                .map(name => {
-                    let days = userMap[name];
-                    let totalValidSessions = 0;
-                    for (let date in days) {
-                        totalValidSessions += Math.min(days[date], 2);
-                    }
-                    return { name: name, total: totalValidSessions, ergo: totalValidSessions };
-                });
+            ticketStats = Object.keys(userMap).map(name => {
+                let days = userMap[name];
+                let totalValidSessions = 0;
+                for (let date in days) totalValidSessions += Math.min(days[date], 2);
+                return { name: name, total: totalValidSessions, ergo: totalValidSessions };
+            });
             ticketStats.sort((a,b) => b.total - a.total);
-            
         } else {
             let map = {};
             curData.forEach(r => {
@@ -500,11 +678,59 @@
     }
 
     function renderRank() {
-        if (currentMonth === 11) {
-            document.getElementById('rank-standard').style.display = 'none';
-            document.getElementById('rank-december').style.display = 'none';
-            document.getElementById('rank-november').style.display = 'block';
+        document.getElementById('rank-summary').style.display = 'none';
+        document.getElementById('rank-standard').style.display = 'none';
+        document.getElementById('rank-november').style.display = 'none';
+        document.getElementById('rank-december').style.display = 'none';
 
+        if (currentMonth === 0) {
+            document.getElementById('rank-summary').style.display = 'block';
+            
+            let totalSessions = curData.length;
+            let totalErgoM = ticketStats.reduce((acc, s) => acc + s.ergo, 0);
+            let totalKm = (totalErgoM / 1000).toFixed(1);
+            let seoulBusan = (totalErgoM / 400000).toFixed(1);
+            let memberCount = ticketStats.length;
+
+            document.getElementById('team-summary-banner').innerHTML = `
+                <div class="summary-banner">
+                    <div style="font-size: 1.1rem; font-weight: 700;">🚣‍♀️ 연세 조정부 2학기 총 누적 기록</div>
+                    <div class="summary-banner-grid">
+                        <div><div class="summary-stat-val">${totalSessions.toLocaleString()}회</div><div class="summary-stat-lbl">총 인증 횟수</div></div>
+                        <div><div class="summary-stat-val">${Number(totalKm).toLocaleString()}km</div><div class="summary-stat-lbl">총 에르고 거리</div></div>
+                        <div><div class="summary-stat-val">${memberCount}명</div><div class="summary-stat-lbl">참여 부원</div></div>
+                    </div>
+                    <div class="summary-sub">✨ 서울↔부산(400km) 약 ${seoulBusan}회 완주 거리!</div>
+                </div>
+            `;
+
+            let medals = ["🥇", "🥈", "🥉"];
+            let byCount = [...ticketStats].sort((a,b) => b.count - a.count || b.ergo - a.ergo);
+            let cHtml = '';
+            for (let i = 0; i < Math.min(byCount.length, 3); i++) {
+                cHtml += `<div class="rank-card"><div class="medal">${medals[i]}</div><div class="name">${byCount[i].name}</div><div class="ticket">${byCount[i].count}회</div></div>`;
+            }
+            document.getElementById('sum-top-count').innerHTML = cHtml || "<div style='color:gray;'>데이터가 없습니다.</div>";
+
+            let byDays = [...ticketStats].sort((a,b) => b.days - a.days || b.count - a.count);
+            let dayHtml = '';
+            for (let i = 0; i < Math.min(byDays.length, 3); i++) {
+                dayHtml += `<div class="rank-card"><div class="medal">${medals[i]}</div><div class="name">${byDays[i].name}</div><div class="ticket">${byDays[i].days}일</div></div>`;
+            }
+            document.getElementById('sum-top-days').innerHTML = dayHtml || "<div style='color:gray;'>데이터가 없습니다.</div>";
+
+            let byDist = [...ticketStats].filter(s => s.ergo > 0).sort((a,b) => b.ergo - a.ergo);
+            let maxDist = byDist.length ? byDist[0].ergo : 1;
+            let dHtml = '';
+            for (let i = 0; i < Math.min(byDist.length, 5); i++) {
+                let row = byDist[i];
+                let pct = Math.min((row.ergo / maxDist) * 100, 100);
+                dHtml += `<div class="progress-wrapper"><div class="progress-header"><span><b>${i+1}위. ${row.name}</b></span><span>${row.ergo.toLocaleString()}m</span></div><div class="progress-bg"><div class="progress-fill" style="width: ${pct}%"></div></div></div>`;
+            }
+            document.getElementById('sum-top-dist').innerHTML = dHtml || "<div style='color:gray;'>데이터가 없습니다.</div>";
+
+        } else if (currentMonth === 11) {
+            document.getElementById('rank-november').style.display = 'block';
             let excluded = ['김경일', '강예은', '박천주', '정환훈', '유현진']; 
             let validStats = ticketStats.filter(s => !excluded.includes(s.name));
 
@@ -516,50 +742,25 @@
                 let pClasses = ["podium-1", "podium-2", "podium-3"];
                 let pPrizes = ["5만원", "3만원", "1만원"];
                 let pMedals = ["🥇", "🥈", "🥉"];
-                let displayOrder = [1, 0, 2]; 
-                
-                displayOrder.forEach(idx => {
+                [1, 0, 2].forEach(idx => {
                     if(pData[idx]) {
-                        podiumHtml += `
-                        <div class="podium-box ${pClasses[idx]}">
-                            <div class="podium-medal">${pMedals[idx]}</div>
-                            <div class="podium-prize">${pPrizes[idx]}</div>
-                            <div class="podium-name">${pData[idx].name}</div>
-                            <div class="podium-score">${pData[idx].total}회</div>
-                        </div>`;
+                        podiumHtml += `<div class="podium-box ${pClasses[idx]}"><div class="podium-medal">${pMedals[idx]}</div><div class="podium-prize">${pPrizes[idx]}</div><div class="podium-name">${pData[idx].name}</div><div class="podium-score">${pData[idx].total}회</div></div>`;
                     }
                 });
             }
             document.getElementById('nov-podium').innerHTML = podiumHtml;
 
             let raceHtml = '';
-            let raceData = validStats.slice(0, 10);
-            raceData.forEach((row, i) => {
+            validStats.slice(0, 10).forEach((row, i) => {
                 let pct = Math.min((row.total / 14) * 100, 100);
-                raceHtml += `
-                <div class="race-row">
-                    <div class="race-name">${i+1}위. ${row.name}</div>
-                    <div class="race-track-wrapper">
-                        <div class="race-fill blue-grad" style="width: 0%;" data-width="${pct}%">
-                            <div class="race-boat">🚣‍♀️</div>
-                        </div>
-                    </div>
-                    <div class="race-score"><b>${row.total}회</b> <br>(에르고 ${row.ergo})</div>
-                </div>`;
+                raceHtml += `<div class="race-row"><div class="race-name">${i+1}위. ${row.name}</div><div class="race-track-wrapper"><div class="race-fill blue-grad" style="width: 0%;" data-width="${pct}%"><div class="race-boat">🚣‍♀️</div></div></div><div class="race-score"><b>${row.total}회</b> <br>(에르고 ${row.ergo})</div></div>`;
             });
             document.getElementById('nov-race').innerHTML = raceHtml || "<div style='color:gray; font-size:0.9rem; text-align:center;'>기록이 없습니다.</div>";
-            
-            setTimeout(() => {
-                document.querySelectorAll('#nov-race .race-fill').forEach(el => { el.style.width = el.getAttribute('data-width'); });
-            }, 100);
+            setTimeout(() => { document.querySelectorAll('#nov-race .race-fill').forEach(el => { el.style.width = el.getAttribute('data-width'); }); }, 100);
 
         } else if (currentMonth === 12) {
-            document.getElementById('rank-standard').style.display = 'none';
-            document.getElementById('rank-november').style.display = 'none';
             document.getElementById('rank-december').style.display = 'block';
-
-            let excluded = ['김경일', '강예은', '박천주', '정환훈', '유현진']; 
-            let validStats = ticketStats.filter(s => !excluded.includes(s.name));
+            let validStats = ticketStats;
 
             let podiumHtml = '';
             let pData = validStats.slice(0, 3);
@@ -568,62 +769,31 @@
             } else {
                 let pClasses = ["podium-1", "podium-2", "podium-3"];
                 let pMedals = ["🥇", "🥈", "🥉"];
-                let displayOrder = [1, 0, 2]; 
-                
-                displayOrder.forEach(idx => {
+                [1, 0, 2].forEach(idx => {
                     if(pData[idx]) {
                         let prizeStr = (idx === 0) ? "5만원" : (pData[idx].total >= 10 ? "3만원" : "미달성");
-                        podiumHtml += `
-                        <div class="podium-box ${pClasses[idx]}">
-                            <div class="podium-medal">${pMedals[idx]}</div>
-                            <div class="podium-prize">${prizeStr}</div>
-                            <div class="podium-name">${pData[idx].name}</div>
-                            <div class="podium-score">${pData[idx].total}회</div>
-                        </div>`;
+                        podiumHtml += `<div class="podium-box ${pClasses[idx]}"><div class="podium-medal">${pMedals[idx]}</div><div class="podium-prize">${prizeStr}</div><div class="podium-name">${pData[idx].name}</div><div class="podium-score">${pData[idx].total}회</div></div>`;
                     }
                 });
             }
             document.getElementById('dec-podium').innerHTML = podiumHtml;
 
             let raceHtml = '';
-            let raceData = validStats.slice(0, 10);
-            raceData.forEach((row, i) => {
+            validStats.slice(0, 10).forEach((row, i) => {
                 let total = Math.min(row.total, 14);
-                
                 let blocksHtml = '';
                 for(let j=1; j<=14; j++) {
-                    let colorClass = '';
-                    if (j <= total) {
-                        colorClass = (j <= 10) ? 'blue' : 'fire';
-                    }
+                    let colorClass = (j <= total) ? ((j <= 10) ? 'blue' : 'fire') : '';
                     blocksHtml += `<div class="pm5-block ${colorClass}"></div>`;
                 }
-
                 let boatEmoji = total > 10 ? '🚣‍♀️🔥' : '🚣‍♀️';
-
-                raceHtml += `
-                <div class="race-row">
-                    <div class="race-name">${i+1}위. ${row.name}</div>
-                    <div class="pm5-track">
-                        <div class="pm5-finish-line"></div>
-                        <div class="pm5-finish" title="상금 3만원 달성!">💰</div>
-                        ${blocksHtml}
-                        <div class="pm5-boat" style="left: calc((100% / 14) * ${total});">${boatEmoji}</div>
-                    </div>
-                    <div class="race-score"><b>${row.total}회</b> <br>(목표 10회)</div>
-                </div>`;
+                raceHtml += `<div class="race-row"><div class="race-name">${i+1}위. ${row.name}</div><div class="pm5-track"><div class="pm5-finish-line"></div><div class="pm5-finish" title="상금 3만원 달성!">💰</div>${blocksHtml}<div class="pm5-boat" style="left: calc((100% / 14) * ${total});">${boatEmoji}</div></div><div class="race-score"><b>${row.total}회</b> <br>(목표 10회)</div></div>`;
             });
             document.getElementById('dec-race').innerHTML = raceHtml || "<div style='color:gray; font-size:0.9rem; text-align:center;'>기록이 없습니다.</div>";
-            
-            setTimeout(() => {
-                document.querySelectorAll('#dec-race .pm5-block').forEach(el => { el.style.opacity = '1'; });
-            }, 100);
+            setTimeout(() => { document.querySelectorAll('#dec-race .pm5-block').forEach(el => { el.style.opacity = '1'; }); }, 100);
 
         } else {
             document.getElementById('rank-standard').style.display = 'block';
-            document.getElementById('rank-november').style.display = 'none';
-            document.getElementById('rank-december').style.display = 'none';
-            
             let excluded = currentMonth === 10 ? ['김경일', '강예은', '박천주', '정환훈', '유현진'] : [];
             let tkts = ticketStats.filter(s => !excluded.includes(s.name));
             tkts.sort((a,b) => b.total - a.total || b.ergo - a.ergo);
@@ -652,9 +822,103 @@
         if(!name) { box.style.display = 'none'; return; }
         box.style.display = 'block';
 
-        let s = ticketStats.find(x => x.name === name) || {total:0, base:0, b50k:0, bRank:0, ergo:0, count:0};
-        
-        if (currentMonth === 11) {
+        let s = ticketStats.find(x => x.name === name) || {total:0, base:0, b50k:0, bRank:0, ergo:0, count:0, days:0};
+        let myD = curData.filter(r => r.name === name).sort((a,b) => b.dateObj - a.dateObj || b.idx - a.idx);
+
+        // 공통 초기화
+        document.getElementById('progress-section').style.display = 'none';
+        document.getElementById('stamp-section').style.display = 'none';
+        document.getElementById('summary-mypage-extra').style.display = 'none';
+        document.getElementById('my-month-quick-nav').style.display = 'none';
+        document.getElementById('my-table-standard').style.display = 'block';
+        document.getElementById('my-table-monthly').style.display = 'none';
+        document.getElementById('my-log-title').innerText = "📝 최근 인증 내역";
+
+        if (currentMonth === 0) {
+            // 🏅 2학기 총결산 개인 기록실
+            document.getElementById('lbl-ticket').innerText = "2학기 총 인증";
+            document.getElementById('my-ticket').innerText = `${s.count} 회`;
+            document.getElementById('my-ticket-detail').innerText = `총 출석 일수: ${s.days}일`;
+
+            document.getElementById('lbl-ergo').innerText = "2학기 에르고 누적";
+            document.getElementById('my-ergo').innerText = `${s.ergo.toLocaleString()} m`;
+            document.getElementById('my-ergo-detail').innerText = `약 ${(s.ergo / 1000).toFixed(1)} km`;
+
+            document.getElementById('summary-mypage-extra').style.display = 'block';
+            document.getElementById('my-log-title').innerText = "📝 월별 전체 인증 내역";
+
+            // 1) 월별 요약 카드 (9, 10, 11, 12월)
+            let months = [9, 10, 11, 12];
+            let mCardHtml = '';
+            let activeMonths = [];
+            months.forEach(m => {
+                let mData = myD.filter(r => r.month === m);
+                let mDist = mData.reduce((acc, r) => acc + (r.month === 9 ? r.dist : r.ergoDist), 0);
+                if (mData.length > 0) activeMonths.push(m);
+                mCardHtml += `
+                    <div class="month-card" onclick="scrollToMonth(${m})">
+                        <div class="month-card-title">${m}월</div>
+                        <div class="month-card-cnt">${mData.length}회</div>
+                        <div class="month-card-dist">${mDist.toLocaleString()}m</div>
+                    </div>
+                `;
+            });
+            document.getElementById('my-month-cards').innerHTML = mCardHtml;
+
+            // 2) 1k / 2k 측정 기록 따로 빼기
+            let testLogs = myD.filter(r => isTestRecord(r));
+            if (testLogs.length > 0) {
+                document.getElementById('my-test-section').style.display = 'block';
+                let tHtml = '';
+                testLogs.forEach(r => {
+                    let cap = r.dist > 0 ? `${r.dist.toLocaleString()}m` : '-';
+                    let photoBtn = r.photo ? `<button class="photo-mini-btn" onclick="openModal('${r.photo}')">보기</button>` : '-';
+                    tHtml += `<tr><td>${r.dateStr.split(' ')[0]}</td><td><span class="test-badge">측정</span>${r.type}</td><td><b>${cap}</b></td><td>${r.memo}</td><td>${photoBtn}</td></tr>`;
+                });
+                document.querySelector('#my-test-table tbody').innerHTML = tHtml;
+            } else {
+                document.getElementById('my-test-section').style.display = 'none';
+            }
+
+            // 3) 월별 빠른 이동 버튼 + 월별 그룹핑 전체 기록
+            let quickNav = document.getElementById('my-month-quick-nav');
+            if (activeMonths.length > 0) {
+                quickNav.style.display = 'flex';
+                let qHtml = '<span style="font-size:0.8rem; color:var(--text-muted); align-self:center; margin-right:4px;">빠른 이동:</span>';
+                [...activeMonths].reverse().forEach(m => {
+                    qHtml += `<button class="quick-btn" onclick="scrollToMonth(${m})">${m}월</button>`;
+                });
+                quickNav.innerHTML = qHtml;
+            }
+
+            document.getElementById('my-table-standard').style.display = 'none';
+            document.getElementById('my-table-monthly').style.display = 'block';
+
+            let monthlyHtml = '';
+            [...activeMonths].reverse().forEach(m => {
+                let mData = myD.filter(r => r.month === m);
+                let rowsHtml = '';
+                mData.forEach(r => {
+                    let cap = r.dist > 0 ? `${r.dist.toLocaleString()}m` : r.type;
+                    let badge = isTestRecord(r) ? `<span class="test-badge">측정</span>` : '';
+                    rowsHtml += `<tr><td>${r.dateStr.split(' ')[0]}</td><td>${badge}${r.type}</td><td>${cap}</td><td>${r.memo}</td></tr>`;
+                });
+                monthlyHtml += `
+                    <div id="my-month-sec-${m}" class="month-divider-header">
+                        <span>📅 ${m}월 기록</span>
+                        <span style="font-size:0.85rem; color:var(--primary);">${mData.length}회 인증</span>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead><tr><th>날짜</th><th>운동종류</th><th>내용(거리)</th><th>메모</th></tr></thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+                    </div>
+                `;
+            });
+            document.getElementById('my-table-monthly').innerHTML = monthlyHtml || '<div style="color:var(--text-muted); font-size:0.9rem;">기록이 없습니다.</div>';
+
+        } else if (currentMonth === 11) {
             document.getElementById('lbl-ticket').innerText = "내 인증 횟수 (출석)";
             document.getElementById('my-ticket').innerText = `${s.total} 회`;
             document.getElementById('my-ticket-detail').innerText = "최대 14회 인정";
@@ -663,20 +927,15 @@
             document.getElementById('my-ergo').innerText = `${s.ergo} 회`;
             document.getElementById('my-ergo-detail').innerText = "동점 시 우선순위 부여";
 
-            document.getElementById('progress-section').style.display = 'none';
             document.getElementById('stamp-section').style.display = 'block';
             document.getElementById('stamp-section-title').innerText = "🗓️ 11월 1차 스탬프 보드 (11.04 ~ 11.17)";
 
-            let myD = curData.filter(r => r.name === name);
             let myDates = myD.map(r => r.dateObj.getDate()); 
-
             let stampHtml = '';
             for(let d=4; d<=17; d++) {
-                if (myDates.includes(d)) {
-                    stampHtml += `<div class="stamp-box stamped" title="11월 ${d}일 인증 완료">🚣‍♀️</div>`;
-                } else {
-                    stampHtml += `<div class="stamp-box">${d}일</div>`;
-                }
+                stampHtml += myDates.includes(d)
+                    ? `<div class="stamp-box stamped" title="11월 ${d}일 인증 완료">🚣‍♀️</div>`
+                    : `<div class="stamp-box">${d}일</div>`;
             }
             document.getElementById('stamp-grid-container').innerHTML = stampHtml;
 
@@ -689,28 +948,20 @@
             document.getElementById('my-ergo').innerText = (s.total >= 10) ? "달성 완료" : "진행 중";
             document.getElementById('my-ergo-detail').innerText = (s.total >= 10) ? "상금 3만원 확정" : "10회까지 파이팅";
 
-            document.getElementById('progress-section').style.display = 'none';
             document.getElementById('stamp-section').style.display = 'block';
             document.getElementById('stamp-section-title').innerText = "🗓️ 11월 2차 스탬프 보드 (11.18 ~ 12.01)";
 
-            let myD = curData.filter(r => r.name === name);
-            
+            let myErgoD = myD.filter(r => r.isErgo);
             let stampHtml = '';
             let dateArray = [
                 {month: 11, day: 18}, {month: 11, day: 19}, {month: 11, day: 20}, {month: 11, day: 21}, {month: 11, day: 22}, {month: 11, day: 23}, {month: 11, day: 24},
                 {month: 11, day: 25}, {month: 11, day: 26}, {month: 11, day: 27}, {month: 11, day: 28}, {month: 11, day: 29}, {month: 11, day: 30}, {month: 12, day: 1}
             ];
-
             dateArray.forEach(dt => {
-                let count = myD.filter(r => r.dateObj.getMonth() + 1 === dt.month && r.dateObj.getDate() === dt.day).length;
-                let displayStr = `${dt.month}/${dt.day}`;
-                if (count >= 2) {
-                    stampHtml += `<div class="stamp-box stamped" title="${dt.month}월 ${dt.day}일 2회 인증">🚣‍♀️x2</div>`;
-                } else if (count === 1) {
-                    stampHtml += `<div class="stamp-box stamped" title="${dt.month}월 ${dt.day}일 1회 인증">🚣‍♀️</div>`;
-                } else {
-                    stampHtml += `<div class="stamp-box" style="font-size: 0.95rem;">${displayStr}</div>`;
-                }
+                let count = myErgoD.filter(r => r.dateObj.getMonth() + 1 === dt.month && r.dateObj.getDate() === dt.day).length;
+                if (count >= 2) stampHtml += `<div class="stamp-box stamped" title="${dt.month}월 ${dt.day}일 2회 인증">🚣‍♀️x2</div>`;
+                else if (count === 1) stampHtml += `<div class="stamp-box stamped" title="${dt.month}월 ${dt.day}일 1회 인증">🚣‍♀️</div>`;
+                else stampHtml += `<div class="stamp-box" style="font-size: 0.95rem;">${dt.month}/${dt.day}</div>`;
             });
             document.getElementById('stamp-grid-container').innerHTML = stampHtml;
             
@@ -724,8 +975,6 @@
             document.getElementById('my-ergo-detail').innerText = `총 인증(러닝 포함): ${s.count}회`;
 
             document.getElementById('progress-section').style.display = 'block';
-            document.getElementById('stamp-section').style.display = 'none';
-
             let pBar = document.getElementById('my-progress-bar');
             pBar.style.width = '0%';
             let rem = Math.max(0, TARGET_METERS - s.ergo);
@@ -741,15 +990,15 @@
             }
         }
 
-        let myD = curData.filter(r => r.name === name).sort((a,b) => b.dateObj - a.dateObj || b.idx - a.idx);
-        let tb = '';
-        myD.forEach(r => {
-            let cap = ((currentMonth === 11 || currentMonth === 12) && r.dist > 0) ? `${r.dist.toLocaleString()}m` : (r.dist > 0 ? `${r.dist.toLocaleString()}m` : r.type);
-            tb += `<tr><td>${r.dateStr.split(' ')[0]}</td><td>${r.type}</td><td>${cap}</td><td>${r.memo}</td></tr>`;
-        });
-        document.querySelector('#my-table tbody').innerHTML = tb;
+        if (currentMonth !== 0) {
+            let tb = '';
+            myD.forEach(r => {
+                let cap = ((currentMonth === 11 || currentMonth === 12) && r.dist > 0) ? `${r.dist.toLocaleString()}m` : (r.dist > 0 ? `${r.dist.toLocaleString()}m` : r.type);
+                tb += `<tr><td>${r.dateStr.split(' ')[0]}</td><td>${r.type}</td><td>${cap}</td><td>${r.memo}</td></tr>`;
+            });
+            document.querySelector('#my-table tbody').innerHTML = tb;
+        }
 
-        // 💡 내 인증 사진 모아보기: 2장 이상 올라온 경우 모두 표시
         let myP = myD.filter(r => r.photos && r.photos.length > 0);
         let phtml = myP.length ? '' : '<div style="color:var(--text-muted); font-size:0.9rem;">등록된 사진이 없습니다.</div>';
         myP.forEach(r => {
@@ -762,14 +1011,50 @@
         document.getElementById('my-gallery').innerHTML = phtml;
     }
 
+    function setGalleryFilter(m) {
+        galleryFilterMonth = m;
+        galleryLimit = 10;
+        renderGallery();
+    }
+
+    function loadMoreGallery() {
+        galleryLimit += 10;
+        renderGallery();
+    }
+
     function renderGallery() {
-        // 💡 전체 훈련 갤러리: 2장 이상인 경우 나란히(2열) 표시
-        let pData = curData.filter(r => r.photos && r.photos.length > 0).sort((a,b) => b.dateObj - a.dateObj || b.idx - a.idx);
+        let filterBox = document.getElementById('gallery-month-filter');
+        if (currentMonth === 0) {
+            filterBox.style.display = 'flex';
+            let btns = [
+                { val: 'all', label: '전체' },
+                { val: 12, label: '12월' },
+                { val: 11, label: '11월' },
+                { val: 10, label: '10월' },
+                { val: 9, label: '9월' }
+            ];
+            filterBox.innerHTML = btns.map(b => 
+                `<button class="quick-btn ${galleryFilterMonth === b.val ? 'active' : ''}" onclick="setGalleryFilter(${b.val === 'all' ? "'all'" : b.val})">${b.label}</button>`
+            ).join('');
+        } else {
+            filterBox.style.display = 'none';
+        }
+
+        let pData = curData.filter(r => r.photos && r.photos.length > 0);
+        if (currentMonth === 0 && galleryFilterMonth !== 'all') {
+            pData = pData.filter(r => r.month === galleryFilterMonth);
+        }
+        pData.sort((a,b) => b.dateObj - a.dateObj || b.idx - a.idx);
+
         let html = pData.length ? '' : '<div style="color:var(--text-muted); font-size:0.9rem;">아직 사진이 없습니다.</div>';
-        pData.slice(0, 10).forEach(r => {
+        let displayCount = currentMonth === 0 ? galleryLimit : 10;
+
+        pData.slice(0, displayCount).forEach(r => {
             let mHtml = r.memo ? `<div class="gallery-memo">💬 ${r.memo}</div>` : '';
             let imgsHtml = '';
-            if (r.photos.length > 1) {
+            if (r.photos.length >= 3) {
+                imgsHtml = `<div class="gallery-multi-grid cols-3">` + r.photos.map(url => `<img src="${url}" onclick="openModal(this.src)">`).join('') + `</div>`;
+            } else if (r.photos.length === 2) {
                 imgsHtml = `<div class="gallery-multi-grid">` + r.photos.map(url => `<img src="${url}" onclick="openModal(this.src)">`).join('') + `</div>`;
             } else {
                 imgsHtml = `<img src="${r.photos[0]}" onclick="openModal(this.src)">`;
@@ -777,6 +1062,14 @@
             html += `<div class="gallery-item"><div class="gallery-header">${r.name} 님의 인증 🏃‍♂️ <span class="gallery-date">(${r.dateStr})</span></div>${mHtml}${imgsHtml}</div><div class="divider"></div>`;
         });
         document.getElementById('global-gallery').innerHTML = html;
+
+        let moreBtn = document.getElementById('gallery-load-more');
+        if (currentMonth === 0 && pData.length > displayCount) {
+            moreBtn.style.display = 'block';
+            moreBtn.innerText = `사진 더보기 (${displayCount} / ${pData.length})`;
+        } else {
+            moreBtn.style.display = 'none';
+        }
     }
 
     function openTab(id, btn) {
