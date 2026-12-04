@@ -253,6 +253,12 @@
             color: var(--text-muted);
             line-height: 1.5;
         }
+        .chart-sub-note {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            text-align: right;
+        }
 
         /* 🌱 깃허브 스타일 잔디 심기 히트맵 CSS */
         .heatmap-scroll { overflow-x: auto; padding-bottom: 6px; }
@@ -363,6 +369,9 @@
             border-radius: 4px;
             margin-right: 4px;
         }
+        .test-badge.pre-sem {
+            background: #718096;
+        }
         .photo-mini-btn {
             padding: 3px 8px;
             font-size: 0.75rem;
@@ -416,7 +425,7 @@
         .modal-content { margin: auto; display: block; max-width: 90%; max-height: 80vh; border-radius: 8px; animation: zoom 0.3s ease; object-fit: contain; }
         .modal-close { position: absolute; top: 15px; right: 25px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; }
         
-        #loading { text-align: center; padding: 50px; font-size: 1.2rem; color: var(--text-muted); }
+        #loading { text-align: center; padding: 50px 15px; font-size: 1.1rem; color: var(--text-muted); }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes zoom { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     </style>
@@ -552,7 +561,7 @@
                         <div id="hm-detail-bar" class="hm-detail-bar">잔디 칸을 클릭하면 해당 날짜의 운동 기록을 볼 수 있습니다.</div>
                     </div>
 
-                    <!-- ① 1k / 2k 측정 기록 추이 그래프 + PR 뱃지 -->
+                    <!-- ① 1k / 2k 측정 기록 추이 그래프 + PR 뱃지 (2026년 8월 이전 기록 포함) -->
                     <div class="viz-card">
                         <div class="viz-header">
                             <h4 class="viz-title">📉 1k / 2k 측정 기록 추이</h4>
@@ -565,6 +574,7 @@
                         <div id="test-chart-wrap" class="chart-container">
                             <canvas id="test-chart-canvas"></canvas>
                         </div>
+                        <div id="test-presem-note" class="chart-sub-note" style="display:none;"></div>
                         <div id="test-chart-empty" class="chart-empty" style="display:none;"></div>
                     </div>
 
@@ -589,7 +599,7 @@
                     <div id="my-month-cards" class="month-summary-grid"></div>
 
                     <div id="my-test-section" style="display: none;">
-                        <h4 style="margin-bottom: 10px;">⏱️ 1k / 2k 측정 기록 목록</h4>
+                        <h4 style="margin-bottom: 10px;">⏱️ 1k / 2k 측정 기록 목록 </h4>
                         <div class="test-record-box">
                             <div style="overflow-x: auto;">
                                 <table id="my-test-table" style="margin-bottom: 0;">
@@ -633,8 +643,19 @@
 </div>
 
 <script>
+    window.onerror = function(msg, src, line) {
+        const el = document.getElementById('loading');
+        if (el) {
+            el.style.display = 'block';
+            el.innerHTML = `⚠️ 스크립트 오류가 발생했습니다 (${line}행)<br><span style="font-size:0.85rem; color:#d93025;">${msg}</span>`;
+        }
+    };
+
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQKSCkdKmmNi07nmmO5RN6vDmt_dobOqdCpluVAoP-91dyu36nyuMjuXJXMXrzQDquOq9seEpHtN5_6/pub?gid=995447885&single=true&output=csv";
     const TARGET_METERS = 50000;
+    const SEM2_START = new Date(2026, 8, 1);                 // 2026-09-01 00:00:00 (2학기 시작)
+    const SEM2_END = new Date(2026, 11, 31, 23, 59, 59);     // 2026-12-31 23:59:59 (2학기 종료)
+    const isValidDate = d => d && !isNaN(d.getTime());
     
     let allData = [];
     let curData = [];
@@ -649,6 +670,7 @@
     let activeTestDist = 1000;
     let activePaceScope = 'all';
     let currentMyDAsc = [];
+    let currentMyTestAsc = []; // 2026년 8월 이전 1k/2k 기록 포함 (그래프 & 측정 목록 전용)
     let currentHeatmapDayMap = {};
 
     function openModal(src) { document.getElementById('image-modal').style.display = "block"; document.getElementById('expanded-img').src = src; }
@@ -783,131 +805,160 @@
     }
 
     function formatDateTime(dateObj) {
-        if(!dateObj || isNaN(dateObj.getTime())) return "날짜 미상";
+        if(!isValidDate(dateObj)) return "날짜 미상";
         let m = String(dateObj.getMonth() + 1).padStart(2, '0'); let d = String(dateObj.getDate()).padStart(2, '0');
         let hh = String(dateObj.getHours()).padStart(2, '0'); let mm = String(dateObj.getMinutes()).padStart(2, '0');
         return `${dateObj.getFullYear()}-${m}-${d} ${hh}:${mm}`;
     }
 
-    Papa.parse(CSV_URL, {
-        download: true, header: false, skipEmptyLines: true,
-        complete: function(results) {
-            allData = [];
-            let submissionMap = {};
+    function processParsedData(results) {
+        allData = [];
+        let submissionMap = {};
 
-            // 💡 헤더 행에서 소요시간 / 평균페이스 / AI 판독(무시) 열 위치 자동 탐지
-            let headers = (results.data[0] || []).map(h => String(h || '').toLowerCase());
-            let timeColIdx = -1;
-            let paceColIdx = -1;
-            let ignoredCols = new Set();
-            for (let c = 4; c < headers.length; c++) {
-                let h = headers[c];
-                let hNoSpace = h.replace(/\s/g, '');
-                if (hNoSpace.includes('ai판독') || hNoSpace.includes('판독상태') || hNoSpace.includes('판독거리')) {
-                    ignoredCols.add(c);
-                } else if (paceColIdx === -1 && (h.includes('페이스') || h.includes('pace') || h.includes('500'))) {
-                    paceColIdx = c;
-                } else if (timeColIdx === -1 && (h.includes('시간') || h.includes('소요') || h.includes('time') || h.includes('측정')) && !h.includes('타임스탬프')) {
-                    timeColIdx = c;
-                }
+        // 💡 헤더 행에서 소요시간 / 평균페이스 / AI 판독(무시) 열 위치 자동 탐지 (사진·메모 열 오탐 방지)
+        let headers = (results.data[0] || []).map(h => String(h || '').toLowerCase());
+        let timeColIdx = -1;
+        let paceColIdx = -1;
+        let ignoredCols = new Set();
+        const isMetaMediaCol = h => h.includes('사진') || h.includes('링크') || h.includes('url') || h.includes('첨부') || h.includes('메모') || h.includes('소감') || h.includes('한마디');
+
+        for (let c = 4; c < headers.length; c++) {
+            let h = headers[c];
+            let hNoSpace = h.replace(/\s/g, '');
+            if (hNoSpace.includes('ai판독') || hNoSpace.includes('판독상태') || hNoSpace.includes('판독거리')) {
+                ignoredCols.add(c);
+            } else if (!isMetaMediaCol(h) && paceColIdx === -1 && (h.includes('페이스') || h.includes('pace') || h.includes('500'))) {
+                paceColIdx = c;
+            } else if (!isMetaMediaCol(h) && timeColIdx === -1 && (hNoSpace.includes('소요시간') || ((h.includes('시간') || h.includes('소요') || h.includes('time')) && !h.includes('타임스탬프')))) {
+                timeColIdx = c;
             }
+        }
 
-            for (let i = 1; i < results.data.length; i++) {
-                let row = results.data[i];
-                let rawDate = row[0] || ''; let rawName = row[1] || ''; let rawDist = row[2] || '0';
-                let rawType = row[3] || '';
+        for (let i = 1; i < results.data.length; i++) {
+            let row = results.data[i];
+            let rawDate = row[0] || ''; let rawName = row[1] || ''; let rawDist = row[2] || '0';
+            let rawType = row[3] || '';
 
-                if (rawName.trim() !== '' && rawDate.trim() !== '') {
-                    let cleanName = rawName.replace(/\s/g, '');
-                    let dObj = parseDate(rawDate);
-                    let dist = parseInt(String(rawDist).replace(/,/g, '')) || 0;
-                    
-                    let catInfo = classifyCategory(rawType);
-                    let isErgoStr = catInfo.isErgo;
-                    let ergoDist = isErgoStr ? dist : 0;
+            if (rawName.trim() !== '' && rawDate.trim() !== '') {
+                let cleanName = rawName.replace(/\s/g, '');
+                let dObj = parseDate(rawDate);
+                let dist = parseInt(String(rawDist).replace(/,/g, '')) || 0;
+                
+                let catInfo = classifyCategory(rawType);
+                let isErgoStr = catInfo.isErgo;
+                let ergoDist = isErgoStr ? dist : 0;
 
-                    let photos = [];
-                    let memoParts = [];
-                    let timeSec = (timeColIdx !== -1 && row[timeColIdx]) ? parseTimeToSec(row[timeColIdx]) : null;
-                    let paceSec = (paceColIdx !== -1 && row[paceColIdx]) ? parseTimeToSec(row[paceColIdx]) : null;
+                let photos = [];
+                let memoParts = [];
+                let timeSec = (timeColIdx !== -1 && row[timeColIdx]) ? parseTimeToSec(row[timeColIdx]) : null;
+                let paceSec = (paceColIdx !== -1 && row[paceColIdx]) ? parseTimeToSec(row[paceColIdx]) : null;
 
-                    for (let c = 4; c < row.length; c++) {
-                        if (c === timeColIdx || c === paceColIdx || ignoredCols.has(c)) continue;
-                        let cell = (row[c] || '').trim();
-                        if (!cell) continue;
-                        let foundUrls = extractDriveUrls(cell);
-                        if (foundUrls.length > 0) {
-                            foundUrls.forEach(u => {
-                                if (!photos.includes(u)) photos.push(u);
-                            });
-                        } else {
-                            memoParts.push(cell);
-                        }
+                for (let c = 4; c < row.length; c++) {
+                    if (c === timeColIdx || c === paceColIdx || ignoredCols.has(c)) continue;
+                    let cell = (row[c] || '').trim();
+                    if (!cell) continue;
+                    let foundUrls = extractDriveUrls(cell);
+                    if (foundUrls.length > 0) {
+                        foundUrls.forEach(u => {
+                            if (!photos.includes(u)) photos.push(u);
+                        });
+                    } else {
+                        memoParts.push(cell);
                     }
-                    let rawMemo = memoParts.join(' ');
+                }
+                let rawMemo = memoParts.join(' ');
 
-                    // 💡 전용 열에 값이 비어 있을 때 메모 텍스트에서 페이스/기록 보조 추출
-                    if (paceSec === null && rawMemo) {
-                        let pMatch = rawMemo.match(/(\d{1,2}:[0-5]\d(?:\.\d)?)\s*(?:\/500m?|페이스|pace)/i) ||
-                                     rawMemo.match(/(?:페이스|pace)\s*[:：]?\s*(\d{1,2}:[0-5]\d(?:\.\d)?)/i);
-                        if (pMatch) paceSec = parseTimeToSec(pMatch[1]);
-                    }
-                    let tempObj = { type: rawType, memo: rawMemo, isErgo: isErgoStr, dist: dist };
-                    if (timeSec === null && rawMemo && isTestRecord(tempObj)) {
-                        let tMatches = rawMemo.match(/\b(\d{1,2}:[0-5]\d(?:\.\d)?)\b/g);
-                        if (tMatches) {
-                            for (let tm of tMatches) {
-                                let sec = parseTimeToSec(tm);
-                                let tDist = getTestDistance(tempObj);
-                                if ((tDist === 1000 && sec >= 150) || (tDist === 2000 && sec >= 330)) {
-                                    timeSec = sec;
-                                    break;
-                                }
+                // 💡 전용 열에 값이 비어 있을 때 메모 텍스트에서 페이스/기록 보조 추출
+                if (paceSec === null && rawMemo) {
+                    let pMatch = rawMemo.match(/(\d{1,2}:[0-5]\d(?:\.\d)?)\s*(?:\/500m?|페이스|pace)/i) ||
+                                 rawMemo.match(/(?:페이스|pace)\s*[:：]?\s*(\d{1,2}:[0-5]\d(?:\.\d)?)/i);
+                    if (pMatch) paceSec = parseTimeToSec(pMatch[1]);
+                }
+                let tempObj = { type: rawType, memo: rawMemo, isErgo: isErgoStr, dist: dist };
+                if (timeSec === null && rawMemo && isTestRecord(tempObj)) {
+                    let tMatches = rawMemo.match(/\b(\d{1,2}:[0-5]\d(?:\.\d)?)\b/g);
+                    if (tMatches) {
+                        for (let tm of tMatches) {
+                            let sec = parseTimeToSec(tm);
+                            let tDist = getTestDistance(tempObj);
+                            if ((tDist === 1000 && sec >= 150) || (tDist === 2000 && sec >= 330)) {
+                                timeSec = sec;
+                                break;
                             }
                         }
                     }
-
-                    // 💡 거리와 시간/페이스 중 하나만 있어도 나머지 자동 보완 계산
-                    if (isErgoStr && dist > 0) {
-                        if (paceSec === null && timeSec !== null) {
-                            let calcP = timeSec / (dist / 500);
-                            if (calcP >= 60 && calcP <= 300) paceSec = calcP;
-                        } else if (timeSec === null && paceSec !== null && (dist === 1000 || dist === 2000)) {
-                            timeSec = paceSec * (dist / 500);
-                        }
-                    }
-
-                    let submissionKey = `${cleanName}__${rawDate.trim()}`;
-                    if (submissionMap[submissionKey]) {
-                        let existing = submissionMap[submissionKey];
-                        photos.forEach(u => {
-                            if (!existing.photos.includes(u)) existing.photos.push(u);
-                        });
-                        if (!existing.photo && existing.photos.length > 0) existing.photo = existing.photos[0];
-                        if (!existing.memo && rawMemo) existing.memo = rawMemo;
-                        if (existing.timeSec === null && timeSec !== null) existing.timeSec = timeSec;
-                        if (existing.paceSec === null && paceSec !== null) existing.paceSec = paceSec;
-                        continue;
-                    }
-
-                    let dataObj = {
-                        idx: i, dateObj: dObj, month: (dObj && !isNaN(dObj.getTime())) ? dObj.getMonth() + 1 : 0,
-                        dateStr: formatDateTime(dObj), dateOnly: dObj ? `${dObj.getFullYear()}-${dObj.getMonth()+1}-${dObj.getDate()}` : '0-0-0',
-                        name: cleanName, type: rawType, catKey: catInfo.key, catGroup: catInfo.group, catScope: catInfo.scope,
-                        dist: dist, ergoDist: ergoDist, isErgo: isErgoStr,
-                        timeSec: timeSec, paceSec: paceSec,
-                        photos: photos, photo: photos[0] || null, memo: rawMemo
-                    };
-                    submissionMap[submissionKey] = dataObj;
-                    allData.push(dataObj);
                 }
+
+                // 💡 거리와 시간/페이스 중 하나만 있어도 나머지 자동 보완 계산
+                if (isErgoStr && dist > 0) {
+                    if (paceSec === null && timeSec !== null) {
+                        let calcP = timeSec / (dist / 500);
+                        if (calcP >= 60 && calcP <= 300) paceSec = calcP;
+                    } else if (timeSec === null && paceSec !== null && (dist === 1000 || dist === 2000)) {
+                        timeSec = paceSec * (dist / 500);
+                    }
+                }
+
+                let submissionKey = `${cleanName}__${rawDate.trim()}`;
+                if (submissionMap[submissionKey]) {
+                    let existing = submissionMap[submissionKey];
+                    photos.forEach(u => {
+                        if (!existing.photos.includes(u)) existing.photos.push(u);
+                    });
+                    if (!existing.photo && existing.photos.length > 0) existing.photo = existing.photos[0];
+                    if (!existing.memo && rawMemo) existing.memo = rawMemo;
+                    if (existing.timeSec === null && timeSec !== null) existing.timeSec = timeSec;
+                    if (existing.paceSec === null && paceSec !== null) existing.paceSec = paceSec;
+                    continue;
+                }
+
+                let dataObj = {
+                    idx: i, dateObj: dObj, month: isValidDate(dObj) ? dObj.getMonth() + 1 : 0,
+                    dateStr: formatDateTime(dObj), dateOnly: isValidDate(dObj) ? `${dObj.getFullYear()}-${dObj.getMonth()+1}-${dObj.getDate()}` : '0-0-0',
+                    name: cleanName, type: rawType, catKey: catInfo.key, catGroup: catInfo.group, catScope: catInfo.scope,
+                    dist: dist, ergoDist: ergoDist, isErgo: isErgoStr,
+                    timeSec: timeSec, paceSec: paceSec,
+                    photos: photos, photo: photos[0] || null, memo: rawMemo
+                };
+                submissionMap[submissionKey] = dataObj;
+                allData.push(dataObj);
             }
-            document.getElementById('loading').style.display = 'none';
-            document.getElementById('app').style.display = 'block';
-            loadSeason();
-        },
-        error: function(err) { document.getElementById('loading').innerText = "데이터를 불러오는 중 오류가 발생했습니다."; }
-    });
+        }
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        loadSeason();
+    }
+
+    async function loadCSVData() {
+        const loadingEl = document.getElementById('loading');
+        if (typeof Papa === 'undefined') {
+            loadingEl.innerHTML = '⚠️ 외부 라이브러리(PapaParse)를 불러오지 못했습니다.<br><span style="font-size:0.85rem;">인터넷 연결 또는 브라우저 차단 설정을 확인해 주세요.</span>';
+            return;
+        }
+        try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 15000);
+            const res = await fetch(CSV_URL, { redirect: 'follow', signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error(`HTTP ${res.status} 응답 오류`);
+            const csvText = await res.text();
+            if (!csvText || csvText.trim().startsWith('<!DOCTYPE') || csvText.trim().startsWith('<html')) {
+                throw new Error('CSV 대신 HTML 페이지가 반환되었습니다. 구글 시트 [파일 → 공유 → 웹에 게시] 상태를 확인해 주세요.');
+            }
+            const results = Papa.parse(csvText, { header: false, skipEmptyLines: true });
+            processParsedData(results);
+        } catch (err) {
+            let hint = '';
+            if (location.protocol === 'file:') {
+                hint = '<br><br>💡 <b>로컬 파일(file://)</b>로 바로 열면 브라우저 보안 정책(CORS) 때문에 구글 시트 로드가 차단될 수 있습니다.<br>GitHub Pages에 올려 <b>https://</b> 주소로 열거나, 맥 터미널에서 <code>python3 -m http.server 8000</code> 실행 후 <code>http://localhost:8000</code>으로 확인해 주세요.';
+            } else if (err.name === 'AbortError') {
+                hint = '<br>구글 시트 응답 시간이 15초를 초과했습니다. 잠시 후 새로고침해 주세요.';
+            }
+            loadingEl.innerHTML = `⚠️ 데이터를 불러오지 못했습니다.<br><span style="font-size:0.85rem; color:#d93025;">원인: ${err.message}</span>${hint}`;
+        }
+    }
+
+    loadCSVData();
 
     function loadSeason() {
         currentMonth = parseInt(document.getElementById('season-select').value);
@@ -924,25 +975,26 @@
         
         if (currentMonth === 0) {
             infoBox.innerHTML = "🏅 <b>2학기 운동인증 챌린지 총결산!</b> (9월 ~ 12월 전체 기록 및 성장 그래프 아카이브)";
-            ruleBox.innerHTML = "💡 2학기 동안 부원 모두가 함께 쌓아 올린 전체 훈련 기록입니다. (전원 포함 집계)";
-            curData = allData.filter(r => r.month >= 9 && r.month <= 12);
+            ruleBox.innerHTML = "💡 2학기(2026년 9~12월) 동안 부원 모두가 함께 쌓아 올린 전체 훈련 기록입니다. (전원 포함 집계)";
+            curData = allData.filter(r => isValidDate(r.dateObj) && r.dateObj >= SEM2_START && r.dateObj <= SEM2_END);
         } else if (currentMonth === 9) {
             infoBox.innerHTML = "ℹ️ <b>9월 챌린지는 종료되었습니다.</b> (기존 부원 전용 / 러닝 미포함)";
             ruleBox.innerHTML = "💡 규칙: 인증 1회당 <b>1장</b> | 5만m 달성 <b>+3장</b>";
-            curData = allData.filter(r => r.month === 9);
+            curData = allData.filter(r => isValidDate(r.dateObj) && r.dateObj.getFullYear() === 2026 && r.month === 9);
             curData.forEach(r => r.ergoDist = r.dist);
         } else if (currentMonth === 10) {
             infoBox.innerHTML = "ℹ️ <b>10월 챌린지는 종료되었습니다.</b> (에르고 거리 랭킹)";
             ruleBox.innerHTML = "💡 규칙: 인증 1회당 <b>1장</b> | 에르고 5만m 달성 <b>+3장</b> | 에르고 랭킹 1~3위 <b>+3, +2, +1장</b>";
-            curData = allData.filter(r => r.month === 10);
+            curData = allData.filter(r => isValidDate(r.dateObj) && r.dateObj.getFullYear() === 2026 && r.month === 10);
         } else if (currentMonth === 11) {
             infoBox.innerHTML = "ℹ️ <b>11월 1차 챌린지는 종료되었습니다.</b>";
             ruleBox.innerHTML = "💡 규칙: 기간 내 최대 14회 (하루 1회만 인정) | 4명 이상 동점 시 에르고 횟수로 순위 결정";
-            curData = allData.filter(r => r.month === 11 && r.dateObj.getDate() >= 4 && r.dateObj.getDate() <= 17); 
+            curData = allData.filter(r => isValidDate(r.dateObj) && r.dateObj.getFullYear() === 2026 && r.month === 11 && r.dateObj.getDate() >= 4 && r.dateObj.getDate() <= 17); 
         } else if (currentMonth === 12) {
             infoBox.innerHTML = "ℹ️ <b>11월 2차 챌린지는 종료되었습니다.</b> (에르고만 인정 / 1등 5만 원 / 10회 달성 전원 3만 원)";
             ruleBox.innerHTML = "💡 규칙: 11월 18일 ~ 12월 1일 | 하루 최대 2회 인정 | 에르고(로잉머신)만 인정";
             curData = allData.filter(r => {
+                if (!isValidDate(r.dateObj) || r.dateObj.getFullYear() !== 2026) return false;
                 let month = r.dateObj.getMonth() + 1;
                 let day = r.dateObj.getDate();
                 return (month === 11 && day >= 18 && day <= 30) || (month === 12 && day === 1);
@@ -1165,10 +1217,9 @@
         }
     }
 
-    // 🌱 ③ 9~12월 잔디 심기 히트맵 렌더링
+    // 🌱 ③ 9~12월 잔디 심기 히트맵 렌더링 (2학기 기록만 반영)
     function renderHeatmap(myDAsc) {
-        let validDates = myDAsc.filter(r => r.dateObj && !isNaN(r.dateObj.getTime()));
-        let year = validDates.length > 0 ? validDates[validDates.length - 1].dateObj.getFullYear() : new Date().getFullYear();
+        let year = 2026;
 
         currentHeatmapDayMap = {};
         myDAsc.forEach(r => {
@@ -1261,28 +1312,36 @@
         bar.innerHTML = `<b>${m}월 ${d}일 (${logs.length}회)</b> — ${items}`;
     }
 
-    // 📉 ① 1k / 2k 측정 기록 추이 그래프 + PR 뱃지 (위로 갈수록 큰 시간, 단축될수록 하향)
+    // 📉 ① 1k / 2k 측정 기록 추이 그래프 + PR 뱃지 (2026년 8월 이전 기록 포함, 위로 갈수록 큰 시간 / 단축될수록 하향)
     function setTestChartDist(dist) {
         activeTestDist = dist;
         let btns = document.querySelectorAll('#test-dist-toggles .viz-toggle-btn');
         btns[0].classList.toggle('active', dist === 1000);
         btns[1].classList.toggle('active', dist === 2000);
-        renderTestChart(currentMyDAsc);
+        renderTestChart(currentMyTestAsc);
     }
 
-    function renderTestChart(myDAsc) {
+    function renderTestChart(testSourceAsc) {
         if (testChartInstance) { testChartInstance.destroy(); testChartInstance = null; }
 
-        let tests = myDAsc.filter(r => isTestRecord(r) && getTestDistance(r) === activeTestDist && r.timeSec !== null);
+        let tests = testSourceAsc.filter(r => getTestDistance(r) === activeTestDist && r.timeSec !== null);
         let badgeBox = document.getElementById('test-pr-badges');
         let chartWrap = document.getElementById('test-chart-wrap');
+        let preSemNote = document.getElementById('test-presem-note');
         let emptyBox = document.getElementById('test-chart-empty');
 
         if (tests.length === 0) {
             badgeBox.innerHTML = '';
             chartWrap.style.display = 'none';
+            preSemNote.style.display = 'none';
             emptyBox.style.display = 'block';
             emptyBox.innerHTML = `${activeTestDist === 1000 ? '1k' : '2k'} 측정 시간 데이터가 아직 없습니다.<br>구글 시트에 <b>소요 시간</b> 열(예: <code>4:22.9</code>)을 추가하거나 메모에 기록을 남기면 측정 기록 추이 그래프가 자동으로 그려집니다.`;
+            return;
+        }
+        if (typeof Chart === 'undefined') {
+            chartWrap.style.display = 'none';
+            emptyBox.style.display = 'block';
+            emptyBox.innerText = '차트 라이브러리(Chart.js)를 불러오지 못했습니다.';
             return;
         }
 
@@ -1296,7 +1355,11 @@
         let latestSec = times[times.length - 1];
         let diffFromFirst = latestSec - firstSec;
 
-        let prDate = tests[prIdx].dateStr.split(' ')[0].slice(5);
+        let multiYear = new Set(tests.map(r => r.dateObj.getFullYear())).size > 1;
+        let hasPreSem = tests.some(r => r.dateObj < SEM2_START);
+
+        let prYmd = tests[prIdx].dateStr.split(' ')[0];
+        let prDate = multiYear ? prYmd.slice(2) : prYmd.slice(5);
         let deltaHtml = '';
         if (tests.length >= 2) {
             if (diffFromFirst < 0) {
@@ -1315,8 +1378,22 @@
             ${deltaHtml}
         `;
 
-        let labels = tests.map(r => r.dateStr.split(' ')[0].slice(5));
-        let pointColors = times.map((v, i) => i === prIdx ? '#ecc94b' : '#ff4b4b');
+        if (hasPreSem) {
+            preSemNote.style.display = 'block';
+            preSemNote.innerText = '● 회색 점: 2026년 8월 이전 기록 (2학기 출석·횟수 집계 제외)';
+        } else {
+            preSemNote.style.display = 'none';
+        }
+
+        let labels = tests.map(r => {
+            let ymd = r.dateStr.split(' ')[0];
+            return multiYear ? ymd.slice(2) : ymd.slice(5);
+        });
+        let pointColors = tests.map((r, i) => {
+            if (i === prIdx) return '#ecc94b';
+            if (r.dateObj < SEM2_START) return '#718096';
+            return '#ff4b4b';
+        });
         let pointRadii = times.map((v, i) => i === prIdx ? 7 : 5);
 
         let ctx = document.getElementById('test-chart-canvas').getContext('2d');
@@ -1346,6 +1423,11 @@
                     legend: { display: false },
                     tooltip: {
                         callbacks: {
+                            title: items => {
+                                let row = tests[items[0].dataIndex];
+                                let dateTxt = row.dateStr.split(' ')[0];
+                                return row.dateObj < SEM2_START ? `${dateTxt} (2학기 이전)` : dateTxt;
+                            },
                             label: ctx => {
                                 let sec = ctx.parsed.y;
                                 let pace = sec / (activeTestDist / 500);
@@ -1375,7 +1457,7 @@
         });
     }
 
-    // ⚡ ② 평균 500m 페이스 추이 차트 (에르고 롱 vs 인터벌, 위로 갈수록 큰 시간 / 단축될수록 하향)
+    // ⚡ ② 평균 500m 페이스 추이 차트 (에르고 롱 vs 인터벌, 2학기 일반 훈련만 반영)
     function setPaceScope(scope) {
         activePaceScope = scope;
         let btns = document.querySelectorAll('#pace-scope-toggles .viz-toggle-btn');
@@ -1390,6 +1472,7 @@
 
         let paceLogs = myDAsc.filter(r =>
             r.isErgo &&
+            !isTestRecord(r) &&
             r.paceSec !== null &&
             (r.catGroup === 'long' || r.catGroup === 'interval') &&
             (activePaceScope === 'all' || r.catScope === activePaceScope)
@@ -1404,6 +1487,12 @@
             chartWrap.style.display = 'none';
             emptyBox.style.display = 'block';
             emptyBox.innerHTML = `표시할 500m 페이스 데이터가 아직 없습니다.<br>구글 시트에 <b>평균 500m 페이스</b> 열(예: <code>2:11.4</code>)이나 <b>소요 시간</b> 열을 추가하면 롱·인터벌 페이스 추이가 표시됩니다.`;
+            return;
+        }
+        if (typeof Chart === 'undefined') {
+            chartWrap.style.display = 'none';
+            emptyBox.style.display = 'block';
+            emptyBox.innerText = '차트 라이브러리(Chart.js)를 불러오지 못했습니다.';
             return;
         }
 
@@ -1512,6 +1601,11 @@
         let myDAsc = [...myD].sort((a,b) => a.dateObj - b.dateObj || a.idx - b.idx);
         currentMyDAsc = myDAsc;
 
+        // 1k/2k 측정 그래프 & 측정 목록 전용: 2026년 8월 이전 기록까지 포함 (잔디·횟수·거리 등에는 미반영)
+        currentMyTestAsc = allData
+            .filter(r => r.name === name && isValidDate(r.dateObj) && r.dateObj <= SEM2_END && isTestRecord(r))
+            .sort((a,b) => a.dateObj - b.dateObj || a.idx - b.idx);
+
         // 공통 초기화
         document.getElementById('progress-section').style.display = 'none';
         document.getElementById('stamp-section').style.display = 'none';
@@ -1533,7 +1627,7 @@
             document.getElementById('summary-mypage-extra').style.display = 'block';
             document.getElementById('my-log-title').innerText = "📝 월별 전체 인증 내역";
 
-            // 0) 6개 운동 구분 분포 배지
+            // 0) 6개 운동 구분 분포 배지 (2학기만)
             let catCounts = {};
             myDAsc.forEach(r => { catCounts[r.catKey] = (catCounts[r.catKey] || 0) + 1; });
             let orderedCats = ['개인-롱', '개인-인터벌', '정규-롱', '정규-인터벌', '정규훈련', '사이클', '러닝', '기타'];
@@ -1546,16 +1640,16 @@
             });
             document.getElementById('my-category-pills').innerHTML = catHtml;
 
-            // ③ 9~12월 출석 잔디 히트맵
+            // ③ 9~12월 출석 잔디 히트맵 (2학기만)
             renderHeatmap(myDAsc);
 
-            // ① 1k / 2k 측정 기록 추이 그래프
-            let has1k = myDAsc.some(r => isTestRecord(r) && getTestDistance(r) === 1000 && r.timeSec !== null);
-            let has2k = myDAsc.some(r => isTestRecord(r) && getTestDistance(r) === 2000 && r.timeSec !== null);
+            // ① 1k / 2k 측정 기록 추이 그래프 (2026년 8월 이전 기록 포함)
+            let has1k = currentMyTestAsc.some(r => getTestDistance(r) === 1000 && r.timeSec !== null);
+            let has2k = currentMyTestAsc.some(r => getTestDistance(r) === 2000 && r.timeSec !== null);
             activeTestDist = (!has1k && has2k) ? 2000 : 1000;
             setTestChartDist(activeTestDist);
 
-            // ② 평균 500m 페이스 추이 차트
+            // ② 평균 500m 페이스 추이 차트 (2학기만)
             activePaceScope = 'all';
             setPaceScope('all');
 
@@ -1577,16 +1671,24 @@
             });
             document.getElementById('my-month-cards').innerHTML = mCardHtml;
 
-            // 2) 1k / 2k 측정 기록 목록 (과거 → 최신순)
-            let testLogs = myDAsc.filter(r => isTestRecord(r));
+            // 2) 1k / 2k 측정 기록 목록 (2026년 8월 이전 기록 + 사진 보기 포함)
+            let testLogs = currentMyTestAsc;
             if (testLogs.length > 0) {
                 document.getElementById('my-test-section').style.display = 'block';
                 let tHtml = '';
                 testLogs.forEach(r => {
+                    let isPreSem = r.dateObj < SEM2_START;
+                    let badgeHtml = isPreSem
+                        ? `<span class="test-badge pre-sem">이전</span>`
+                        : `<span class="test-badge">측정</span>`;
                     let cap = r.dist > 0 ? `${r.dist.toLocaleString()}m` : '-';
                     let recStr = r.timeSec ? `<b>${formatSec(r.timeSec)}</b>` + (r.paceSec ? `<br><span style="font-size:0.75rem;color:var(--text-muted);">(${formatSec(r.paceSec)})</span>` : '') : '-';
-                    let photoBtn = r.photo ? `<button class="photo-mini-btn" onclick="openModal('${r.photo}')">보기</button>` : '-';
-                    tHtml += `<tr><td>${r.dateStr.split(' ')[0]}</td><td><span class="test-badge">측정</span>${r.catKey}</td><td>${cap}</td><td>${recStr}</td><td>${r.memo}</td><td>${photoBtn}</td></tr>`;
+                    let photoBtn = (r.photos && r.photos.length > 0)
+                        ? r.photos.map((url, idx) =>
+                            `<button class="photo-mini-btn" onclick="openModal('${url}')">${r.photos.length > 1 ? `보기${idx + 1}` : '보기'}</button>`
+                          ).join(' ')
+                        : '-';
+                    tHtml += `<tr><td>${r.dateStr.split(' ')[0]}</td><td>${badgeHtml}${r.catKey}</td><td>${cap}</td><td>${recStr}</td><td>${r.memo}</td><td style="white-space:nowrap;">${photoBtn}</td></tr>`;
                 });
                 document.querySelector('#my-test-table tbody').innerHTML = tHtml;
             } else {
@@ -1713,7 +1815,7 @@
             document.querySelector('#my-table tbody').innerHTML = tb;
         }
 
-        // 내 인증 사진 모아보기: 아래로 스크롤할수록 과거 → 최신순
+        // 내 인증 사진 모아보기: 아래로 스크롤할수록 과거 → 최신순 (2학기만)
         let myP = myDAsc.filter(r => r.photos && r.photos.length > 0);
         let phtml = myP.length ? '' : '<div style="color:var(--text-muted); font-size:0.9rem;">등록된 사진이 없습니다.</div>';
         myP.forEach(r => {
