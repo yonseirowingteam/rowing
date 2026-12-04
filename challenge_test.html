@@ -710,7 +710,6 @@
         if (!s) return null;
         s = s.replace(/오전|오후|AM|PM/gi, '').trim();
 
-        // hh:mm:ss 형태 (구글 시트가 4:22를 4:22:00으로 바꾼 경우 포함)
         let m3 = s.match(/^(\d{1,2}):(\d{1,2}):(\d{1,2}(?:\.\d+)?)$/);
         if (m3) {
             let a = parseInt(m3[1], 10);
@@ -720,12 +719,10 @@
             if (c === 0 && a <= 20) return a * 60 + b;
             return a * 3600 + b * 60 + c;
         }
-        // m:ss 또는 m:ss.d 형태
         let m2 = s.match(/^(\d{1,2}):([0-5]?\d(?:\.\d+)?)$/);
         if (m2) {
             return parseInt(m2[1], 10) * 60 + parseFloat(m2[2]);
         }
-        // 4분 22.9초 또는 4'22.9" 형태
         let mk = s.match(/^(\d{1,2})\s*[분']\s*([0-5]?\d(?:\.\d+)?)\s*[초"]?$/);
         if (mk) {
             return parseInt(mk[1], 10) * 60 + parseFloat(mk[2]);
@@ -798,15 +795,19 @@
             allData = [];
             let submissionMap = {};
 
-            // 💡 헤더 행에서 소요시간 / 평균페이스 열 위치 자동 탐지
+            // 💡 헤더 행에서 소요시간 / 평균페이스 / AI 판독(무시) 열 위치 자동 탐지
             let headers = (results.data[0] || []).map(h => String(h || '').toLowerCase());
             let timeColIdx = -1;
             let paceColIdx = -1;
+            let ignoredCols = new Set();
             for (let c = 4; c < headers.length; c++) {
                 let h = headers[c];
-                if (paceColIdx === -1 && (h.includes('페이스') || h.includes('pace') || h.includes('500'))) {
+                let hNoSpace = h.replace(/\s/g, '');
+                if (hNoSpace.includes('ai판독') || hNoSpace.includes('판독상태') || hNoSpace.includes('판독거리')) {
+                    ignoredCols.add(c);
+                } else if (paceColIdx === -1 && (h.includes('페이스') || h.includes('pace') || h.includes('500'))) {
                     paceColIdx = c;
-                } else if (timeColIdx === -1 && (h.includes('시간') || h.includes('time') || h.includes('측정')) && !h.includes('타임스탬프')) {
+                } else if (timeColIdx === -1 && (h.includes('시간') || h.includes('소요') || h.includes('time') || h.includes('측정')) && !h.includes('타임스탬프')) {
                     timeColIdx = c;
                 }
             }
@@ -831,7 +832,7 @@
                     let paceSec = (paceColIdx !== -1 && row[paceColIdx]) ? parseTimeToSec(row[paceColIdx]) : null;
 
                     for (let c = 4; c < row.length; c++) {
-                        if (c === timeColIdx || c === paceColIdx) continue;
+                        if (c === timeColIdx || c === paceColIdx || ignoredCols.has(c)) continue;
                         let cell = (row[c] || '').trim();
                         if (!cell) continue;
                         let foundUrls = extractDriveUrls(cell);
@@ -858,7 +859,6 @@
                             for (let tm of tMatches) {
                                 let sec = parseTimeToSec(tm);
                                 let tDist = getTestDistance(tempObj);
-                                // 1k는 보통 2:30(150s) 이상, 2k는 보통 5:30(330s) 이상
                                 if ((tDist === 1000 && sec >= 150) || (tDist === 2000 && sec >= 330)) {
                                     timeSec = sec;
                                     break;
@@ -1176,12 +1176,11 @@
             currentHeatmapDayMap[r.dateOnly].push(r);
         });
 
-        let rangeStart = new Date(year, 8, 1);   // 9월 1일
-        let rangeEnd = new Date(year, 11, 31);   // 12월 31일
+        let rangeStart = new Date(year, 8, 1);
+        let rangeEnd = new Date(year, 11, 31);
 
-        // 월요일 시작 기준으로 그리드 시작/끝 정렬
         let gridStart = new Date(rangeStart);
-        let startDay = (gridStart.getDay() + 6) % 7; // 월=0 ... 일=6
+        let startDay = (gridStart.getDay() + 6) % 7;
         gridStart.setDate(gridStart.getDate() - startDay);
 
         let gridEnd = new Date(rangeEnd);
@@ -1191,7 +1190,6 @@
         let totalDays = Math.round((gridEnd - gridStart) / 86400000) + 1;
         let numWeeks = Math.ceil(totalDays / 7);
 
-        // 최장 연속 출석(Streak) 및 활동일 계산
         let maxStreak = 0, curStreak = 0, activeDays = 0;
         for (let d = new Date(rangeStart); d <= rangeEnd; d.setDate(d.getDate() + 1)) {
             let key = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
@@ -1204,7 +1202,6 @@
             }
         }
 
-        // 월 라벨 위치 계산
         let monthLabels = Array(numWeeks).fill('');
         let seenMonths = new Set();
         let cellsHtml = '';
@@ -1285,7 +1282,7 @@
             badgeBox.innerHTML = '';
             chartWrap.style.display = 'none';
             emptyBox.style.display = 'block';
-            emptyBox.innerHTML = `${activeTestDist === 1000 ? '1k' : '2k'} 측정 시간 데이터가 아직 없습니다.<br>구글 시트에 <b>소요시간</b> 열(예: <code>4:22.9</code>)을 추가하거나 메모에 기록을 남기면 우상향 성장 그래프가 자동으로 그려집니다.`;
+            emptyBox.innerHTML = `${activeTestDist === 1000 ? '1k' : '2k'} 측정 시간 데이터가 아직 없습니다.<br>구글 시트에 <b>소요 시간</b> 열(예: <code>4:22.9</code>)을 추가하거나 메모에 기록을 남기면 우상향 성장 그래프가 자동으로 그려집니다.`;
             return;
         }
 
@@ -1297,7 +1294,7 @@
         let prIdx = times.indexOf(prSec);
         let firstSec = times[0];
         let latestSec = times[times.length - 1];
-        let diffFromFirst = latestSec - firstSec; // 음수일수록 단축
+        let diffFromFirst = latestSec - firstSec;
 
         let prDate = tests[prIdx].dateStr.split(' ')[0].slice(5);
         let deltaHtml = '';
@@ -1334,7 +1331,7 @@
                     backgroundColor: 'rgba(255, 75, 75, 0.12)',
                     borderWidth: 2.5,
                     tension: 0.25,
-                    fill: 'end', // Y축 반전 시 아래쪽으로 채우기
+                    fill: 'end',
                     pointBackgroundColor: pointColors,
                     pointBorderColor: '#ffffff',
                     pointBorderWidth: 2,
@@ -1359,7 +1356,7 @@
                 },
                 scales: {
                     y: {
-                        reverse: true, // 빠를수록(시간이 짧을수록) 위로 상승
+                        reverse: true,
                         grace: '15%',
                         ticks: {
                             callback: val => formatSec(val)
@@ -1399,7 +1396,7 @@
             badgeBox.innerHTML = '';
             chartWrap.style.display = 'none';
             emptyBox.style.display = 'block';
-            emptyBox.innerHTML = `표시할 500m 페이스 데이터가 아직 없습니다.<br>구글 시트에 <b>평균페이스</b> 열(예: <code>2:11.4</code>)이나 <b>소요시간</b> 열을 추가하면 롱·인터벌 페이스 추이가 표시됩니다.`;
+            emptyBox.innerHTML = `표시할 500m 페이스 데이터가 아직 없습니다.<br>구글 시트에 <b>평균 500m 페이스</b> 열(예: <code>2:11.4</code>)이나 <b>소요 시간</b> 열을 추가하면 롱·인터벌 페이스 추이가 표시됩니다.`;
             return;
         }
 
@@ -1471,7 +1468,7 @@
                 },
                 scales: {
                     y: {
-                        reverse: true, // 페이스가 빠를수록 위로 상승
+                        reverse: true,
                         grace: '15%',
                         ticks: {
                             callback: val => formatSec(val)
@@ -1504,7 +1501,6 @@
         document.getElementById('my-log-title').innerText = "📝 최근 인증 내역";
 
         if (currentMonth === 0) {
-            // 🏅 2학기 총결산 개인 기록실
             document.getElementById('lbl-ticket').innerText = "2학기 총 인증";
             document.getElementById('my-ticket').innerText = `${s.count} 회`;
             document.getElementById('my-ticket-detail').innerText = `총 출석 일수: ${s.days}일`;
@@ -1532,7 +1528,7 @@
             // ③ 9~12월 출석 잔디 히트맵
             renderHeatmap(myDAsc);
 
-            // ① 1k / 2k 측정 기록 우상향 그래프 (기록 있는 종목 우선 자동 선택)
+            // ① 1k / 2k 측정 기록 우상향 그래프
             let has1k = myDAsc.some(r => isTestRecord(r) && getTestDistance(r) === 1000 && r.timeSec !== null);
             let has2k = myDAsc.some(r => isTestRecord(r) && getTestDistance(r) === 2000 && r.timeSec !== null);
             activeTestDist = (!has1k && has2k) ? 2000 : 1000;
@@ -1778,6 +1774,12 @@
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
         btn.classList.add('active'); document.getElementById(id).classList.add('active');
+        if (id === 'tab-mypage') {
+            setTimeout(() => {
+                if (testChartInstance) testChartInstance.resize();
+                if (paceChartInstance) paceChartInstance.resize();
+            }, 50);
+        }
     }
 </script>
 
