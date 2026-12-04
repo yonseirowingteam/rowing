@@ -1375,7 +1375,7 @@
         });
     }
 
-    // ⚡ ② 평균 500m 페이스 추이 차트 (에르고 롱 vs 인터벌)
+    // ⚡ ② 평균 500m 페이스 추이 차트 (에르고 롱 vs 인터벌, 위로 갈수록 큰 시간 / 단축될수록 하향)
     function setPaceScope(scope) {
         activePaceScope = scope;
         let btns = document.querySelectorAll('#pace-scope-toggles .viz-toggle-btn');
@@ -1412,6 +1412,10 @@
 
         let longPaces = paceLogs.filter(r => r.catGroup === 'long').map(r => r.paceSec);
         let intPaces = paceLogs.filter(r => r.catGroup === 'interval').map(r => r.paceSec);
+        let firstLongIdx = paceLogs.findIndex(r => r.catGroup === 'long');
+        let firstIntIdx = paceLogs.findIndex(r => r.catGroup === 'interval');
+        let firstLongSec = firstLongIdx !== -1 ? paceLogs[firstLongIdx].paceSec : null;
+        let firstIntSec = firstIntIdx !== -1 ? paceLogs[firstIntIdx].paceSec : null;
 
         let bHtml = '';
         if (longPaces.length > 0) {
@@ -1467,20 +1471,30 @@
                         callbacks: {
                             label: ctx => {
                                 let row = paceLogs[ctx.dataIndex];
+                                let sec = ctx.parsed.y;
                                 let distStr = row.dist > 0 ? ` (${row.dist.toLocaleString()}m)` : '';
-                                return ` ${row.catKey}: ${formatSec(ctx.parsed.y)}/500m${distStr}`;
+                                let lines = [` ${row.catKey}: ${formatSec(sec)}/500m${distStr}`];
+                                let baseSec = row.catGroup === 'long' ? firstLongSec : firstIntSec;
+                                let baseIdx = row.catGroup === 'long' ? firstLongIdx : firstIntIdx;
+                                if (baseSec !== null && ctx.dataIndex > baseIdx) {
+                                    let diff = sec - baseSec;
+                                    if (diff < 0) lines.push(` 첫 기록 대비: ${diff.toFixed(1)}초 단축`);
+                                    else if (diff > 0) lines.push(` 첫 기록 대비: +${diff.toFixed(1)}초`);
+                                    else lines.push(` 첫 기록과 동일`);
+                                }
+                                return lines;
                             }
                         }
                     }
                 },
                 scales: {
                     y: {
-                        reverse: true,
+                        reverse: false,
                         grace: '15%',
                         ticks: {
                             callback: val => formatSec(val)
                         },
-                        title: { display: true, text: '/500m (위로 갈수록 빠름 ↑)', font: { size: 11 } }
+                        title: { display: true, text: '/500m (아래로 갈수록 단축 ↓)', font: { size: 11 } }
                     }
                 }
             }
