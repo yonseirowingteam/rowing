@@ -422,7 +422,7 @@
         .modal-content { margin: auto; display: block; max-width: 90%; max-height: 80vh; border-radius: 8px; animation: zoom 0.3s ease; object-fit: contain; }
         .modal-close { position: absolute; top: 15px; right: 25px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; }
         
-        #loading { text-align: center; padding: 50px; font-size: 1.2rem; color: var(--text-muted); }
+        #loading { text-align: center; padding: 50px 15px; font-size: 1.1rem; color: var(--text-muted); }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes zoom { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     </style>
@@ -640,6 +640,14 @@
 </div>
 
 <script>
+    window.onerror = function(msg, src, line) {
+        const el = document.getElementById('loading');
+        if (el) {
+            el.style.display = 'block';
+            el.innerHTML = `⚠️ 스크립트 오류가 발생했습니다 (${line}행)<br><span style="font-size:0.85rem; color:#d93025;">${msg}</span>`;
+        }
+    };
+
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQKSCkdKmmNi07nmmO5RN6vDmt_dobOqdCpluVAoP-91dyu36nyuMjuXJXMXrzQDquOq9seEpHtN5_6/pub?gid=995447885&single=true&output=csv";
     const TARGET_METERS = 50000;
     const SEM2_START = new Date(2026, 8, 1);                 // 2026-09-01 00:00:00 (2학기 시작)
@@ -800,125 +808,154 @@
         return `${dateObj.getFullYear()}-${m}-${d} ${hh}:${mm}`;
     }
 
-    Papa.parse(CSV_URL, {
-        download: true, header: false, skipEmptyLines: true,
-        complete: function(results) {
-            allData = [];
-            let submissionMap = {};
+    function processParsedData(results) {
+        allData = [];
+        let submissionMap = {};
 
-            // 💡 헤더 행에서 소요시간 / 평균페이스 / AI 판독(무시) 열 위치 자동 탐지
-            let headers = (results.data[0] || []).map(h => String(h || '').toLowerCase());
-            let timeColIdx = -1;
-            let paceColIdx = -1;
-            let ignoredCols = new Set();
-            for (let c = 4; c < headers.length; c++) {
-                let h = headers[c];
-                let hNoSpace = h.replace(/\s/g, '');
-                if (hNoSpace.includes('ai판독') || hNoSpace.includes('판독상태') || hNoSpace.includes('판독거리')) {
-                    ignoredCols.add(c);
-                } else if (paceColIdx === -1 && (h.includes('페이스') || h.includes('pace') || h.includes('500'))) {
-                    paceColIdx = c;
-                } else if (timeColIdx === -1 && (h.includes('시간') || h.includes('소요') || h.includes('time') || h.includes('측정')) && !h.includes('타임스탬프')) {
-                    timeColIdx = c;
-                }
+        // 💡 헤더 행에서 소요시간 / 평균페이스 / AI 판독(무시) 열 위치 자동 탐지 (사진·메모 열 오탐 방지)
+        let headers = (results.data[0] || []).map(h => String(h || '').toLowerCase());
+        let timeColIdx = -1;
+        let paceColIdx = -1;
+        let ignoredCols = new Set();
+        const isMetaMediaCol = h => h.includes('사진') || h.includes('링크') || h.includes('url') || h.includes('첨부') || h.includes('메모') || h.includes('소감') || h.includes('한마디');
+
+        for (let c = 4; c < headers.length; c++) {
+            let h = headers[c];
+            let hNoSpace = h.replace(/\s/g, '');
+            if (hNoSpace.includes('ai판독') || hNoSpace.includes('판독상태') || hNoSpace.includes('판독거리')) {
+                ignoredCols.add(c);
+            } else if (!isMetaMediaCol(h) && paceColIdx === -1 && (h.includes('페이스') || h.includes('pace') || h.includes('500'))) {
+                paceColIdx = c;
+            } else if (!isMetaMediaCol(h) && timeColIdx === -1 && (hNoSpace.includes('소요시간') || ((h.includes('시간') || h.includes('소요') || h.includes('time')) && !h.includes('타임스탬프')))) {
+                timeColIdx = c;
             }
+        }
 
-            for (let i = 1; i < results.data.length; i++) {
-                let row = results.data[i];
-                let rawDate = row[0] || ''; let rawName = row[1] || ''; let rawDist = row[2] || '0';
-                let rawType = row[3] || '';
+        for (let i = 1; i < results.data.length; i++) {
+            let row = results.data[i];
+            let rawDate = row[0] || ''; let rawName = row[1] || ''; let rawDist = row[2] || '0';
+            let rawType = row[3] || '';
 
-                if (rawName.trim() !== '' && rawDate.trim() !== '') {
-                    let cleanName = rawName.replace(/\s/g, '');
-                    let dObj = parseDate(rawDate);
-                    let dist = parseInt(String(rawDist).replace(/,/g, '')) || 0;
-                    
-                    let catInfo = classifyCategory(rawType);
-                    let isErgoStr = catInfo.isErgo;
-                    let ergoDist = isErgoStr ? dist : 0;
+            if (rawName.trim() !== '' && rawDate.trim() !== '') {
+                let cleanName = rawName.replace(/\s/g, '');
+                let dObj = parseDate(rawDate);
+                let dist = parseInt(String(rawDist).replace(/,/g, '')) || 0;
+                
+                let catInfo = classifyCategory(rawType);
+                let isErgoStr = catInfo.isErgo;
+                let ergoDist = isErgoStr ? dist : 0;
 
-                    let photos = [];
-                    let memoParts = [];
-                    let timeSec = (timeColIdx !== -1 && row[timeColIdx]) ? parseTimeToSec(row[timeColIdx]) : null;
-                    let paceSec = (paceColIdx !== -1 && row[paceColIdx]) ? parseTimeToSec(row[paceColIdx]) : null;
+                let photos = [];
+                let memoParts = [];
+                let timeSec = (timeColIdx !== -1 && row[timeColIdx]) ? parseTimeToSec(row[timeColIdx]) : null;
+                let paceSec = (paceColIdx !== -1 && row[paceColIdx]) ? parseTimeToSec(row[paceColIdx]) : null;
 
-                    for (let c = 4; c < row.length; c++) {
-                        if (c === timeColIdx || c === paceColIdx || ignoredCols.has(c)) continue;
-                        let cell = (row[c] || '').trim();
-                        if (!cell) continue;
-                        let foundUrls = extractDriveUrls(cell);
-                        if (foundUrls.length > 0) {
-                            foundUrls.forEach(u => {
-                                if (!photos.includes(u)) photos.push(u);
-                            });
-                        } else {
-                            memoParts.push(cell);
-                        }
+                for (let c = 4; c < row.length; c++) {
+                    if (c === timeColIdx || c === paceColIdx || ignoredCols.has(c)) continue;
+                    let cell = (row[c] || '').trim();
+                    if (!cell) continue;
+                    let foundUrls = extractDriveUrls(cell);
+                    if (foundUrls.length > 0) {
+                        foundUrls.forEach(u => {
+                            if (!photos.includes(u)) photos.push(u);
+                        });
+                    } else {
+                        memoParts.push(cell);
                     }
-                    let rawMemo = memoParts.join(' ');
+                }
+                let rawMemo = memoParts.join(' ');
 
-                    // 💡 전용 열에 값이 비어 있을 때 메모 텍스트에서 페이스/기록 보조 추출
-                    if (paceSec === null && rawMemo) {
-                        let pMatch = rawMemo.match(/(\d{1,2}:[0-5]\d(?:\.\d)?)\s*(?:\/500m?|페이스|pace)/i) ||
-                                     rawMemo.match(/(?:페이스|pace)\s*[:：]?\s*(\d{1,2}:[0-5]\d(?:\.\d)?)/i);
-                        if (pMatch) paceSec = parseTimeToSec(pMatch[1]);
-                    }
-                    let tempObj = { type: rawType, memo: rawMemo, isErgo: isErgoStr, dist: dist };
-                    if (timeSec === null && rawMemo && isTestRecord(tempObj)) {
-                        let tMatches = rawMemo.match(/\b(\d{1,2}:[0-5]\d(?:\.\d)?)\b/g);
-                        if (tMatches) {
-                            for (let tm of tMatches) {
-                                let sec = parseTimeToSec(tm);
-                                let tDist = getTestDistance(tempObj);
-                                if ((tDist === 1000 && sec >= 150) || (tDist === 2000 && sec >= 330)) {
-                                    timeSec = sec;
-                                    break;
-                                }
+                // 💡 전용 열에 값이 비어 있을 때 메모 텍스트에서 페이스/기록 보조 추출
+                if (paceSec === null && rawMemo) {
+                    let pMatch = rawMemo.match(/(\d{1,2}:[0-5]\d(?:\.\d)?)\s*(?:\/500m?|페이스|pace)/i) ||
+                                 rawMemo.match(/(?:페이스|pace)\s*[:：]?\s*(\d{1,2}:[0-5]\d(?:\.\d)?)/i);
+                    if (pMatch) paceSec = parseTimeToSec(pMatch[1]);
+                }
+                let tempObj = { type: rawType, memo: rawMemo, isErgo: isErgoStr, dist: dist };
+                if (timeSec === null && rawMemo && isTestRecord(tempObj)) {
+                    let tMatches = rawMemo.match(/\b(\d{1,2}:[0-5]\d(?:\.\d)?)\b/g);
+                    if (tMatches) {
+                        for (let tm of tMatches) {
+                            let sec = parseTimeToSec(tm);
+                            let tDist = getTestDistance(tempObj);
+                            if ((tDist === 1000 && sec >= 150) || (tDist === 2000 && sec >= 330)) {
+                                timeSec = sec;
+                                break;
                             }
                         }
                     }
-
-                    // 💡 거리와 시간/페이스 중 하나만 있어도 나머지 자동 보완 계산
-                    if (isErgoStr && dist > 0) {
-                        if (paceSec === null && timeSec !== null) {
-                            let calcP = timeSec / (dist / 500);
-                            if (calcP >= 60 && calcP <= 300) paceSec = calcP;
-                        } else if (timeSec === null && paceSec !== null && (dist === 1000 || dist === 2000)) {
-                            timeSec = paceSec * (dist / 500);
-                        }
-                    }
-
-                    let submissionKey = `${cleanName}__${rawDate.trim()}`;
-                    if (submissionMap[submissionKey]) {
-                        let existing = submissionMap[submissionKey];
-                        photos.forEach(u => {
-                            if (!existing.photos.includes(u)) existing.photos.push(u);
-                        });
-                        if (!existing.photo && existing.photos.length > 0) existing.photo = existing.photos[0];
-                        if (!existing.memo && rawMemo) existing.memo = rawMemo;
-                        if (existing.timeSec === null && timeSec !== null) existing.timeSec = timeSec;
-                        if (existing.paceSec === null && paceSec !== null) existing.paceSec = paceSec;
-                        continue;
-                    }
-
-                    let dataObj = {
-                        idx: i, dateObj: dObj, month: isValidDate(dObj) ? dObj.getMonth() + 1 : 0,
-                        dateStr: formatDateTime(dObj), dateOnly: isValidDate(dObj) ? `${dObj.getFullYear()}-${dObj.getMonth()+1}-${dObj.getDate()}` : '0-0-0',
-                        name: cleanName, type: rawType, catKey: catInfo.key, catGroup: catInfo.group, catScope: catInfo.scope,
-                        dist: dist, ergoDist: ergoDist, isErgo: isErgoStr,
-                        timeSec: timeSec, paceSec: paceSec,
-                        photos: photos, photo: photos[0] || null, memo: rawMemo
-                    };
-                    submissionMap[submissionKey] = dataObj;
-                    allData.push(dataObj);
                 }
+
+                // 💡 거리와 시간/페이스 중 하나만 있어도 나머지 자동 보완 계산
+                if (isErgoStr && dist > 0) {
+                    if (paceSec === null && timeSec !== null) {
+                        let calcP = timeSec / (dist / 500);
+                        if (calcP >= 60 && calcP <= 300) paceSec = calcP;
+                    } else if (timeSec === null && paceSec !== null && (dist === 1000 || dist === 2000)) {
+                        timeSec = paceSec * (dist / 500);
+                    }
+                }
+
+                let submissionKey = `${cleanName}__${rawDate.trim()}`;
+                if (submissionMap[submissionKey]) {
+                    let existing = submissionMap[submissionKey];
+                    photos.forEach(u => {
+                        if (!existing.photos.includes(u)) existing.photos.push(u);
+                    });
+                    if (!existing.photo && existing.photos.length > 0) existing.photo = existing.photos[0];
+                    if (!existing.memo && rawMemo) existing.memo = rawMemo;
+                    if (existing.timeSec === null && timeSec !== null) existing.timeSec = timeSec;
+                    if (existing.paceSec === null && paceSec !== null) existing.paceSec = paceSec;
+                    continue;
+                }
+
+                let dataObj = {
+                    idx: i, dateObj: dObj, month: isValidDate(dObj) ? dObj.getMonth() + 1 : 0,
+                    dateStr: formatDateTime(dObj), dateOnly: isValidDate(dObj) ? `${dObj.getFullYear()}-${dObj.getMonth()+1}-${dObj.getDate()}` : '0-0-0',
+                    name: cleanName, type: rawType, catKey: catInfo.key, catGroup: catInfo.group, catScope: catInfo.scope,
+                    dist: dist, ergoDist: ergoDist, isErgo: isErgoStr,
+                    timeSec: timeSec, paceSec: paceSec,
+                    photos: photos, photo: photos[0] || null, memo: rawMemo
+                };
+                submissionMap[submissionKey] = dataObj;
+                allData.push(dataObj);
             }
-            document.getElementById('loading').style.display = 'none';
-            document.getElementById('app').style.display = 'block';
-            loadSeason();
-        },
-        error: function(err) { document.getElementById('loading').innerText = "데이터를 불러오는 중 오류가 발생했습니다."; }
-    });
+        }
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        loadSeason();
+    }
+
+    async function loadCSVData() {
+        const loadingEl = document.getElementById('loading');
+        if (typeof Papa === 'undefined') {
+            loadingEl.innerHTML = '⚠️ 외부 라이브러리(PapaParse)를 불러오지 못했습니다.<br><span style="font-size:0.85rem;">인터넷 연결 또는 브라우저 차단 설정을 확인해 주세요.</span>';
+            return;
+        }
+        try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 15000);
+            const res = await fetch(CSV_URL, { redirect: 'follow', signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error(`HTTP ${res.status} 응답 오류`);
+            const csvText = await res.text();
+            if (!csvText || csvText.trim().startsWith('<!DOCTYPE') || csvText.trim().startsWith('<html')) {
+                throw new Error('CSV 대신 HTML 페이지가 반환되었습니다. 구글 시트 [파일 → 공유 → 웹에 게시] 상태를 확인해 주세요.');
+            }
+            const results = Papa.parse(csvText, { header: false, skipEmptyLines: true });
+            processParsedData(results);
+        } catch (err) {
+            let hint = '';
+            if (location.protocol === 'file:') {
+                hint = '<br><br>💡 <b>로컬 파일(file://)</b>로 바로 열면 브라우저 보안 정책(CORS) 때문에 구글 시트 로드가 차단될 수 있습니다.<br>GitHub Pages에 올려 <b>https://</b> 주소로 열거나, 맥 터미널에서 <code>python3 -m http.server 8000</code> 실행 후 <code>http://localhost:8000</code>으로 확인해 주세요.';
+            } else if (err.name === 'AbortError') {
+                hint = '<br>구글 시트 응답 시간이 15초를 초과했습니다. 잠시 후 새로고침해 주세요.';
+            }
+            loadingEl.innerHTML = `⚠️ 데이터를 불러오지 못했습니다.<br><span style="font-size:0.85rem; color:#d93025;">원인: ${err.message}</span>${hint}`;
+        }
+    }
+
+    loadCSVData();
 
     function loadSeason() {
         currentMonth = parseInt(document.getElementById('season-select').value);
@@ -1298,6 +1335,12 @@
             emptyBox.innerHTML = `${activeTestDist === 1000 ? '1k' : '2k'} 측정 시간 데이터가 아직 없습니다.<br>구글 시트에 <b>소요 시간</b> 열(예: <code>4:22.9</code>)을 추가하거나 메모에 기록을 남기면 측정 기록 추이 그래프가 자동으로 그려집니다.`;
             return;
         }
+        if (typeof Chart === 'undefined') {
+            chartWrap.style.display = 'none';
+            emptyBox.style.display = 'block';
+            emptyBox.innerText = '차트 라이브러리(Chart.js)를 불러오지 못했습니다.';
+            return;
+        }
 
         chartWrap.style.display = 'block';
         emptyBox.style.display = 'none';
@@ -1411,7 +1454,7 @@
         });
     }
 
-    // ⚡ ② 평균 500m 페이스 추이 차트 (에르고 롱 vs 인터벌, 2학기 기록만 반영)
+    // ⚡ ② 평균 500m 페이스 추이 차트 (에르고 롱 vs 인터벌, 2학기 일반 훈련만 반영)
     function setPaceScope(scope) {
         activePaceScope = scope;
         let btns = document.querySelectorAll('#pace-scope-toggles .viz-toggle-btn');
@@ -1426,6 +1469,7 @@
 
         let paceLogs = myDAsc.filter(r =>
             r.isErgo &&
+            !isTestRecord(r) &&
             r.paceSec !== null &&
             (r.catGroup === 'long' || r.catGroup === 'interval') &&
             (activePaceScope === 'all' || r.catScope === activePaceScope)
@@ -1440,6 +1484,12 @@
             chartWrap.style.display = 'none';
             emptyBox.style.display = 'block';
             emptyBox.innerHTML = `표시할 500m 페이스 데이터가 아직 없습니다.<br>구글 시트에 <b>평균 500m 페이스</b> 열(예: <code>2:11.4</code>)이나 <b>소요 시간</b> 열을 추가하면 롱·인터벌 페이스 추이가 표시됩니다.`;
+            return;
+        }
+        if (typeof Chart === 'undefined') {
+            chartWrap.style.display = 'none';
+            emptyBox.style.display = 'block';
+            emptyBox.innerText = '차트 라이브러리(Chart.js)를 불러오지 못했습니다.';
             return;
         }
 
