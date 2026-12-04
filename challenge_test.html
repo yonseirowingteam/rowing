@@ -369,6 +369,9 @@
             border-radius: 4px;
             margin-right: 4px;
         }
+        .test-badge.pre-sem {
+            background: #718096;
+        }
         .photo-mini-btn {
             padding: 3px 8px;
             font-size: 0.75rem;
@@ -596,7 +599,7 @@
                     <div id="my-month-cards" class="month-summary-grid"></div>
 
                     <div id="my-test-section" style="display: none;">
-                        <h4 style="margin-bottom: 10px;">⏱️ 1k / 2k 측정 기록 목록 (2학기)</h4>
+                        <h4 style="margin-bottom: 10px;">⏱️ 1k / 2k 측정 기록 목록 (이전 기록 포함)</h4>
                         <div class="test-record-box">
                             <div style="overflow-x: auto;">
                                 <table id="my-test-table" style="margin-bottom: 0;">
@@ -667,7 +670,7 @@
     let activeTestDist = 1000;
     let activePaceScope = 'all';
     let currentMyDAsc = [];
-    let currentMyTestAsc = []; // 2026년 8월 이전 1k/2k 기록 포함 (그래프 전용)
+    let currentMyTestAsc = []; // 2026년 8월 이전 1k/2k 기록 포함 (그래프 & 측정 목록 전용)
     let currentHeatmapDayMap = {};
 
     function openModal(src) { document.getElementById('image-modal').style.display = "block"; document.getElementById('expanded-img').src = src; }
@@ -1598,7 +1601,7 @@
         let myDAsc = [...myD].sort((a,b) => a.dateObj - b.dateObj || a.idx - b.idx);
         currentMyDAsc = myDAsc;
 
-        // 1k/2k 측정 그래프 전용: 2026년 8월 이전 기록까지 포함 (잔디·횟수·거리 등에는 미반영)
+        // 1k/2k 측정 그래프 & 측정 목록 전용: 2026년 8월 이전 기록까지 포함 (잔디·횟수·거리 등에는 미반영)
         currentMyTestAsc = allData
             .filter(r => r.name === name && isValidDate(r.dateObj) && r.dateObj <= SEM2_END && isTestRecord(r))
             .sort((a,b) => a.dateObj - b.dateObj || a.idx - b.idx);
@@ -1668,16 +1671,24 @@
             });
             document.getElementById('my-month-cards').innerHTML = mCardHtml;
 
-            // 2) 1k / 2k 측정 기록 목록 (2학기만)
-            let testLogs = myDAsc.filter(r => isTestRecord(r));
+            // 2) 1k / 2k 측정 기록 목록 (2026년 8월 이전 기록 + 사진 보기 포함)
+            let testLogs = currentMyTestAsc;
             if (testLogs.length > 0) {
                 document.getElementById('my-test-section').style.display = 'block';
                 let tHtml = '';
                 testLogs.forEach(r => {
+                    let isPreSem = r.dateObj < SEM2_START;
+                    let badgeHtml = isPreSem
+                        ? `<span class="test-badge pre-sem">이전</span>`
+                        : `<span class="test-badge">측정</span>`;
                     let cap = r.dist > 0 ? `${r.dist.toLocaleString()}m` : '-';
                     let recStr = r.timeSec ? `<b>${formatSec(r.timeSec)}</b>` + (r.paceSec ? `<br><span style="font-size:0.75rem;color:var(--text-muted);">(${formatSec(r.paceSec)})</span>` : '') : '-';
-                    let photoBtn = r.photo ? `<button class="photo-mini-btn" onclick="openModal('${r.photo}')">보기</button>` : '-';
-                    tHtml += `<tr><td>${r.dateStr.split(' ')[0]}</td><td><span class="test-badge">측정</span>${r.catKey}</td><td>${cap}</td><td>${recStr}</td><td>${r.memo}</td><td>${photoBtn}</td></tr>`;
+                    let photoBtn = (r.photos && r.photos.length > 0)
+                        ? r.photos.map((url, idx) =>
+                            `<button class="photo-mini-btn" onclick="openModal('${url}')">${r.photos.length > 1 ? `보기${idx + 1}` : '보기'}</button>`
+                          ).join(' ')
+                        : '-';
+                    tHtml += `<tr><td>${r.dateStr.split(' ')[0]}</td><td>${badgeHtml}${r.catKey}</td><td>${cap}</td><td>${recStr}</td><td>${r.memo}</td><td style="white-space:nowrap;">${photoBtn}</td></tr>`;
                 });
                 document.querySelector('#my-test-table tbody').innerHTML = tHtml;
             } else {
