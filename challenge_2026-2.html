@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026-2 조정부 운동인증 챌린지</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚣‍♀️</text></svg>">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <style>
+        /* 기본 Streamlit 테마 */
+        :root {
+            --primary: #ff4b4b;
+            --bg: #ffffff;
+            --text-main: #31333F;
+            --text-muted: #7d7d8e;
+            --border: #e6e6e9;
+            --card-bg: #f0f2f6;
+            --font: 'Pretendard', -apple-system, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font); color: var(--text-main); background-color: var(--bg); margin: 0; padding: 20px 10px; line-height: 1.6; }
+        .container { max-width: 700px; margin: 0 auto; }
+        h1 { text-align: center; margin: 0 0 5px 0; font-size: 2rem; color: var(--text-main); }
+        .caption { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
+        .divider { height: 1px; background-color: var(--border); margin: 20px 0; }
+        
+        .info-box { background-color: #e8f4fd; color: #004280; padding: 15px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 20px; }
+        select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; margin-bottom: 15px; background-color: var(--bg); }
+
+        .tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 25px; }
+        .tab-btn { flex: 1; padding: 12px 5px; background: transparent; border: none; font-size: 1rem; color: var(--text-muted); cursor: pointer; transition: 0.2s; }
+        .tab-btn:hover { color: var(--primary); }
+        .tab-btn.active { color: var(--primary); font-weight: 600; border-bottom: 2px solid var(--primary); margin-bottom: -2px; }
+        .tab-content { display: none; animation: fadeIn 0.3s; }
+        .tab-content.active { display: block; }
+
+        .metric-row { display: flex; gap: 15px; margin-bottom: 25px; }
+        .metric-card { flex: 1; display: flex; flex-direction: column; }
+        .metric-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 3px; }
+        .metric-value { font-size: 1.8rem; font-weight: 700; color: var(--text-main); line-height: 1.2; }
+        .metric-delta { font-size: 0.85rem; color: var(--text-muted); margin-top: 3px; }
+
+        .rank-board { display: flex; gap: 10px; margin-bottom: 30px; text-align: center; }
+        .rank-card { flex: 1; background-color: var(--card-bg); padding: 15px 5px; border-radius: 10px; box-shadow: 1px 1px 3px rgba(0,0,0,0.05); }
+        .rank-card .medal { font-size: 1.6rem; margin-bottom: 5px; }
+        .rank-card .name { font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
+        .rank-card .ticket { font-size: 1rem; font-weight: 700; color: var(--primary); }
+
+        .progress-wrapper { margin-bottom: 15px; }
+        .progress-header { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px; }
+        .progress-bg { width: 100%; height: 12px; background-color: var(--border); border-radius: 6px; overflow: hidden; }
+        .progress-fill { height: 100%; background-color: var(--primary); transition: width 0.8s ease; }
+
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.9rem; }
+        th { text-align: left; padding: 10px; color: var(--text-muted); border-bottom: 1px solid var(--border); font-weight: 600; }
+        td { padding: 10px; border-bottom: 1px solid var(--border); }
+
+        .gallery-item { margin-bottom: 30px; }
+        .gallery-header { font-weight: 600; margin-bottom: 5px; }
+        .gallery-date { font-size: 0.85rem; color: var(--text-muted); font-weight: normal; }
+        .gallery-memo { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
+        .gallery-item img, .photo-grid-item img { width: 100%; border-radius: 8px; display: block; margin-top: 10px; cursor: pointer; transition: 0.3s; }
+        .gallery-item img:hover, .photo-grid-item img:hover { opacity: 0.8; }
+        
+        /* 다중 사진(2장 / 3장 이상) 갤러리 그리드 */
+        .gallery-multi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .gallery-multi-grid.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .gallery-multi-grid img { margin-top: 0; }
+        
+        .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .photo-grid-caption { font-size: 0.8rem; text-align: center; color: var(--text-muted); margin-top: 5px; }
+
+        /* 11/12월 시상대 CSS */
+        .podium-wrap { display: flex; align-items: flex-end; justify-content: center; height: 190px; margin: 20px 0 40px 0; gap: 8px; }
+        .podium-box { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; border-radius: 12px 12px 0 0; color: white; padding-top: 10px; font-weight: bold; position: relative; box-shadow: 0 -4px 10px rgba(0,0,0,0.1); }
+        .podium-1 { width: 34%; height: 100%; background: linear-gradient(135deg, #fbc2eb, #a6c1ee); z-index: 3; }
+        .podium-2 { width: 32%; height: 75%; background: linear-gradient(135deg, #e0c3fc, #8ec5fc); z-index: 2; }
+        .podium-3 { width: 32%; height: 60%; background: linear-gradient(135deg, #ffd1ff, #fad0c4); z-index: 1; }
+        .podium-medal { font-size: 1.8rem; margin-top: -30px; filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.2)); }
+        .podium-prize { font-size: 0.85rem; background: rgba(0,0,0,0.4); border-radius: 10px; padding: 3px 8px; margin-top: 5px; letter-spacing: 0.5px; }
+        .podium-name { margin-top: 8px; font-size: 1.1rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.4); }
+        .podium-score { font-size: 0.85rem; margin-top: 5px; font-weight: normal; }
+
+        /* 공통 레이싱 래퍼 CSS */
+        .race-row { display: flex; align-items: center; margin-bottom: 15px; }
+        .race-name { width: 75px; font-size: 0.9rem; font-weight: 600; text-align: right; margin-right: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-main); }
+        .race-score { width: 100px; font-size: 0.8rem; text-align: left; margin-left: 20px; color: var(--text-muted); line-height: 1.2; }
+        .race-score b { color: var(--text-main); font-size: 0.9rem; }
+        
+        /* 11월 1차 전용 레이싱 CSS */
+        .race-track-wrapper { flex: 1; background: var(--border); border-radius: 20px; height: 26px; position: relative; }
+        .race-fill.blue-grad { background: linear-gradient(90deg, #1a365d, #2b6cb0); height: 100%; border-radius: 20px; position: relative; transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); min-width: 5%; }
+        .race-boat { position: absolute; right: -16px; top: -3px; font-size: 22px; line-height: 26px; filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.3)); }
+
+        /* 11월 2차(시즌4) 전용 PM5 스타일 레이싱 트랙 */
+        .pm5-track { 
+            display: grid; 
+            grid-template-columns: repeat(14, 1fr); 
+            gap: 2px; 
+            flex: 1; 
+            position: relative; 
+            height: 24px; 
+            background: #e6e6e9; 
+            border-radius: 4px; 
+            box-shadow: inset 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        .pm5-block { height: 100%; background: transparent; border-radius: 2px; transition: background-color 0.5s ease; }
+        .pm5-block.blue { background: linear-gradient(180deg, #2b6cb0, #1a365d); box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+        .pm5-block.fire { background: linear-gradient(180deg, #f6d365, #ff5858); box-shadow: 0 0 6px rgba(255,88,88,0.8); }
+        .pm5-finish { position: absolute; left: calc((100% / 14) * 10); top: -16px; font-size: 1.4rem; transform: translateX(-50%); z-index: 5; filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.3)); }
+        .pm5-finish-line { position: absolute; left: calc((100% / 14) * 10); top: -3px; bottom: -3px; width: 3px; background: rgba(255, 215, 0, 0.9); box-shadow: 0 0 5px rgba(255, 215, 0, 0.8); z-index: 4; border-radius: 2px; }
+        .pm5-boat { position: absolute; top: -6px; font-size: 20px; z-index: 10; transition: left 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); transform: translateX(-50%); filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.4)); }
+
+        /* 11/12월 전용 내 기록실 출석부(스탬프) UI CSS */
+        .stamp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-bottom: 20px; }
+        .stamp-box { 
+            aspect-ratio: 1; border: 2px dashed var(--border); border-radius: 10px; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 1.1rem; color: var(--border); font-weight: bold; background-color: var(--bg); transition: 0.3s; 
+        }
+        .stamp-box.stamped { 
+            border: 2px solid var(--primary); background-color: #fff0f0; color: var(--primary); 
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* 🏅 총결산 전용 UI CSS */
+        .summary-banner {
+            background: linear-gradient(135deg, #1a365d, #2b6cb0);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .summary-banner-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .summary-stat-val { font-size: 1.4rem; font-weight: 700; }
+        .summary-stat-lbl { font-size: 0.8rem; opacity: 0.85; }
+        .summary-sub { font-size: 0.85rem; margin-top: 12px; background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 20px; display: inline-block; }
+
+        /* 운동 구분 배지 요약 */
+        .cat-pill-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+        .cat-pill {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 16px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+        .cat-pill.long { background: #ebf4ff; color: #1e4e8c; border-color: #bee3f8; }
+        .cat-pill.interval { background: #fff5f5; color: #c53030; border-color: #fed7d7; }
+        .cat-pill.other { background: #f0fff4; color: #276749; border-color: #c6f6d5; }
+
+        .month-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .month-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 12px 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+        .month-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .month-card-title { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
+        .month-card-cnt { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin: 2px 0; }
+        .month-card-dist { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* 📈 개인 성장 시각화 카드 (차트 & PR 뱃지) */
+        .viz-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .viz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .viz-title { font-size: 1rem; font-weight: 700; color: var(--text-main); margin: 0; }
+        .viz-toggle-group { display: flex; gap: 5px; }
+        .viz-toggle-btn {
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .viz-toggle-btn.active { background: var(--text-main); color: white; border-color: var(--text-main); }
+        
+        .badge-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .pr-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .pr-badge.gold { background: #fff9db; color: #b7791f; border: 1px solid #f6e05e; }
+        .pr-badge.delta-good { background: #e6fffa; color: #234e52; border: 1px solid #81e6d9; }
+        .pr-badge.delta-neutral { background: var(--card-bg); color: var(--text-muted); border: 1px solid var(--border); }
+        .pr-badge.blue { background: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8; }
+        .pr-badge.red { background: #fff5f5; color: #c53030; border: 1px solid #fed7d7; }
+
+        .chart-container {
+            position: relative;
+            height: 220px;
+            width: 100%;
+        }
+        .chart-empty {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px 15px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .chart-sub-note {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        /* 🌱 깃허브 스타일 잔디 심기 히트맵 CSS */
+        .heatmap-scroll { overflow-x: auto; padding-bottom: 6px; }
+        .heatmap-inner { display: inline-block; min-width: 100%; }
+        .hm-months {
+            display: grid;
+            gap: 3px;
+            margin-left: 24px;
+            margin-bottom: 4px;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .hm-body { display: flex; gap: 4px; }
+        .hm-weekdays {
+            display: grid;
+            grid-template-rows: repeat(7, 15px);
+            gap: 3px;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            width: 20px;
+            text-align: right;
+            line-height: 15px;
+        }
+        .hm-grid {
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-rows: repeat(7, 15px);
+            gap: 3px;
+        }
+        .hm-cell {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+            background: #ebedf0;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .hm-cell:hover { transform: scale(1.2); outline: 1px solid rgba(0,0,0,0.3); z-index: 2; }
+        .hm-cell.out { background: transparent; cursor: default; pointer-events: none; }
+        .hm-cell.lvl-1 { background: #9be9a8; }
+        .hm-cell.lvl-2 { background: #216e39; }
+        .hm-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .hm-legend { display: flex; align-items: center; gap: 4px; }
+        .hm-legend-box { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+        .hm-detail-bar {
+            margin-top: 8px;
+            padding: 8px 10px;
+            background: var(--card-bg);
+            border-radius: 6px;
+            font-size: 0.82rem;
+            color: var(--text-main);
+        }
+
+        .quick-nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(4px);
+            padding: 10px 0;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            z-index: 50;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 15px;
+        }
+        .quick-btn {
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .quick-btn:hover, .quick-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .test-record-box {
+            background: #fff8f0;
+            border: 1px solid #ffd8a8;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .test-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 4px;
+        }
+        .test-badge.pre-sem {
+            background: #718096;
+        }
+        .photo-mini-btn {
+            padding: 3px 8px;
+            font-size: 0.75rem;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+        .photo-mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+        .month-divider-header {
+            background: var(--card-bg);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin: 20px 0 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            scroll-margin-top: 60px;
+        }
+        .load-more-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .load-more-btn:hover { background: #e2e6ee; }
+
+        /* 모바일 환경 최적화 */
+        @media (max-width: 450px) { 
+            .stamp-grid { gap: 5px; } 
+            .stamp-box { font-size: 0.8rem; border-radius: 6px; border-width: 1.5px; }
+            .stamp-box.stamped { border-width: 1.5px; }
+            .month-summary-grid { grid-template-columns: repeat(2, 1fr); }
+            .summary-stat-val { font-size: 1.15rem; }
+            .hm-cell { width: 13px; height: 13px; }
+            .hm-grid, .hm-weekdays { grid-template-rows: repeat(7, 13px); }
+            .hm-weekdays { line-height: 13px; }
+        }
+
+        .modal { display: none; position: fixed; z-index: 1000; padding-top: 60px; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); backdrop-filter: blur(5px); }
+        .modal-content { margin: auto; display: block; max-width: 90%; max-height: 80vh; border-radius: 8px; animation: zoom 0.3s ease; object-fit: contain; }
+        .modal-close { position: absolute; top: 15px; right: 25px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; }
+        
+        #loading { text-align: center; padding: 50px 15px; font-size: 1.1rem; color: var(--text-muted); }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes zoom { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚣‍♀️ 운동인증 챌린지</h1>
+    <div class="caption">One team, one spirit.</div>
+    <div class="divider"></div>
+
+    <div id="loading">데이터를 불러오는 중입니다... 🚣</div>
+
+    <div id="app" style="display: none;">
+        <select id="season-select" onchange="loadSeason()">
+            <option value="0">🏅 2학기 총결산 (전체 기록 모아보기)</option>
+            <option value="12">🏆 11월 2차 (시즌4 - 종료)</option>
+            <option value="11">🏆 11월 1차 (시즌3 - 종료)</option>
+            <option value="10">🏆 10월 (시즌2 - 종료)</option>
+            <option value="9">🏆 9월 (시즌1 - 종료)</option>
+        </select>
+        
+        <div id="season-info" class="info-box"></div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('tab-rank', this)">🏆 랭킹 보드</button>
+            <button class="tab-btn" onclick="openTab('tab-mypage', this)">👤 내 기록실</button>
+            <button class="tab-btn" onclick="openTab('tab-gallery', this)">📸 갤러리</button>
+        </div>
+
+        <div id="tab-rank" class="tab-content active">
+            <h3 style="margin-top:0;">🔥 <span class="month-txt"></span> 명예의 전당</h3>
+            <div id="rule-caption" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;"></div>
+            
+            <div id="rank-summary" style="display: none;">
+                <div id="team-summary-banner"></div>
+                <h4 style="margin-bottom: 10px;">🔥 최다 인증 횟수 (Top 3)</h4>
+                <div id="sum-top-count" class="rank-board"></div>
+                <h4 style="margin-bottom: 10px;">📅 최다 출석 일수 (Top 3)</h4>
+                <div id="sum-top-days" class="rank-board"></div>
+                <h4 style="margin-bottom: 10px;">🚣 2학기 에르고 누적 거리 (Top 5)</h4>
+                <div id="sum-top-dist"></div>
+            </div>
+
+            <div id="rank-standard" style="display: none;">
+                <h4 style="margin-bottom: 10px;">🎟️ 추첨권 획득 순위</h4>
+                <div id="rank-tickets" class="rank-board"></div>
+                <h4 style="margin-bottom: 10px;">🚣 에르고 누적 거리 순위 (Top 5)</h4>
+                <div id="rank-distance"></div>
+            </div>
+
+            <div id="rank-november" style="display: none;">
+                <h4 style="margin-bottom: 0px; text-align: center; color: var(--text-main);">🏆 명예의 시상대 (Top 3)</h4>
+                <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">상금 5만 / 3만 / 1만</p>
+                <div id="nov-podium" class="podium-wrap"></div>
+                
+                <h4 style="margin-bottom: 15px; margin-top: 30px;">🏁 11월 1차 레이싱 트랙 (Top 10)</h4>
+                <div id="nov-race"></div>
+            </div>
+
+            <div id="rank-december" style="display: none;">
+                <h4 style="margin-bottom: 0px; text-align: center; color: var(--text-main);">🏆 명예의 시상대 (Top 3)</h4>
+                <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">1등 5만원 / 10회 달성자 전원 3만원</p>
+                <div id="dec-podium" class="podium-wrap"></div>
+                
+                <h4 style="margin-bottom: 15px; margin-top: 30px;">🏁 11월 2차 에르고 트랙 (Top 10)</h4>
+                <div id="dec-race"></div>
+            </div>
+        </div>
+
+        <div id="tab-mypage" class="tab-content">
+            <h3 style="margin-top:0;">🔍 <span class="month-txt"></span> 내 기록 찾아보기</h3>
+            <select id="member-select" onchange="renderMyPage()">
+                <option value="">본인의 이름을 선택하세요</option>
+            </select>
+
+            <div id="mypage-content" style="display: none; margin-top: 20px;">
+                <div class="metric-row">
+                    <div class="metric-card">
+                        <div class="metric-label" id="lbl-ticket">내 추첨권</div>
+                        <div class="metric-value" id="my-ticket">0 장</div>
+                        <div class="metric-delta" id="my-ticket-detail"></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label" id="lbl-ergo">내 에르고 누적</div>
+                        <div class="metric-value" id="my-ergo">0 m</div>
+                        <div class="metric-delta" id="my-ergo-detail"></div>
+                    </div>
+                </div>
+
+                <div id="progress-section" style="display: none;">
+                    <h4 style="margin-bottom: 10px;" id="lbl-progress">🎯 50,000m 보너스(3장) 진행도</h4>
+                    <div class="progress-wrapper">
+                        <div class="progress-header">
+                            <span id="my-progress-msg"></span>
+                            <span id="my-progress-remain" style="color: var(--text-muted);"></span>
+                        </div>
+                        <div class="progress-bg">
+                            <div class="progress-fill" id="my-progress-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="stamp-section" style="display: none;">
+                    <h4 id="stamp-section-title" style="margin-bottom: 10px;">🗓️ 14일 출석부 스탬프</h4>
+                    <div class="stamp-grid" id="stamp-grid-container"></div>
+                </div>
+
+                <!-- 🏅 총결산 전용: 종목 분포 + 출석 잔디 + 1k/2k 기록 추이 + 500m 페이스 차트 + 월별 요약 -->
+                <div id="summary-mypage-extra" style="display: none;">
+                    <div id="my-category-pills" class="cat-pill-wrap"></div>
+
+                    <!-- ③ 잔디 심기 히트맵 -->
+                    <div class="viz-card">
+                        <div class="viz-header">
+                            <h4 class="viz-title">🌱 9~12월 출석 잔디</h4>
+                            <span id="hm-streak-badge" style="font-size:0.8rem; font-weight:700; color:#216e39;"></span>
+                        </div>
+                        <div class="heatmap-scroll">
+                            <div class="heatmap-inner" id="my-heatmap"></div>
+                        </div>
+                        <div class="hm-footer">
+                            <span id="hm-summary-text"></span>
+                            <div class="hm-legend">
+                                <span>0회</span>
+                                <span class="hm-legend-box" style="background:#ebedf0;"></span>
+                                <span>1회</span>
+                                <span class="hm-legend-box" style="background:#9be9a8;"></span>
+                                <span>2회+</span>
+                                <span class="hm-legend-box" style="background:#216e39;"></span>
+                            </div>
+                        </div>
+                        <div id="hm-detail-bar" class="hm-detail-bar">잔디 칸을 클릭하면 해당 날짜의 운동 기록을 볼 수 있습니다.</div>
+                    </div>
+
+                    <!-- ① 1k / 2k 측정 기록 추이 그래프 + PR 뱃지 (2026년 8월 이전 기록 포함) -->
+                    <div class="viz-card">
+                        <div class="viz-header">
+                            <h4 class="viz-title">📉 1k / 2k 측정 기록 추이</h4>
+                            <div class="viz-toggle-group" id="test-dist-toggles">
+                                <button class="viz-toggle-btn active" onclick="setTestChartDist(1000)">1k (1,000m)</button>
+                                <button class="viz-toggle-btn" onclick="setTestChartDist(2000)">2k (2,000m)</button>
+                            </div>
+                        </div>
+                        <div id="test-pr-badges" class="badge-row"></div>
+                        <div id="test-chart-wrap" class="chart-container">
+                            <canvas id="test-chart-canvas"></canvas>
+                        </div>
+                        <div id="test-presem-note" class="chart-sub-note" style="display:none;"></div>
+                        <div id="test-chart-empty" class="chart-empty" style="display:none;"></div>
+                    </div>
+
+                    <!-- ② 평균 500m 페이스 추이 차트 -->
+                    <div class="viz-card">
+                        <div class="viz-header">
+                            <h4 class="viz-title">⚡ 평균 500m 페이스 추이 (롱 vs 인터벌)</h4>
+                            <div class="viz-toggle-group" id="pace-scope-toggles">
+                                <button class="viz-toggle-btn active" onclick="setPaceScope('all')">전체</button>
+                                <button class="viz-toggle-btn" onclick="setPaceScope('개인')">개인</button>
+                                <button class="viz-toggle-btn" onclick="setPaceScope('정규')">정규</button>
+                            </div>
+                        </div>
+                        <div id="pace-summary-badges" class="badge-row"></div>
+                        <div id="pace-chart-wrap" class="chart-container">
+                            <canvas id="pace-chart-canvas"></canvas>
+                        </div>
+                        <div id="pace-chart-empty" class="chart-empty" style="display:none;"></div>
+                    </div>
+
+                    <h4 style="margin-bottom: 10px;">📅 월별 운동 요약 (클릭 시 이동)</h4>
+                    <div id="my-month-cards" class="month-summary-grid"></div>
+
+                    <div id="my-test-section" style="display: none;">
+                        <h4 style="margin-bottom: 10px;">⏱️ 1k / 2k 측정 기록 목록 </h4>
+                        <div class="test-record-box">
+                            <div style="overflow-x: auto;">
+                                <table id="my-test-table" style="margin-bottom: 0;">
+                                    <thead><tr><th>날짜</th><th>종목</th><th>거리</th><th>기록(/500m)</th><th>메모</th><th>사진</th></tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 30px; margin-bottom: 10px;" id="my-log-title">📝 최근 인증 내역</h4>
+                <div id="my-month-quick-nav" class="quick-nav" style="display: none;"></div>
+                
+                <div id="my-table-standard" style="overflow-x: auto;">
+                    <table id="my-table">
+                        <thead><tr><th>날짜</th><th>운동종류</th><th>내용(거리)</th><th>메모</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div id="my-table-monthly" style="display: none;"></div>
+
+                <h4 style="margin-top: 30px; margin-bottom: 15px;">📸 내 인증 사진 모아보기</h4>
+                <div id="my-gallery" class="photo-grid"></div>
+            </div>
+        </div>
+
+        <div id="tab-gallery" class="tab-content">
+            <h3 style="margin-top:0;">📸 <span class="month-txt"></span> 훈련 갤러리</h3>
+            <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">부원들의 뜨거운 땀방울을 확인하세요!</div>
+            <div id="gallery-month-filter" class="quick-nav" style="display: none;"></div>
+            <div id="global-gallery"></div>
+            <button id="gallery-load-more" class="load-more-btn" style="display: none;" onclick="loadMoreGallery()">사진 더보기</button>
+        </div>
+    </div>
+</div>
+
+<div id="image-modal" class="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img class="modal-content" id="expanded-img">
+</div>
+
+<script>
+    window.onerror = function(msg, src, line) {
+        const el = document.getElementById('loading');
+        if (el) {
+            el.style.display = 'block';
+            el.innerHTML = `⚠️ 스크립트 오류가 발생했습니다 (${line}행)<br><span style="font-size:0.85rem; color:#d93025;">${msg}</span>`;
+        }
+    };
+
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQKSCkdKmmNi07nmmO5RN6vDmt_dobOqdCpluVAoP-91dyu36nyuMjuXJXMXrzQDquOq9seEpHtN5_6/pub?gid=995447885&single=true&output=csv";
+    const TARGET_METERS = 50000;
+    const SEM2_START = new Date(2026, 8, 1);                 // 2026-09-01 00:00:00 (2학기 시작)
+    const SEM2_END = new Date(2026, 11, 31, 23, 59, 59);     // 2026-12-31 23:59:59 (2학기 종료)
+    const isValidDate = d => d && !isNaN(d.getTime());
+    
+    let allData = [];
+    let curData = [];
+    let ticketStats = [];
+    let currentMonth = 0; // 0: 2학기 총결산
+    let galleryFilterMonth = 'all';
+    let galleryLimit = 10;
+
+    // 개인 성장 차트 상태
+    let testChartInstance = null;
+    let paceChartInstance = null;
+    let activeTestDist = 1000;
+    let activePaceScope = 'all';
+    let currentMyDAsc = [];
+    let currentMyTestAsc = []; // 2026년 8월 이전 1k/2k 기록 포함 (그래프 & 측정 목록 전용)
+    let currentHeatmapDayMap = {};
+
+    function openModal(src) { document.getElementById('image-modal').style.display = "block"; document.getElementById('expanded-img').src = src; }
+    function closeModal() { document.getElementById('image-modal').style.display = "none"; }
+
+    function extractDriveUrls(text) {
+        if (!text) return [];
+        let urls = [];
+        let parts = String(text).split(/[\s,]+/);
+        parts.forEach(part => {
+            if (part.includes('drive.google.com') || part.includes('docs.google.com') || part.includes('googleusercontent.com')) {
+                let match = part.match(/id=([a-zA-Z0-9_-]+)/) || part.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                if (match) {
+                    let url = `https://lh3.googleusercontent.com/d/${match[1]}`;
+                    if (!urls.includes(url)) urls.push(url);
+                }
+            }
+        });
+        return urls;
+    }
+
+    // 💡 운동 구분 분류 (개인-롱, 개인-인터벌, 정규-롱, 정규-인터벌, 사이클, 러닝 + 기존 호환)
+    function classifyCategory(rawType) {
+        let t = (rawType || '').replace(/\s/g, '');
+        let low = t.toLowerCase();
+
+        if (t.includes('사이클') || t.includes('자전거')) {
+            return { key: '사이클', group: 'non-ergo', scope: '개인', isErgo: false };
+        }
+        if (t.includes('러닝') || t.includes('달리기')) {
+            return { key: '러닝', group: 'non-ergo', scope: '개인', isErgo: false };
+        }
+        if (t.includes('헬스')) {
+            return { key: '기타', group: 'non-ergo', scope: '개인', isErgo: false };
+        }
+
+        let isReg = t.includes('정규');
+        let isInd = t.includes('개인');
+        let isLong = t.includes('롱') || low.includes('long');
+        let isInt = t.includes('인터벌') || low.includes('interval');
+
+        if (isReg && isLong) return { key: '정규-롱', group: 'long', scope: '정규', isErgo: true };
+        if (isReg && isInt) return { key: '정규-인터벌', group: 'interval', scope: '정규', isErgo: true };
+        if (isInd && isLong) return { key: '개인-롱', group: 'long', scope: '개인', isErgo: true };
+        if (isInd && isInt) return { key: '개인-인터벌', group: 'interval', scope: '개인', isErgo: true };
+
+        // 기존 데이터 호환 (롱, 인터벌, 정규훈련)
+        if (isLong) return { key: '개인-롱', group: 'long', scope: '개인', isErgo: true };
+        if (isInt) return { key: '개인-인터벌', group: 'interval', scope: '개인', isErgo: true };
+        if (isReg) return { key: '정규훈련', group: 'ergo', scope: '정규', isErgo: true };
+
+        return { key: rawType || '에르고', group: 'ergo', scope: '개인', isErgo: true };
+    }
+
+    // 💡 시간 문자열(m:ss, m:ss.d, 시트 자동변환 hh:mm:00 등)을 초(sec)로 변환
+    function parseTimeToSec(val) {
+        if (val === null || val === undefined) return null;
+        let s = String(val).trim();
+        if (!s) return null;
+        s = s.replace(/오전|오후|AM|PM/gi, '').trim();
+
+        let m3 = s.match(/^(\d{1,2}):(\d{1,2}):(\d{1,2}(?:\.\d+)?)$/);
+        if (m3) {
+            let a = parseInt(m3[1], 10);
+            let b = parseInt(m3[2], 10);
+            let c = parseFloat(m3[3]);
+            if (a === 0) return b * 60 + c;
+            if (c === 0 && a <= 20) return a * 60 + b;
+            return a * 3600 + b * 60 + c;
+        }
+        let m2 = s.match(/^(\d{1,2}):([0-5]?\d(?:\.\d+)?)$/);
+        if (m2) {
+            return parseInt(m2[1], 10) * 60 + parseFloat(m2[2]);
+        }
+        let mk = s.match(/^(\d{1,2})\s*[분']\s*([0-5]?\d(?:\.\d+)?)\s*[초"]?$/);
+        if (mk) {
+            return parseInt(mk[1], 10) * 60 + parseFloat(mk[2]);
+        }
+        return null;
+    }
+
+    function formatSec(sec) {
+        if (sec === null || sec === undefined || isNaN(sec)) return '-';
+        let mins = Math.floor(sec / 60);
+        let rem = (sec % 60).toFixed(1);
+        if (parseFloat(rem) >= 60) { mins++; rem = '0.0'; }
+        let parts = rem.split('.');
+        return `${mins}:${parts[0].padStart(2, '0')}.${parts[1]}`;
+    }
+
+    // 💡 1k / 2k 측정 기록 자동 판별 함수
+    function isTestRecord(r) {
+        let combined = `${r.type} ${r.memo}`.toLowerCase();
+        if (combined.includes('인터벌') || combined.includes('interval')) return false;
+        if (/1k|2k|측정|테스트|test|\btt\b/i.test(combined)) return true;
+        if (r.isErgo && (r.dist === 1000 || r.dist === 2000)) return true;
+        return false;
+    }
+
+    function getTestDistance(r) {
+        let combined = `${r.type} ${r.memo}`.toLowerCase();
+        if (r.dist === 1000 || /1k|1000m/i.test(combined)) return 1000;
+        if (r.dist === 2000 || /2k|2000m/i.test(combined)) return 2000;
+        return null;
+    }
+
+    function scrollToMonth(monthNum) {
+        let target = document.getElementById(`my-month-sec-${monthNum}`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function parseDate(str) {
+        if (!str) return null;
+        let s = str.trim();
+        if (!isNaN(s) && !s.includes(':')) return new Date((parseFloat(s) - 25569) * 86400 * 1000);
+        let nums = s.match(/\d+/g);
+        if (nums && nums.length >= 3) {
+            let y = parseInt(nums[0]); let m = parseInt(nums[1]); let d = parseInt(nums[2]);
+            if (y <= 12 && d > 1000) { let t = y; y = d; d = m; m = t; } 
+            else if (y < 100) y += 2000;
+            let date = new Date(y, m - 1, d);
+            if (nums.length >= 5) {
+                let hh = parseInt(nums[3]); let mm = parseInt(nums[4]); let ss = nums.length >= 6 ? parseInt(nums[5]) : 0;
+                let upStr = s.toUpperCase();
+                if ((upStr.includes('오후') || upStr.includes('PM')) && hh < 12) hh += 12;
+                if ((upStr.includes('오전') || upStr.includes('AM')) && hh === 12) hh = 0;
+                date.setHours(hh, mm, ss);
+            }
+            return date;
+        }
+        return new Date(str);
+    }
+
+    function formatDateTime(dateObj) {
+        if(!isValidDate(dateObj)) return "날짜 미상";
+        let m = String(dateObj.getMonth() + 1).padStart(2, '0'); let d = String(dateObj.getDate()).padStart(2, '0');
+        let hh = String(dateObj.getHours()).padStart(2, '0'); let mm = String(dateObj.getMinutes()).padStart(2, '0');
+        return `${dateObj.getFullYear()}-${m}-${d} ${hh}:${mm}`;
+    }
+
+    function processParsedData(results) {
+        allData = [];
+        let submissionMap = {};
+
+        // 💡 헤더 행에서 소요시간 / 평균페이스 / AI 판독(무시) 열 위치 자동 탐지 (사진·메모 열 오탐 방지)
+        let headers = (results.data[0] || []).map(h => String(h || '').toLowerCase());
+        let timeColIdx = -1;
+        let paceColIdx = -1;
+        let ignoredCols = new Set();
+        const isMetaMediaCol = h => h.includes('사진') || h.includes('링크') || h.includes('url') || h.includes('첨부') || h.includes('메모') || h.includes('소감') || h.includes('한마디');
+
+        for (let c = 4; c < headers.length; c++) {
+            let h = headers[c];
+            let hNoSpace = h.replace(/\s/g, '');
+            if (hNoSpace.includes('ai판독') || hNoSpace.includes('판독상태') || hNoSpace.includes('판독거리')) {
+                ignoredCols.add(c);
+            } else if (!isMetaMediaCol(h) && paceColIdx === -1 && (h.includes('페이스') || h.includes('pace') || h.includes('500'))) {
+                paceColIdx = c;
+            } else if (!isMetaMediaCol(h) && timeColIdx === -1 && (hNoSpace.includes('소요시간') || ((h.includes('시간') || h.includes('소요') || h.includes('time')) && !h.includes('타임스탬프')))) {
+                timeColIdx = c;
+            }
+        }
+
+        for (let i = 1; i < results.data.length; i++) {
+            let row = results.data[i];
+            let rawDate = row[0] || ''; let rawName = row[1] || ''; let rawDist = row[2] || '0';
+            let rawType = row[3] || '';
+
+            if (rawName.trim() !== '' && rawDate.trim() !== '') {
+                let cleanName = rawName.replace(/\s/g, '');
+                let dObj = parseDate(rawDate);
+                let dist = parseInt(String(rawDist).replace(/,/g, '')) || 0;
+                
+                let catInfo = classifyCategory(rawType);
+                let isErgoStr = catInfo.isErgo;
+                let ergoDist = isErgoStr ? dist : 0;
+
+                let photos = [];
+                let memoParts = [];
+                let timeSec = (timeColIdx !== -1 && row[timeColIdx]) ? parseTimeToSec(row[timeColIdx]) : null;
+                let paceSec = (paceColIdx !== -1 && row[paceColIdx]) ? parseTimeToSec(row[paceColIdx]) : null;
+
+                for (let c = 4; c < row.length; c++) {
+                    if (c === timeColIdx || c === paceColIdx || ignoredCols.has(c)) continue;
+                    let cell = (row[c] || '').trim();
+                    if (!cell) continue;
+                    let foundUrls = extractDriveUrls(cell);
+                    if (foundUrls.length > 0) {
+                        foundUrls.forEach(u => {
+                            if (!photos.includes(u)) photos.push(u);
+                        });
+                    } else {
+                        memoParts.push(cell);
+                    }
+                }
+                let rawMemo = memoParts.join(' ');
+
+                // 💡 전용 열에 값이 비어 있을 때 메모 텍스트에서 페이스/기록 보조 추출
+                if (paceSec === null && rawMemo) {
+                    let pMatch = rawMemo.match(/(\d{1,2}:[0-5]\d(?:\.\d)?)\s*(?:\/500m?|페이스|pace)/i) ||
+                                 rawMemo.match(/(?:페이스|pace)\s*[:：]?\s*(\d{1,2}:[0-5]\d(?:\.\d)?)/i);
+                    if (pMatch) paceSec = parseTimeToSec(pMatch[1]);
+                }
+                let tempObj = { type: rawType, memo: rawMemo, isErgo: isErgoStr, dist: dist };
+                if (timeSec === null && rawMemo && isTestRecord(tempObj)) {
+                    let tMatches = rawMemo.match(/\b(\d{1,2}:[0-5]\d(?:\.\d)?)\b/g);
+                    if (tMatches) {
+                        for (let tm of tMatches) {
+                            let sec = parseTimeToSec(tm);
+                            let tDist = getTestDistance(tempObj);
+                            if ((tDist === 1000 && sec >= 150) || (tDist === 2000 && sec >= 330)) {
+                                timeSec = sec;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                // 💡 거리와 시간/페이스 중 하나만 있어도 나머지 자동 보완 계산
+                if (isErgoStr && dist > 0) {
+                    if (paceSec === null && timeSec !== null) {
+                        let calcP = timeSec / (dist / 500);
+                        if (calcP >= 60 && calcP <= 300) paceSec = calcP;
+                    } else if (timeSec === null && paceSec !== null && (dist === 1000 || dist === 2000)) {
+                        timeSec = paceSec * (dist / 500);
+                    }
+                }
+
+                let submissionKey = `${cleanName}__${rawDate.trim()}`;
+                if (submissionMap[submissionKey]) {
+                    let existing = submissionMap[submissionKey];
+                    photos.forEach(u => {
+                        if (!existing.photos.includes(u)) existing.photos.push(u);
+                    });
+                    if (!existing.photo && existing.photos.length > 0) existing.photo = existing.photos[0];
+                    if (!existing.memo && rawMemo) existing.memo = rawMemo;
+                    if (existing.timeSec === null && timeSec !== null) existing.timeSec = timeSec;
+                    if (existing.paceSec === null && paceSec !== null) existing.paceSec = paceSec;
+                    continue;
+                }
+
+                let dataObj = {
+                    idx: i, dateObj: dObj, month: isValidDate(dObj) ? dObj.getMonth() + 1 : 0,
+                    dateStr: formatDateTime(dObj), dateOnly: isValidDate(dObj) ? `${dObj.getFullYear()}-${dObj.getMonth()+1}-${dObj.getDate()}` : '0-0-0',
+                    name: cleanName, type: rawType, catKey: catInfo.key, catGroup: catInfo.group, catScope: catInfo.scope,
+                    dist: dist, ergoDist: ergoDist, isErgo: isErgoStr,
+                    timeSec: timeSec, paceSec: paceSec,
+                    photos: photos, photo: photos[0] || null, memo: rawMemo
+                };
+                submissionMap[submissionKey] = dataObj;
+                allData.push(dataObj);
+            }
+        }
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        loadSeason();
+    }
+
+    async function loadCSVData() {
+        const loadingEl = document.getElementById('loading');
+        if (typeof Papa === 'undefined') {
+            loadingEl.innerHTML = '⚠️ 외부 라이브러리(PapaParse)를 불러오지 못했습니다.<br><span style="font-size:0.85rem;">인터넷 연결 또는 브라우저 차단 설정을 확인해 주세요.</span>';
+            return;
+        }
+        try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 15000);
+            const res = await fetch(CSV_URL, { redirect: 'follow', signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error(`HTTP ${res.status} 응답 오류`);
+            const csvText = await res.text();
+            if (!csvText || csvText.trim().startsWith('<!DOCTYPE') || csvText.trim().startsWith('<html')) {
+                throw new Error('CSV 대신 HTML 페이지가 반환되었습니다. 구글 시트 [파일 → 공유 → 웹에 게시] 상태를 확인해 주세요.');
+            }
+            const results = Papa.parse(csvText, { header: false, skipEmptyLines: true });
+            processParsedData(results);
+        } catch (err) {
+            let hint = '';
+            if (location.protocol === 'file:') {
+                hint = '<br><br>💡 <b>로컬 파일(file://)</b>로 바로 열면 브라우저 보안 정책(CORS) 때문에 구글 시트 로드가 차단될 수 있습니다.<br>GitHub Pages에 올려 <b>https://</b> 주소로 열거나, 맥 터미널에서 <code>python3 -m http.server 8000</code> 실행 후 <code>http://localhost:8000</code>으로 확인해 주세요.';
+            } else if (err.name === 'AbortError') {
+                hint = '<br>구글 시트 응답 시간이 15초를 초과했습니다. 잠시 후 새로고침해 주세요.';
+            }
+            loadingEl.innerHTML = `⚠️ 데이터를 불러오지 못했습니다.<br><span style="font-size:0.85rem; color:#d93025;">원인: ${err.message}</span>${hint}`;
+        }
+    }
+
+    loadCSVData();
+
+    function loadSeason() {
+        currentMonth = parseInt(document.getElementById('season-select').value);
+        let monthText = "";
+        if (currentMonth === 0) monthText = "2학기 총결산";
+        else if (currentMonth === 9) monthText = "9월";
+        else if (currentMonth === 10) monthText = "10월";
+        else if (currentMonth === 11) monthText = "11월 1차";
+        else if (currentMonth === 12) monthText = "11월 2차";
+        document.querySelectorAll('.month-txt').forEach(el => el.innerText = monthText);
+        
+        let infoBox = document.getElementById('season-info');
+        let ruleBox = document.getElementById('rule-caption');
+        
+        if (currentMonth === 0) {
+            infoBox.innerHTML = "🏅 <b>2학기 운동인증 챌린지 총결산!</b> (9월 ~ 12월 전체 기록 및 성장 그래프 아카이브)";
+            ruleBox.innerHTML = "💡 2학기(2026년 9~12월) 동안 부원 모두가 함께 쌓아 올린 전체 훈련 기록입니다. (전원 포함 집계)";
+            curData = allData.filter(r => isValidDate(r.dateObj) && r.dateObj >= SEM2_START && r.dateObj <= SEM2_END);
+        } else if (currentMonth === 9) {
+            infoBox.innerHTML = "ℹ️ <b>9월 챌린지는 종료되었습니다.</b> (기존 부원 전용 / 러닝 미포함)";
+            ruleBox.innerHTML = "💡 규칙: 인증 1회당 <b>1장</b> | 5만m 달성 <b>+3장</b>";
+            curData = allData.filter(r => isValidDate(r.dateObj) && r.dateObj.getFullYear() === 2026 && r.month === 9);
+            curData.forEach(r => r.ergoDist = r.dist);
+        } else if (currentMonth === 10) {
+            infoBox.innerHTML = "ℹ️ <b>10월 챌린지는 종료되었습니다.</b> (에르고 거리 랭킹)";
+            ruleBox.innerHTML = "💡 규칙: 인증 1회당 <b>1장</b> | 에르고 5만m 달성 <b>+3장</b> | 에르고 랭킹 1~3위 <b>+3, +2, +1장</b>";
+            curData = allData.filter(r => isValidDate(r.dateObj) && r.dateObj.getFullYear() === 2026 && r.month === 10);
+        } else if (currentMonth === 11) {
+            infoBox.innerHTML = "ℹ️ <b>11월 1차 챌린지는 종료되었습니다.</b>";
+            ruleBox.innerHTML = "💡 규칙: 기간 내 최대 14회 (하루 1회만 인정) | 4명 이상 동점 시 에르고 횟수로 순위 결정";
+            curData = allData.filter(r => isValidDate(r.dateObj) && r.dateObj.getFullYear() === 2026 && r.month === 11 && r.dateObj.getDate() >= 4 && r.dateObj.getDate() <= 17); 
+        } else if (currentMonth === 12) {
+            infoBox.innerHTML = "ℹ️ <b>11월 2차 챌린지는 종료되었습니다.</b> (에르고만 인정 / 1등 5만 원 / 10회 달성 전원 3만 원)";
+            ruleBox.innerHTML = "💡 규칙: 11월 18일 ~ 12월 1일 | 하루 최대 2회 인정 | 에르고(로잉머신)만 인정";
+            curData = allData.filter(r => {
+                if (!isValidDate(r.dateObj) || r.dateObj.getFullYear() !== 2026) return false;
+                let month = r.dateObj.getMonth() + 1;
+                let day = r.dateObj.getDate();
+                return (month === 11 && day >= 18 && day <= 30) || (month === 12 && day === 1);
+            });
+        }
+
+        calcStats();
+        renderRank();
+        
+        let select = document.getElementById('member-select');
+        select.innerHTML = '<option value="">본인의 이름을 선택하세요</option>';
+        [...new Set(curData.map(r => r.name))].sort().forEach(nm => { select.innerHTML += `<option value="${nm}">${nm}</option>`; });
+        document.getElementById('mypage-content').style.display = 'none';
+        
+        galleryFilterMonth = 'all';
+        galleryLimit = 10;
+        renderGallery();
+    }
+
+    function calcStats() {
+        if (currentMonth === 0) {
+            let map = {};
+            curData.forEach(r => {
+                if (!map[r.name]) map[r.name] = { name: r.name, count: 0, ergo: 0, daysSet: new Set() };
+                map[r.name].count++;
+                map[r.name].ergo += (r.month === 9 ? r.dist : r.ergoDist);
+                map[r.name].daysSet.add(r.dateOnly);
+            });
+            ticketStats = Object.values(map).map(s => ({
+                name: s.name,
+                total: s.count,
+                count: s.count,
+                ergo: s.ergo,
+                days: s.daysSet.size
+            }));
+        } else if (currentMonth === 11) {
+            let userMap = {};
+            curData.forEach(r => {
+                if(!userMap[r.name]) userMap[r.name] = {};
+                if(userMap[r.name][r.dateOnly] !== true) { userMap[r.name][r.dateOnly] = r.isErgo; }
+            });
+            ticketStats = Object.keys(userMap).map(name => {
+                let days = userMap[name];
+                let totalDays = Math.min(Object.keys(days).length, 14);
+                let ergoDays = Object.values(days).filter(v => v).length;
+                return { name: name, total: totalDays, ergo: ergoDays };
+            });
+            ticketStats.sort((a,b) => b.total - a.total || b.ergo - a.ergo);
+        } else if (currentMonth === 12) {
+            let userMap = {};
+            curData.forEach(r => {
+                if(r.isErgo) {
+                    if(!userMap[r.name]) userMap[r.name] = {};
+                    userMap[r.name][r.dateOnly] = (userMap[r.name][r.dateOnly] || 0) + 1;
+                }
+            });
+            ticketStats = Object.keys(userMap).map(name => {
+                let days = userMap[name];
+                let totalValidSessions = 0;
+                for (let date in days) totalValidSessions += Math.min(days[date], 2);
+                return { name: name, total: totalValidSessions, ergo: totalValidSessions };
+            });
+            ticketStats.sort((a,b) => b.total - a.total);
+        } else {
+            let map = {};
+            curData.forEach(r => {
+                if(!map[r.name]) map[r.name] = { name: r.name, count: 0, ergo: 0 };
+                map[r.name].count++; map[r.name].ergo += r.ergoDist;
+            });
+            ticketStats = Object.values(map);
+            ticketStats.forEach(s => {
+                s.base = s.count; s.b50k = s.ergo >= TARGET_METERS ? 3 : 0; s.bRank = 0;
+            });
+            let rEligible = ticketStats.filter(s => s.ergo > 0);
+            rEligible.sort((a,b) => b.ergo - a.ergo);
+            if(currentMonth === 10) {
+                for(let i=0; i < Math.min(rEligible.length, 3); i++) {
+                    let target = ticketStats.find(s => s.name === rEligible[i].name);
+                    if(target) target.bRank = 3 - i;
+                }
+            }
+            ticketStats.forEach(s => s.total = s.base + s.b50k + s.bRank);
+        }
+    }
+
+    function renderRank() {
+        document.getElementById('rank-summary').style.display = 'none';
+        document.getElementById('rank-standard').style.display = 'none';
+        document.getElementById('rank-november').style.display = 'none';
+        document.getElementById('rank-december').style.display = 'none';
+
+        if (currentMonth === 0) {
+            document.getElementById('rank-summary').style.display = 'block';
+            
+            let totalSessions = curData.length;
+            let totalErgoM = ticketStats.reduce((acc, s) => acc + s.ergo, 0);
+            let totalKm = (totalErgoM / 1000).toFixed(1);
+            let seoulBusan = (totalErgoM / 400000).toFixed(1);
+            let memberCount = ticketStats.length;
+
+            document.getElementById('team-summary-banner').innerHTML = `
+                <div class="summary-banner">
+                    <div style="font-size: 1.1rem; font-weight: 700;">🚣‍♀️ 연세 조정부 2학기 총 누적 기록</div>
+                    <div class="summary-banner-grid">
+                        <div><div class="summary-stat-val">${totalSessions.toLocaleString()}회</div><div class="summary-stat-lbl">총 인증 횟수</div></div>
+                        <div><div class="summary-stat-val">${Number(totalKm).toLocaleString()}km</div><div class="summary-stat-lbl">총 에르고 거리</div></div>
+                        <div><div class="summary-stat-val">${memberCount}명</div><div class="summary-stat-lbl">참여 부원</div></div>
+                    </div>
+                    <div class="summary-sub">✨ 서울↔부산(400km) 약 ${seoulBusan}회 완주 거리!</div>
+                </div>
+            `;
+
+            let medals = ["🥇", "🥈", "🥉"];
+            let byCount = [...ticketStats].sort((a,b) => b.count - a.count || b.ergo - a.ergo);
+            let cHtml = '';
+            for (let i = 0; i < Math.min(byCount.length, 3); i++) {
+                cHtml += `<div class="rank-card"><div class="medal">${medals[i]}</div><div class="name">${byCount[i].name}</div><div class="ticket">${byCount[i].count}회</div></div>`;
+            }
+            document.getElementById('sum-top-count').innerHTML = cHtml || "<div style='color:gray;'>데이터가 없습니다.</div>";
+
+            let byDays = [...ticketStats].sort((a,b) => b.days - a.days || b.count - a.count);
+            let dayHtml = '';
+            for (let i = 0; i < Math.min(byDays.length, 3); i++) {
+                dayHtml += `<div class="rank-card"><div class="medal">${medals[i]}</div><div class="name">${byDays[i].name}</div><div class="ticket">${byDays[i].days}일</div></div>`;
+            }
+            document.getElementById('sum-top-days').innerHTML = dayHtml || "<div style='color:gray;'>데이터가 없습니다.</div>";
+
+            let byDist = [...ticketStats].filter(s => s.ergo > 0).sort((a,b) => b.ergo - a.ergo);
+            let maxDist = byDist.length ? byDist[0].ergo : 1;
+            let dHtml = '';
+            for (let i = 0; i < Math.min(byDist.length, 5); i++) {
+                let row = byDist[i];
+                let pct = Math.min((row.ergo / maxDist) * 100, 100);
+                dHtml += `<div class="progress-wrapper"><div class="progress-header"><span><b>${i+1}위. ${row.name}</b></span><span>${row.ergo.toLocaleString()}m</span></div><div class="progress-bg"><div class="progress-fill" style="width: ${pct}%"></div></div></div>`;
+            }
+            document.getElementById('sum-top-dist').innerHTML = dHtml || "<div style='color:gray;'>데이터가 없습니다.</div>";
+
+        } else if (currentMonth === 11) {
+            document.getElementById('rank-november').style.display = 'block';
+            let validStats = ticketStats;
+
+            let podiumHtml = '';
+            let pData = validStats.slice(0, 3);
+            if(pData.length === 0) {
+                podiumHtml = "<div style='color:gray; font-size:0.9rem; text-align:center; width:100%; margin-top:20px;'>아직 등록된 기록이 없습니다.</div>";
+            } else {
+                let pClasses = ["podium-1", "podium-2", "podium-3"];
+                let pPrizes = ["5만원", "3만원", "1만원"];
+                let pMedals = ["🥇", "🥈", "🥉"];
+                [1, 0, 2].forEach(idx => {
+                    if(pData[idx]) {
+                        podiumHtml += `<div class="podium-box ${pClasses[idx]}"><div class="podium-medal">${pMedals[idx]}</div><div class="podium-prize">${pPrizes[idx]}</div><div class="podium-name">${pData[idx].name}</div><div class="podium-score">${pData[idx].total}회</div></div>`;
+                    }
+                });
+            }
+            document.getElementById('nov-podium').innerHTML = podiumHtml;
+
+            let raceHtml = '';
+            validStats.slice(0, 10).forEach((row, i) => {
+                let pct = Math.min((row.total / 14) * 100, 100);
+                raceHtml += `<div class="race-row"><div class="race-name">${i+1}위. ${row.name}</div><div class="race-track-wrapper"><div class="race-fill blue-grad" style="width: 0%;" data-width="${pct}%"><div class="race-boat">🚣‍♀️</div></div></div><div class="race-score"><b>${row.total}회</b> <br>(에르고 ${row.ergo})</div></div>`;
+            });
+            document.getElementById('nov-race').innerHTML = raceHtml || "<div style='color:gray; font-size:0.9rem; text-align:center;'>기록이 없습니다.</div>";
+            setTimeout(() => { document.querySelectorAll('#nov-race .race-fill').forEach(el => { el.style.width = el.getAttribute('data-width'); }); }, 100);
+
+        } else if (currentMonth === 12) {
+            document.getElementById('rank-december').style.display = 'block';
+            let validStats = ticketStats;
+
+            let podiumHtml = '';
+            let pData = validStats.slice(0, 3);
+            if(pData.length === 0) {
+                podiumHtml = "<div style='color:gray; font-size:0.9rem; text-align:center; width:100%; margin-top:20px;'>아직 등록된 기록이 없습니다.</div>";
+            } else {
+                let pClasses = ["podium-1", "podium-2", "podium-3"];
+                let pMedals = ["🥇", "🥈", "🥉"];
+                [1, 0, 2].forEach(idx => {
+                    if(pData[idx]) {
+                        let prizeStr = (idx === 0) ? "5만원" : (pData[idx].total >= 10 ? "3만원" : "미달성");
+                        podiumHtml += `<div class="podium-box ${pClasses[idx]}"><div class="podium-medal">${pMedals[idx]}</div><div class="podium-prize">${prizeStr}</div><div class="podium-name">${pData[idx].name}</div><div class="podium-score">${pData[idx].total}회</div></div>`;
+                    }
+                });
+            }
+            document.getElementById('dec-podium').innerHTML = podiumHtml;
+
+            let raceHtml = '';
+            validStats.slice(0, 10).forEach((row, i) => {
+                let total = Math.min(row.total, 14);
+                let blocksHtml = '';
+                for(let j=1; j<=14; j++) {
+                    let colorClass = (j <= total) ? ((j <= 10) ? 'blue' : 'fire') : '';
+                    blocksHtml += `<div class="pm5-block ${colorClass}"></div>`;
+                }
+                let boatEmoji = total > 10 ? '🚣‍♀️🔥' : '🚣‍♀️';
+                raceHtml += `<div class="race-row"><div class="race-name">${i+1}위. ${row.name}</div><div class="pm5-track"><div class="pm5-finish-line"></div><div class="pm5-finish" title="상금 3만원 달성!">💰</div>${blocksHtml}<div class="pm5-boat" style="left: calc((100% / 14) * ${total});">${boatEmoji}</div></div><div class="race-score"><b>${row.total}회</b> <br>(목표 10회)</div></div>`;
+            });
+            document.getElementById('dec-race').innerHTML = raceHtml || "<div style='color:gray; font-size:0.9rem; text-align:center;'>기록이 없습니다.</div>";
+            setTimeout(() => { document.querySelectorAll('#dec-race .pm5-block').forEach(el => { el.style.opacity = '1'; }); }, 100);
+
+        } else {
+            document.getElementById('rank-standard').style.display = 'block';
+            let tkts = [...ticketStats];
+            tkts.sort((a,b) => b.total - a.total || b.ergo - a.ergo);
+            
+            let html = ''; let medals = ["🥇", "🥈", "🥉"];
+            for(let i=0; i < Math.min(tkts.length, 3); i++) {
+                html += `<div class="rank-card"><div class="medal">${medals[i]}</div><div class="name">${tkts[i].name}</div><div class="ticket">${tkts[i].total}장</div></div>`;
+            }
+            document.getElementById('rank-tickets').innerHTML = html || "<div style='color:gray; font-size:0.9rem;'>데이터가 없습니다.</div>";
+
+            let dists = ticketStats.filter(s => s.ergo > 0);
+            dists.sort((a,b) => b.ergo - a.ergo);
+            let dHtml = '';
+            for(let i=0; i < Math.min(dists.length, 5); i++) {
+                let row = dists[i]; let pct = Math.min((row.ergo / TARGET_METERS) * 100, 100);
+                let bStr = (currentMonth === 10 && i < 3) ? ` <span style="color:var(--primary); font-size:0.8rem;">${medals[i]}(+${3-i}장)</span>` : "";
+                dHtml += `<div class="progress-wrapper"><div class="progress-header"><span><b>${i+1}위. ${row.name}</b>${bStr}</span><span>${row.ergo.toLocaleString()}m</span></div><div class="progress-bg"><div class="progress-fill" style="width: ${pct}%"></div></div></div>`;
+            }
+            document.getElementById('rank-distance').innerHTML = dHtml || "<div style='color:gray; font-size:0.9rem;'>데이터가 없습니다.</div>";
+        }
+    }
+
+    // 🌱 ③ 9~12월 잔디 심기 히트맵 렌더링 (2학기 기록만 반영)
+    function renderHeatmap(myDAsc) {
+        let year = 2026;
+
+        currentHeatmapDayMap = {};
+        myDAsc.forEach(r => {
+            if (!currentHeatmapDayMap[r.dateOnly]) currentHeatmapDayMap[r.dateOnly] = [];
+            currentHeatmapDayMap[r.dateOnly].push(r);
+        });
+
+        let rangeStart = new Date(year, 8, 1);
+        let rangeEnd = new Date(year, 11, 31);
+
+        let gridStart = new Date(rangeStart);
+        let startDay = (gridStart.getDay() + 6) % 7;
+        gridStart.setDate(gridStart.getDate() - startDay);
+
+        let gridEnd = new Date(rangeEnd);
+        let endDay = (gridEnd.getDay() + 6) % 7;
+        gridEnd.setDate(gridEnd.getDate() + (6 - endDay));
+
+        let totalDays = Math.round((gridEnd - gridStart) / 86400000) + 1;
+        let numWeeks = Math.ceil(totalDays / 7);
+
+        let maxStreak = 0, curStreak = 0, activeDays = 0;
+        for (let d = new Date(rangeStart); d <= rangeEnd; d.setDate(d.getDate() + 1)) {
+            let key = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+            if (currentHeatmapDayMap[key] && currentHeatmapDayMap[key].length > 0) {
+                activeDays++;
+                curStreak++;
+                if (curStreak > maxStreak) maxStreak = curStreak;
+            } else {
+                curStreak = 0;
+            }
+        }
+
+        let monthLabels = Array(numWeeks).fill('');
+        let seenMonths = new Set();
+        let cellsHtml = '';
+        for (let w = 0; w < numWeeks; w++) {
+            for (let dow = 0; dow < 7; dow++) {
+                let d = new Date(gridStart);
+                d.setDate(gridStart.getDate() + w * 7 + dow);
+                let inRange = (d >= rangeStart && d <= rangeEnd);
+                if (!inRange) {
+                    cellsHtml += `<div class="hm-cell out"></div>`;
+                    continue;
+                }
+                let m = d.getMonth() + 1;
+                if (!seenMonths.has(m)) {
+                    monthLabels[w] = `${m}월`;
+                    seenMonths.add(m);
+                }
+                let key = `${d.getFullYear()}-${m}-${d.getDate()}`;
+                let logs = currentHeatmapDayMap[key] || [];
+                let cnt = logs.length;
+                let lvl = cnt >= 2 ? 'lvl-2' : (cnt === 1 ? 'lvl-1' : '');
+                let titleStr = `${m}월 ${d.getDate()}일: ${cnt}회 인증`;
+                cellsHtml += `<div class="hm-cell ${lvl}" title="${titleStr}" onclick="showHeatmapDetail('${key}', ${m}, ${d.getDate()})"></div>`;
+            }
+        }
+
+        let monthHeaderHtml = `<div class="hm-months" style="grid-template-columns: repeat(${numWeeks}, 15px);">` +
+            monthLabels.map(lbl => `<span>${lbl}</span>`).join('') + `</div>`;
+
+        let weekdayHtml = `<div class="hm-weekdays"><span>월</span><span></span><span>수</span><span></span><span>금</span><span></span><span>일</span></div>`;
+
+        document.getElementById('my-heatmap').innerHTML = `
+            ${monthHeaderHtml}
+            <div class="hm-body">
+                ${weekdayHtml}
+                <div class="hm-grid">${cellsHtml}</div>
+            </div>
+        `;
+        document.getElementById('hm-streak-badge').innerText = maxStreak > 0 ? `🔥 최장 ${maxStreak}일 연속 출석` : '';
+        document.getElementById('hm-summary-text').innerText = `9~12월 총 ${activeDays}일 운동 완료`;
+        document.getElementById('hm-detail-bar').innerText = '잔디 칸을 클릭하면 해당 날짜의 운동 기록을 볼 수 있습니다.';
+    }
+
+    function showHeatmapDetail(key, m, d) {
+        let logs = currentHeatmapDayMap[key] || [];
+        let bar = document.getElementById('hm-detail-bar');
+        if (logs.length === 0) {
+            bar.innerHTML = `<b>${m}월 ${d}일</b> — 등록된 운동 인증이 없습니다.`;
+            return;
+        }
+        let items = logs.map(r => {
+            let parts = [r.catKey];
+            if (r.dist > 0) parts.push(`${r.dist.toLocaleString()}m`);
+            if (r.paceSec) parts.push(`${formatSec(r.paceSec)}/500m`);
+            return parts.join(' ');
+        }).join(' · ');
+        bar.innerHTML = `<b>${m}월 ${d}일 (${logs.length}회)</b> — ${items}`;
+    }
+
+    // 📉 ① 1k / 2k 측정 기록 추이 그래프 + PR 뱃지 (2026년 8월 이전 기록 포함, 위로 갈수록 큰 시간 / 단축될수록 하향)
+    function setTestChartDist(dist) {
+        activeTestDist = dist;
+        let btns = document.querySelectorAll('#test-dist-toggles .viz-toggle-btn');
+        btns[0].classList.toggle('active', dist === 1000);
+        btns[1].classList.toggle('active', dist === 2000);
+        renderTestChart(currentMyTestAsc);
+    }
+
+    function renderTestChart(testSourceAsc) {
+        if (testChartInstance) { testChartInstance.destroy(); testChartInstance = null; }
+
+        let tests = testSourceAsc.filter(r => getTestDistance(r) === activeTestDist && r.timeSec !== null);
+        let badgeBox = document.getElementById('test-pr-badges');
+        let chartWrap = document.getElementById('test-chart-wrap');
+        let preSemNote = document.getElementById('test-presem-note');
+        let emptyBox = document.getElementById('test-chart-empty');
+
+        if (tests.length === 0) {
+            badgeBox.innerHTML = '';
+            chartWrap.style.display = 'none';
+            preSemNote.style.display = 'none';
+            emptyBox.style.display = 'block';
+            emptyBox.innerHTML = `${activeTestDist === 1000 ? '1k' : '2k'} 측정 시간 데이터가 아직 없습니다.<br>구글 시트에 <b>소요 시간</b> 열(예: <code>4:22.9</code>)을 추가하거나 메모에 기록을 남기면 측정 기록 추이 그래프가 자동으로 그려집니다.`;
+            return;
+        }
+        if (typeof Chart === 'undefined') {
+            chartWrap.style.display = 'none';
+            emptyBox.style.display = 'block';
+            emptyBox.innerText = '차트 라이브러리(Chart.js)를 불러오지 못했습니다.';
+            return;
+        }
+
+        chartWrap.style.display = 'block';
+        emptyBox.style.display = 'none';
+
+        let times = tests.map(r => r.timeSec);
+        let prSec = Math.min(...times);
+        let prIdx = times.indexOf(prSec);
+        let firstSec = times[0];
+        let latestSec = times[times.length - 1];
+        let diffFromFirst = latestSec - firstSec;
+
+        let multiYear = new Set(tests.map(r => r.dateObj.getFullYear())).size > 1;
+        let hasPreSem = tests.some(r => r.dateObj < SEM2_START);
+
+        let prYmd = tests[prIdx].dateStr.split(' ')[0];
+        let prDate = multiYear ? prYmd.slice(2) : prYmd.slice(5);
+        let deltaHtml = '';
+        if (tests.length >= 2) {
+            if (diffFromFirst < 0) {
+                deltaHtml = `<span class="pr-badge delta-good">📉 첫 측정 대비 ${diffFromFirst.toFixed(1)}초 단축</span>`;
+            } else if (diffFromFirst > 0) {
+                deltaHtml = `<span class="pr-badge delta-neutral">첫 측정 대비 +${diffFromFirst.toFixed(1)}초</span>`;
+            } else {
+                deltaHtml = `<span class="pr-badge delta-neutral">첫 측정과 동일</span>`;
+            }
+        } else {
+            deltaHtml = `<span class="pr-badge delta-neutral">첫 측정 완료 (다음 측정 시 단축 폭 표시)</span>`;
+        }
+
+        badgeBox.innerHTML = `
+            <span class="pr-badge gold">🏆 개인 최고 기록(PR): ${formatSec(prSec)} (${prDate})</span>
+            ${deltaHtml}
+        `;
+
+        if (hasPreSem) {
+            preSemNote.style.display = 'block';
+            preSemNote.innerText = '● 회색 점: 2026년 8월 이전 기록 (2학기 출석·횟수 집계 제외)';
+        } else {
+            preSemNote.style.display = 'none';
+        }
+
+        let labels = tests.map(r => {
+            let ymd = r.dateStr.split(' ')[0];
+            return multiYear ? ymd.slice(2) : ymd.slice(5);
+        });
+        let pointColors = tests.map((r, i) => {
+            if (i === prIdx) return '#ecc94b';
+            if (r.dateObj < SEM2_START) return '#718096';
+            return '#ff4b4b';
+        });
+        let pointRadii = times.map((v, i) => i === prIdx ? 7 : 5);
+
+        let ctx = document.getElementById('test-chart-canvas').getContext('2d');
+        testChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: `${activeTestDist === 1000 ? '1k' : '2k'} 기록`,
+                    data: times,
+                    borderColor: '#ff4b4b',
+                    backgroundColor: 'rgba(255, 75, 75, 0.12)',
+                    borderWidth: 2.5,
+                    tension: 0.25,
+                    fill: 'start',
+                    pointBackgroundColor: pointColors,
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: pointRadii,
+                    pointHoverRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: items => {
+                                let row = tests[items[0].dataIndex];
+                                let dateTxt = row.dateStr.split(' ')[0];
+                                return row.dateObj < SEM2_START ? `${dateTxt} (2학기 이전)` : dateTxt;
+                            },
+                            label: ctx => {
+                                let sec = ctx.parsed.y;
+                                let pace = sec / (activeTestDist / 500);
+                                let lines = [` 기록: ${formatSec(sec)} (${formatSec(pace)}/500m)`];
+                                if (ctx.dataIndex > 0) {
+                                    let diff = sec - firstSec;
+                                    if (diff < 0) lines.push(` 첫 측정 대비: ${diff.toFixed(1)}초 단축`);
+                                    else if (diff > 0) lines.push(` 첫 측정 대비: +${diff.toFixed(1)}초`);
+                                    else lines.push(` 첫 측정과 동일`);
+                                }
+                                return lines;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        reverse: false,
+                        grace: '15%',
+                        ticks: {
+                            callback: val => formatSec(val)
+                        },
+                        title: { display: true, text: '기록 (아래로 갈수록 단축 ↓)', font: { size: 11 } }
+                    }
+                }
+            }
+        });
+    }
+
+    // ⚡ ② 평균 500m 페이스 추이 차트 (에르고 롱 vs 인터벌, 2학기 일반 훈련만 반영)
+    function setPaceScope(scope) {
+        activePaceScope = scope;
+        let btns = document.querySelectorAll('#pace-scope-toggles .viz-toggle-btn');
+        btns[0].classList.toggle('active', scope === 'all');
+        btns[1].classList.toggle('active', scope === '개인');
+        btns[2].classList.toggle('active', scope === '정규');
+        renderPaceChart(currentMyDAsc);
+    }
+
+    function renderPaceChart(myDAsc) {
+        if (paceChartInstance) { paceChartInstance.destroy(); paceChartInstance = null; }
+
+        let paceLogs = myDAsc.filter(r =>
+            r.isErgo &&
+            !isTestRecord(r) &&
+            r.paceSec !== null &&
+            (r.catGroup === 'long' || r.catGroup === 'interval') &&
+            (activePaceScope === 'all' || r.catScope === activePaceScope)
+        );
+
+        let badgeBox = document.getElementById('pace-summary-badges');
+        let chartWrap = document.getElementById('pace-chart-wrap');
+        let emptyBox = document.getElementById('pace-chart-empty');
+
+        if (paceLogs.length === 0) {
+            badgeBox.innerHTML = '';
+            chartWrap.style.display = 'none';
+            emptyBox.style.display = 'block';
+            emptyBox.innerHTML = `표시할 500m 페이스 데이터가 아직 없습니다.<br>구글 시트에 <b>평균 500m 페이스</b> 열(예: <code>2:11.4</code>)이나 <b>소요 시간</b> 열을 추가하면 롱·인터벌 페이스 추이가 표시됩니다.`;
+            return;
+        }
+        if (typeof Chart === 'undefined') {
+            chartWrap.style.display = 'none';
+            emptyBox.style.display = 'block';
+            emptyBox.innerText = '차트 라이브러리(Chart.js)를 불러오지 못했습니다.';
+            return;
+        }
+
+        chartWrap.style.display = 'block';
+        emptyBox.style.display = 'none';
+
+        let longPaces = paceLogs.filter(r => r.catGroup === 'long').map(r => r.paceSec);
+        let intPaces = paceLogs.filter(r => r.catGroup === 'interval').map(r => r.paceSec);
+        let firstLongIdx = paceLogs.findIndex(r => r.catGroup === 'long');
+        let firstIntIdx = paceLogs.findIndex(r => r.catGroup === 'interval');
+        let firstLongSec = firstLongIdx !== -1 ? paceLogs[firstLongIdx].paceSec : null;
+        let firstIntSec = firstIntIdx !== -1 ? paceLogs[firstIntIdx].paceSec : null;
+
+        let bHtml = '';
+        if (longPaces.length > 0) {
+            let avgL = longPaces.reduce((a, b) => a + b, 0) / longPaces.length;
+            bHtml += `<span class="pr-badge blue">🔵 롱 평균: ${formatSec(avgL)}/500m</span>`;
+        }
+        if (intPaces.length > 0) {
+            let avgI = intPaces.reduce((a, b) => a + b, 0) / intPaces.length;
+            bHtml += `<span class="pr-badge red">🔴 인터벌 평균: ${formatSec(avgI)}/500m</span>`;
+        }
+        badgeBox.innerHTML = bHtml;
+
+        let labels = paceLogs.map(r => r.dateStr.split(' ')[0].slice(5));
+        let longData = paceLogs.map(r => r.catGroup === 'long' ? r.paceSec : null);
+        let intData = paceLogs.map(r => r.catGroup === 'interval' ? r.paceSec : null);
+
+        let ctx = document.getElementById('pace-chart-canvas').getContext('2d');
+        paceChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: '에르고 롱',
+                        data: longData,
+                        borderColor: '#2b6cb0',
+                        backgroundColor: '#2b6cb0',
+                        borderWidth: 2,
+                        tension: 0.25,
+                        spanGaps: true,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    },
+                    {
+                        label: '에르고 인터벌',
+                        data: intData,
+                        borderColor: '#ff4b4b',
+                        backgroundColor: '#ff4b4b',
+                        borderWidth: 2,
+                        tension: 0.25,
+                        spanGaps: true,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => {
+                                let row = paceLogs[ctx.dataIndex];
+                                let sec = ctx.parsed.y;
+                                let distStr = row.dist > 0 ? ` (${row.dist.toLocaleString()}m)` : '';
+                                let lines = [` ${row.catKey}: ${formatSec(sec)}/500m${distStr}`];
+                                let baseSec = row.catGroup === 'long' ? firstLongSec : firstIntSec;
+                                let baseIdx = row.catGroup === 'long' ? firstLongIdx : firstIntIdx;
+                                if (baseSec !== null && ctx.dataIndex > baseIdx) {
+                                    let diff = sec - baseSec;
+                                    if (diff < 0) lines.push(` 첫 기록 대비: ${diff.toFixed(1)}초 단축`);
+                                    else if (diff > 0) lines.push(` 첫 기록 대비: +${diff.toFixed(1)}초`);
+                                    else lines.push(` 첫 기록과 동일`);
+                                }
+                                return lines;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        reverse: false,
+                        grace: '15%',
+                        ticks: {
+                            callback: val => formatSec(val)
+                        },
+                        title: { display: true, text: '/500m (아래로 갈수록 단축 ↓)', font: { size: 11 } }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderMyPage() {
+        let name = document.getElementById('member-select').value;
+        let box = document.getElementById('mypage-content');
+        if(!name) { box.style.display = 'none'; return; }
+        box.style.display = 'block';
+
+        let s = ticketStats.find(x => x.name === name) || {total:0, base:0, b50k:0, bRank:0, ergo:0, count:0, days:0};
+        let myD = curData.filter(r => r.name === name).sort((a,b) => b.dateObj - a.dateObj || b.idx - a.idx);
+        let myDAsc = [...myD].sort((a,b) => a.dateObj - b.dateObj || a.idx - b.idx);
+        currentMyDAsc = myDAsc;
+
+        // 1k/2k 측정 그래프 & 측정 목록 전용: 2026년 8월 이전 기록까지 포함 (잔디·횟수·거리 등에는 미반영)
+        currentMyTestAsc = allData
+            .filter(r => r.name === name && isValidDate(r.dateObj) && r.dateObj <= SEM2_END && isTestRecord(r))
+            .sort((a,b) => a.dateObj - b.dateObj || a.idx - b.idx);
+
+        // 공통 초기화
+        document.getElementById('progress-section').style.display = 'none';
+        document.getElementById('stamp-section').style.display = 'none';
+        document.getElementById('summary-mypage-extra').style.display = 'none';
+        document.getElementById('my-month-quick-nav').style.display = 'none';
+        document.getElementById('my-table-standard').style.display = 'block';
+        document.getElementById('my-table-monthly').style.display = 'none';
+        document.getElementById('my-log-title').innerText = "📝 최근 인증 내역";
+
+        if (currentMonth === 0) {
+            document.getElementById('lbl-ticket').innerText = "2학기 총 인증";
+            document.getElementById('my-ticket').innerText = `${s.count} 회`;
+            document.getElementById('my-ticket-detail').innerText = `총 출석 일수: ${s.days}일`;
+
+            document.getElementById('lbl-ergo').innerText = "2학기 에르고 누적";
+            document.getElementById('my-ergo').innerText = `${s.ergo.toLocaleString()} m`;
+            document.getElementById('my-ergo-detail').innerText = `약 ${(s.ergo / 1000).toFixed(1)} km`;
+
+            document.getElementById('summary-mypage-extra').style.display = 'block';
+            document.getElementById('my-log-title').innerText = "📝 월별 전체 인증 내역";
+
+            // 0) 6개 운동 구분 분포 배지 (2학기만)
+            let catCounts = {};
+            myDAsc.forEach(r => { catCounts[r.catKey] = (catCounts[r.catKey] || 0) + 1; });
+            let orderedCats = ['개인-롱', '개인-인터벌', '정규-롱', '정규-인터벌', '정규훈련', '사이클', '러닝', '기타'];
+            let catHtml = '';
+            orderedCats.forEach(k => {
+                if (catCounts[k]) {
+                    let cls = k.includes('롱') ? 'long' : (k.includes('인터벌') ? 'interval' : (k === '사이클' || k === '러닝' ? 'other' : ''));
+                    catHtml += `<span class="cat-pill ${cls}">${k} ${catCounts[k]}회</span>`;
+                }
+            });
+            document.getElementById('my-category-pills').innerHTML = catHtml;
+
+            // ③ 9~12월 출석 잔디 히트맵 (2학기만)
+            renderHeatmap(myDAsc);
+
+            // ① 1k / 2k 측정 기록 추이 그래프 (2026년 8월 이전 기록 포함)
+            let has1k = currentMyTestAsc.some(r => getTestDistance(r) === 1000 && r.timeSec !== null);
+            let has2k = currentMyTestAsc.some(r => getTestDistance(r) === 2000 && r.timeSec !== null);
+            activeTestDist = (!has1k && has2k) ? 2000 : 1000;
+            setTestChartDist(activeTestDist);
+
+            // ② 평균 500m 페이스 추이 차트 (2학기만)
+            activePaceScope = 'all';
+            setPaceScope('all');
+
+            // 1) 월별 요약 카드 (9, 10, 11, 12월)
+            let months = [9, 10, 11, 12];
+            let mCardHtml = '';
+            let activeMonths = [];
+            months.forEach(m => {
+                let mData = myDAsc.filter(r => r.month === m);
+                let mDist = mData.reduce((acc, r) => acc + (r.month === 9 ? r.dist : r.ergoDist), 0);
+                if (mData.length > 0) activeMonths.push(m);
+                mCardHtml += `
+                    <div class="month-card" onclick="scrollToMonth(${m})">
+                        <div class="month-card-title">${m}월</div>
+                        <div class="month-card-cnt">${mData.length}회</div>
+                        <div class="month-card-dist">${mDist.toLocaleString()}m</div>
+                    </div>
+                `;
+            });
+            document.getElementById('my-month-cards').innerHTML = mCardHtml;
+
+            // 2) 1k / 2k 측정 기록 목록 (2026년 8월 이전 기록 + 사진 보기 포함)
+            let testLogs = currentMyTestAsc;
+            if (testLogs.length > 0) {
+                document.getElementById('my-test-section').style.display = 'block';
+                let tHtml = '';
+                testLogs.forEach(r => {
+                    let isPreSem = r.dateObj < SEM2_START;
+                    let badgeHtml = isPreSem
+                        ? `<span class="test-badge pre-sem">이전</span>`
+                        : `<span class="test-badge">측정</span>`;
+                    let cap = r.dist > 0 ? `${r.dist.toLocaleString()}m` : '-';
+                    let recStr = r.timeSec ? `<b>${formatSec(r.timeSec)}</b>` + (r.paceSec ? `<br><span style="font-size:0.75rem;color:var(--text-muted);">(${formatSec(r.paceSec)})</span>` : '') : '-';
+                    let photoBtn = (r.photos && r.photos.length > 0)
+                        ? r.photos.map((url, idx) =>
+                            `<button class="photo-mini-btn" onclick="openModal('${url}')">${r.photos.length > 1 ? `보기${idx + 1}` : '보기'}</button>`
+                          ).join(' ')
+                        : '-';
+                    tHtml += `<tr><td>${r.dateStr.split(' ')[0]}</td><td>${badgeHtml}${r.catKey}</td><td>${cap}</td><td>${recStr}</td><td>${r.memo}</td><td style="white-space:nowrap;">${photoBtn}</td></tr>`;
+                });
+                document.querySelector('#my-test-table tbody').innerHTML = tHtml;
+            } else {
+                document.getElementById('my-test-section').style.display = 'none';
+            }
+
+            // 3) 월별 빠른 이동 버튼 + 월별 그룹핑 전체 기록 (9월 → 10월 → 11월 → 12월 순)
+            let quickNav = document.getElementById('my-month-quick-nav');
+            if (activeMonths.length > 0) {
+                quickNav.style.display = 'flex';
+                let qHtml = '<span style="font-size:0.8rem; color:var(--text-muted); align-self:center; margin-right:4px;">빠른 이동:</span>';
+                activeMonths.forEach(m => {
+                    qHtml += `<button class="quick-btn" onclick="scrollToMonth(${m})">${m}월</button>`;
+                });
+                quickNav.innerHTML = qHtml;
+            }
+
+            document.getElementById('my-table-standard').style.display = 'none';
+            document.getElementById('my-table-monthly').style.display = 'block';
+
+            let monthlyHtml = '';
+            activeMonths.forEach(m => {
+                let mData = myDAsc.filter(r => r.month === m);
+                let rowsHtml = '';
+                mData.forEach(r => {
+                    let cap = r.dist > 0 ? `${r.dist.toLocaleString()}m` : r.catKey;
+                    if (r.paceSec) cap += `<br><span style="font-size:0.75rem; color:var(--text-muted);">${formatSec(r.paceSec)}/500m</span>`;
+                    let badge = isTestRecord(r) ? `<span class="test-badge">측정</span>` : '';
+                    rowsHtml += `<tr><td>${r.dateStr.split(' ')[0]}</td><td>${badge}${r.catKey}</td><td>${cap}</td><td>${r.memo}</td></tr>`;
+                });
+                monthlyHtml += `
+                    <div id="my-month-sec-${m}" class="month-divider-header">
+                        <span>📅 ${m}월 기록</span>
+                        <span style="font-size:0.85rem; color:var(--primary);">${mData.length}회 인증</span>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead><tr><th>날짜</th><th>운동종류</th><th>내용(거리)</th><th>메모</th></tr></thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+                    </div>
+                `;
+            });
+            document.getElementById('my-table-monthly').innerHTML = monthlyHtml || '<div style="color:var(--text-muted); font-size:0.9rem;">기록이 없습니다.</div>';
+
+        } else if (currentMonth === 11) {
+            document.getElementById('lbl-ticket').innerText = "내 인증 횟수 (출석)";
+            document.getElementById('my-ticket').innerText = `${s.total} 회`;
+            document.getElementById('my-ticket-detail').innerText = "최대 14회 인정";
+            
+            document.getElementById('lbl-ergo').innerText = "내 에르고 횟수";
+            document.getElementById('my-ergo').innerText = `${s.ergo} 회`;
+            document.getElementById('my-ergo-detail').innerText = "동점 시 우선순위 부여";
+
+            document.getElementById('stamp-section').style.display = 'block';
+            document.getElementById('stamp-section-title').innerText = "🗓️ 11월 1차 스탬프 보드 (11.04 ~ 11.17)";
+
+            let myDates = myD.map(r => r.dateObj.getDate()); 
+            let stampHtml = '';
+            for(let d=4; d<=17; d++) {
+                stampHtml += myDates.includes(d)
+                    ? `<div class="stamp-box stamped" title="11월 ${d}일 인증 완료">🚣‍♀️</div>`
+                    : `<div class="stamp-box">${d}일</div>`;
+            }
+            document.getElementById('stamp-grid-container').innerHTML = stampHtml;
+
+        } else if (currentMonth === 12) {
+            document.getElementById('lbl-ticket').innerText = "내 에르고 인증 횟수";
+            document.getElementById('my-ticket').innerText = `${s.total} 회`;
+            document.getElementById('my-ticket-detail').innerText = "목표: 10회 (일 최대 2회)";
+            
+            document.getElementById('lbl-ergo').innerText = "내 달성 상태";
+            document.getElementById('my-ergo').innerText = (s.total >= 10) ? "달성 완료" : "진행 중";
+            document.getElementById('my-ergo-detail').innerText = (s.total >= 10) ? "상금 3만원 확정" : "10회까지 파이팅";
+
+            document.getElementById('stamp-section').style.display = 'block';
+            document.getElementById('stamp-section-title').innerText = "🗓️ 11월 2차 스탬프 보드 (11.18 ~ 12.01)";
+
+            let myErgoD = myD.filter(r => r.isErgo);
+            let stampHtml = '';
+            let dateArray = [
+                {month: 11, day: 18}, {month: 11, day: 19}, {month: 11, day: 20}, {month: 11, day: 21}, {month: 11, day: 22}, {month: 11, day: 23}, {month: 11, day: 24},
+                {month: 11, day: 25}, {month: 11, day: 26}, {month: 11, day: 27}, {month: 11, day: 28}, {month: 11, day: 29}, {month: 11, day: 30}, {month: 12, day: 1}
+            ];
+            dateArray.forEach(dt => {
+                let count = myErgoD.filter(r => r.dateObj.getMonth() + 1 === dt.month && r.dateObj.getDate() === dt.day).length;
+                if (count >= 2) stampHtml += `<div class="stamp-box stamped" title="${dt.month}월 ${dt.day}일 2회 인증">🚣‍♀️x2</div>`;
+                else if (count === 1) stampHtml += `<div class="stamp-box stamped" title="${dt.month}월 ${dt.day}일 1회 인증">🚣‍♀️</div>`;
+                else stampHtml += `<div class="stamp-box" style="font-size: 0.95rem;">${dt.month}/${dt.day}</div>`;
+            });
+            document.getElementById('stamp-grid-container').innerHTML = stampHtml;
+            
+        } else {
+            document.getElementById('lbl-ticket').innerText = "내 추첨권";
+            document.getElementById('my-ticket').innerText = `${s.total} 장`;
+            document.getElementById('my-ticket-detail').innerText = currentMonth === 10 ? `기본 ${s.base} + 5만m ${s.b50k} + 랭킹 ${s.bRank}` : `기본 ${s.base} + 보너스 ${s.b50k}`;
+            
+            document.getElementById('lbl-ergo').innerText = "내 에르고 누적";
+            document.getElementById('my-ergo').innerText = `${s.ergo.toLocaleString()} m`;
+            document.getElementById('my-ergo-detail').innerText = `총 인증(러닝 포함): ${s.count}회`;
+
+            document.getElementById('progress-section').style.display = 'block';
+            let pBar = document.getElementById('my-progress-bar');
+            pBar.style.width = '0%';
+            let rem = Math.max(0, TARGET_METERS - s.ergo);
+            let pct = Math.min((s.ergo / TARGET_METERS)*100, 100);
+            setTimeout(() => { pBar.style.width = pct + '%'; }, 50);
+            
+            if(rem > 0) {
+                document.getElementById('my-progress-msg').innerHTML = "보너스 달성 진행도";
+                document.getElementById('my-progress-remain').innerHTML = `보너스까지 <b style="color:var(--primary)">${rem.toLocaleString()}m</b> 남음`;
+            } else {
+                document.getElementById('my-progress-msg').innerHTML = "🎉 <b>50,000m 달성!</b>";
+                document.getElementById('my-progress-remain').innerText = "보너스 3장 획득 완료";
+            }
+        }
+
+        if (currentMonth !== 0) {
+            let tb = '';
+            myD.forEach(r => {
+                let cap = ((currentMonth === 11 || currentMonth === 12) && r.dist > 0) ? `${r.dist.toLocaleString()}m` : (r.dist > 0 ? `${r.dist.toLocaleString()}m` : r.catKey);
+                tb += `<tr><td>${r.dateStr.split(' ')[0]}</td><td>${r.catKey}</td><td>${cap}</td><td>${r.memo}</td></tr>`;
+            });
+            document.querySelector('#my-table tbody').innerHTML = tb;
+        }
+
+        // 내 인증 사진 모아보기: 아래로 스크롤할수록 과거 → 최신순 (2학기만)
+        let myP = myDAsc.filter(r => r.photos && r.photos.length > 0);
+        let phtml = myP.length ? '' : '<div style="color:var(--text-muted); font-size:0.9rem;">등록된 사진이 없습니다.</div>';
+        myP.forEach(r => {
+            let cap = r.dist > 0 ? `${r.dist.toLocaleString()}m` : r.catKey;
+            r.photos.forEach((photoUrl, pIdx) => {
+                let numTag = r.photos.length > 1 ? ` (${pIdx + 1}/${r.photos.length})` : '';
+                phtml += `<div class="photo-grid-item"><img src="${photoUrl}" onclick="openModal(this.src)"><div class="photo-grid-caption">${r.dateStr.split(' ')[0]} (${cap})${numTag}</div></div>`;
+            });
+        });
+        document.getElementById('my-gallery').innerHTML = phtml;
+    }
+
+    function setGalleryFilter(m) {
+        galleryFilterMonth = m;
+        galleryLimit = 10;
+        renderGallery();
+    }
+
+    function loadMoreGallery() {
+        galleryLimit += 10;
+        renderGallery();
+    }
+
+    function renderGallery() {
+        let filterBox = document.getElementById('gallery-month-filter');
+        if (currentMonth === 0) {
+            filterBox.style.display = 'flex';
+            let btns = [
+                { val: 'all', label: '전체' },
+                { val: 9, label: '9월' },
+                { val: 10, label: '10월' },
+                { val: 11, label: '11월' },
+                { val: 12, label: '12월' }
+            ];
+            filterBox.innerHTML = btns.map(b => 
+                `<button class="quick-btn ${galleryFilterMonth === b.val ? 'active' : ''}" onclick="setGalleryFilter(${b.val === 'all' ? "'all'" : b.val})">${b.label}</button>`
+            ).join('');
+        } else {
+            filterBox.style.display = 'none';
+        }
+
+        let pData = curData.filter(r => r.photos && r.photos.length > 0);
+        if (currentMonth === 0 && galleryFilterMonth !== 'all') {
+            pData = pData.filter(r => r.month === galleryFilterMonth);
+        }
+        if (currentMonth === 0) {
+            pData.sort((a,b) => a.dateObj - b.dateObj || a.idx - b.idx);
+        } else {
+            pData.sort((a,b) => b.dateObj - a.dateObj || b.idx - a.idx);
+        }
+
+        let html = pData.length ? '' : '<div style="color:var(--text-muted); font-size:0.9rem;">아직 사진이 없습니다.</div>';
+        let displayCount = currentMonth === 0 ? galleryLimit : 10;
+
+        pData.slice(0, displayCount).forEach(r => {
+            let mHtml = r.memo ? `<div class="gallery-memo">💬 ${r.memo}</div>` : '';
+            let imgsHtml = '';
+            if (r.photos.length >= 3) {
+                imgsHtml = `<div class="gallery-multi-grid cols-3">` + r.photos.map(url => `<img src="${url}" onclick="openModal(this.src)">`).join('') + `</div>`;
+            } else if (r.photos.length === 2) {
+                imgsHtml = `<div class="gallery-multi-grid">` + r.photos.map(url => `<img src="${url}" onclick="openModal(this.src)">`).join('') + `</div>`;
+            } else {
+                imgsHtml = `<img src="${r.photos[0]}" onclick="openModal(this.src)">`;
+            }
+            html += `<div class="gallery-item"><div class="gallery-header">${r.name} 님의 인증 🏃‍♂️ <span class="gallery-date">(${r.dateStr})</span></div>${mHtml}${imgsHtml}</div><div class="divider"></div>`;
+        });
+        document.getElementById('global-gallery').innerHTML = html;
+
+        let moreBtn = document.getElementById('gallery-load-more');
+        if (currentMonth === 0 && pData.length > displayCount) {
+            moreBtn.style.display = 'block';
+            moreBtn.innerText = `사진 더보기 (${displayCount} / ${pData.length})`;
+        } else {
+            moreBtn.style.display = 'none';
+        }
+    }
+
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active'); document.getElementById(id).classList.add('active');
+        if (id === 'tab-mypage') {
+            setTimeout(() => {
+                if (testChartInstance) testChartInstance.resize();
+                if (paceChartInstance) paceChartInstance.resize();
+            }, 50);
+        }
+    }
+</script>
+
+</body>
+</html>
