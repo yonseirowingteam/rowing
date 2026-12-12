@@ -249,12 +249,15 @@
 
   <input class="task" id="task" placeholder="지금 할 일을 적어보세요" maxlength="60">
 
-  <div class="keys"><kbd>Space</kbd> 시작/정지 · <kbd>R</kbd> 초기화 · <kbd>S</kbd> 건너뛰기 · <kbd>+</kbd> 5분 추가 · <kbd>↑</kbd><kbd>↓</kbd> 시간 조절 · <kbd>F</kbd> 전체화면 · <kbd>P</kbd> 미니 창</div>
+  <div class="keys"><kbd>Space</kbd> 시작/정지 · <kbd>R</kbd> 초기화 · <kbd>S</kbd> 건너뛰기 · <kbd>+</kbd> 5분 추가 · <kbd>↑</kbd><kbd>↓</kbd> 시간 조절 · <kbd>F</kbd> 전체화면 · <kbd>P</kbd> 미니 창 · <kbd>W</kbd> 팝업 창</div>
 </main>
 
 <footer>
   <div class="stats">오늘 완료 <b id="statPomo">0</b>회 · 집중 <b id="statMin">0</b>분</div>
   <div class="icons">
+    <button class="icon-btn" id="popBtn" title="팝업 창 · 디스코드 공유용 (W)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+    </button>
     <button class="icon-btn" id="pipBtn" title="미니 창 · 항상 위 (P)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor" stroke="none"/></svg>
     </button>
@@ -348,7 +351,7 @@
   let cycle = store.get('pomo.cycle', 0);   // 현재 세트에서 완료한 집중 횟수 누계
   let msgIdx = 0, rafId = null, lastLit = -1;
   let dragFrac = null;
-  let pip = null, pipEls = null;
+  let pip = null, pipEls = null, pipKind = null;
   const PRESETS = { focus: [25, 30, 50, 60, 90], short: [5, 10, 15], long: [20, 30] };
 
   // ---------- 요소 ----------
@@ -621,17 +624,29 @@
     pip.requestAnimationFrame(pipLoop);
   }
 
-  async function togglePip(){
-    if (pip){ pip.close(); return; }
-    if (!('documentPictureInPicture' in window)){
-      toast('이 브라우저는 미니 창을 지원하지 않아요.<br>크롬·엣지·웨일 최신 버전에서 사용해 주세요.');
-      return;
+  // kind: 'pip' = 항상 위에 뜨는 미니 창 / 'popup' = 일반 창 (디스코드 '애플리케이션' 목록에 나타남)
+  async function openMini(kind){
+    if (pip){
+      const same = pipKind === kind;
+      pip.close(); pip = null; pipEls = null;
+      $('pipBtn').classList.remove('on'); $('popBtn').classList.remove('on');
+      if (same) return;
     }
-    try{
-      pip = await documentPictureInPicture.requestWindow({ width: 320, height: 320 });
-    }catch(e){ toast('미니 창을 열지 못했어요.'); pip = null; return; }
+    if (kind === 'pip'){
+      if (!('documentPictureInPicture' in window)){
+        toast('이 브라우저는 미니 창을 지원하지 않아요.<br>크롬·엣지·웨일 최신 버전에서 사용하거나 팝업 창을 써 주세요.');
+        return;
+      }
+      try{ pip = await documentPictureInPicture.requestWindow({ width: 320, height: 320 }); }
+      catch(e){ toast('미니 창을 열지 못했어요.'); pip = null; return; }
+    } else {
+      pip = window.open('', 'pomodoro-mini', 'popup=yes,width=360,height=380');
+      if (!pip){ toast('팝업이 차단됐어요. 주소창 오른쪽에서 팝업을 허용해 주세요.'); return; }
+      pip.document.open(); pip.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"></head><body></body></html>'); pip.document.close();
+    }
+    pipKind = kind;
     const d = pip.document;
-    d.title = 'Pomodoro';
+    d.title = '뽀모도로 미니 타이머';
     const st = d.createElement('style'); st.textContent = PIP_CSS; d.head.appendChild(st);
     d.body.innerHTML = PIP_HTML;
     pipEls = {
@@ -646,12 +661,21 @@
       else if (e.key === 'r' || e.key === 'R') setMode(mode);
       else if (e.key === 's' || e.key === 'S') skip();
     });
-    pip.addEventListener('pagehide', () => { pip = null; pipEls = null; $('pipBtn').classList.remove('on'); });
-    $('pipBtn').classList.add('on');
+    const thisWin = pip;
+    pip.addEventListener('pagehide', () => {
+      if (pip !== thisWin) return;
+      pip = null; pipEls = null;
+      $('pipBtn').classList.remove('on'); $('popBtn').classList.remove('on');
+    });
+    $(kind === 'pip' ? 'pipBtn' : 'popBtn').classList.add('on');
     renderStatic(); render();
     pipLoop();
-    toast('미니 창이 열렸어요. 디스코드에서는 이 미니 창(또는 전체 화면)을 공유하세요.');
+    toast(kind === 'pip'
+      ? '미니 창이 열렸어요. 항상 위에 떠 있어요.<br>디스코드 공유는 전체 화면으로 하거나 팝업 창(W)을 써 주세요.'
+      : '팝업 창이 열렸어요. 디스코드 → 애플리케이션에서<br>"뽀모도로 미니 타이머" 창을 선택하세요.');
   }
+  // 원래 페이지를 닫으면 미니 창도 함께 닫기
+  window.addEventListener('pagehide', () => { if (pip) pip.close(); });
 
   let toastTimer = null;
   function toast(html){
@@ -825,7 +849,8 @@
   $('skip').addEventListener('click', skip);
   $('addMin').addEventListener('click', addMinute);
   $('fullscreen').addEventListener('click', fullscreen);
-  $('pipBtn').addEventListener('click', togglePip);
+  $('pipBtn').addEventListener('click', () => openMini('pip'));
+  $('popBtn').addEventListener('click', () => openMini('popup'));
 
   taskEl.value = store.get('pomo.task', '');
   taskEl.addEventListener('input', () => store.set('pomo.task', taskEl.value));
@@ -840,7 +865,8 @@
     else if (e.key === 'r' || e.key === 'R') setMode(mode);
     else if (e.key === 's' || e.key === 'S') skip();
     else if (e.key === 'f' || e.key === 'F') fullscreen();
-    else if (e.key === 'p' || e.key === 'P') togglePip();
+    else if (e.key === 'p' || e.key === 'P') openMini('pip');
+    else if (e.key === 'w' || e.key === 'W') openMini('popup');
     else if (e.key === '+' || e.key === '=') addMinute();
     else if (e.key === 'ArrowUp' && !running){ e.preventDefault(); applyDuration(S[mode] + 1); }
     else if (e.key === 'ArrowDown' && !running){ e.preventDefault(); applyDuration(S[mode] - 1); }
