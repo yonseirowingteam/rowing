@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>본초학 기말 정리 (16~20장)</title>
+<style>
+:root{--ink:#1f2328;--sub:#57606a;--line:#d8dee4;--bg:#f6f8fa;--card:#fff;--acc:#b4441f;--prof:#fff4e5;--prof-b:#f0a04b;--book:#eef6ff;--book-b:#5b9bd5;--exam:#fdecef;--exam-b:#d6455d;--combo:#eefaf0;--combo-b:#3fa05a;--cmp:#f4f0ff;--cmp-b:#8a63d2;--memo:#fffbe6;--memo-b:#c9a227}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15.5px}
+.wrap{display:grid;grid-template-columns:270px 1fr;max-width:1380px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:18px 14px;border-right:1px solid var(--line);background:#fff;font-size:13.5px}
+nav h1{font-size:16px;margin:0 0 10px}
+nav .tg{margin-bottom:10px}
+nav .tc{display:block;font-weight:700;color:var(--ink);text-decoration:none;padding:4px 6px;border-radius:6px;background:#f0f2f4}
+nav .tis{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+nav .ti{font-size:12.5px;text-decoration:none;color:#24292f;border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:#fff}
+nav .ti.hot{border-color:var(--exam-b);color:var(--exam-b);font-weight:700}
+nav .ti.mid{border-color:var(--prof-b)}
+main{padding:24px 34px 80px;min-width:0}
+.hero{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:20px}
+.hero h1{margin:0 0 6px;font-size:24px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px}
+.legend span{padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+h2.ch{margin:46px 0 4px;font-size:22px;padding:10px 14px;background:#1f2328;color:#fff;border-radius:10px}
+.chsub{margin:6px 2px 14px;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:16px 0;overflow:hidden}
+.card.hot{border:2px solid var(--exam-b)}
+.card header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;padding:12px 18px;background:#fafbfc;border-bottom:1px solid var(--line)}
+.card h3{margin:0;font-size:20px}
+.bgs{display:flex;flex-wrap:wrap;gap:6px}
+.bg{font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.bg.pg{border-color:var(--book-b);color:#1d5fa0}
+.bg.rc{border-color:var(--prof-b);color:#a05a00}
+.bg.rc.none{border-color:#bbb;color:#888}
+.bg.hot{background:var(--exam-b);color:#fff;border-color:var(--exam-b)}
+.bg.mid{background:var(--prof-b);color:#fff;border-color:var(--prof-b)}
+.cb{padding:12px 18px 16px}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:5px 0;border-bottom:1px dashed #eaeef2}
+.kv .k{font-weight:700;color:var(--sub);font-size:13.5px}
+.kv.warn .k{color:#c0392b}
+.blk{margin-top:10px;border-radius:10px;padding:10px 14px;border-left:5px solid}
+.blk .bt{font-weight:800;font-size:13.5px;margin-bottom:4px}
+.blk ul{margin:0;padding-left:20px}
+.blk li{margin:3px 0}
+.prof{background:var(--prof);border-color:var(--prof-b)}
+.book{background:var(--book);border-color:var(--book-b)}
+.exam{background:var(--exam);border-color:var(--exam-b)}
+.combo{background:var(--combo);border-color:var(--combo-b)}
+.cmp{background:var(--cmp);border-color:var(--cmp-b)}
+.memo{background:var(--memo);border-color:var(--memo-b)}
+.eff{background:#fff;border-color:#1f2328;padding:8px 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+table.et th, table.et td, table.tb th, table.tb td{border:1px solid #c9d1d9;padding:7px 10px;vertical-align:top;text-align:left}
+table.et th, table.tb th{background:#eef1f4;font-weight:700}
+table.et td.ef{width:34%;font-weight:700;background:#fafbfc}
+table.tb td:first-child{font-weight:700;background:#fafbfc;white-space:nowrap}
+.note{background:#f0f2f4;border-radius:8px;padding:8px 12px;font-size:14px}
+.star{color:#d6455d;font-weight:800}
+mark{background:#ffe58a;padding:0 2px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0}
+.box h3{margin:0 0 10px;font-size:18px}
+.bar{display:grid;grid-template-columns:150px 1fr 70px;gap:8px;align-items:center;font-size:13.5px;margin:3px 0}
+.bar .b{height:14px;background:linear-gradient(90deg,#f0a04b,#d6455d);border-radius:4px}
+.small{font-size:13px;color:var(--sub)}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+.q b{color:var(--exam-b)}
+details summary{cursor:pointer;font-weight:700;color:#1d5fa0}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}nav{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}
+@media print{nav{display:none}.wrap{display:block}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><h1>목차</h1><div class="tg"><a href="#ch0" class="tc">16장 개규약 (구멍을 열어 정신을 깨우는 약)</a><div class="tis"><a href="#d0" class="ti mid">개규약 총론</a><a href="#d1" class="ti hot">사향</a><a href="#d2" class="ti hot">용뇌 (빙편)</a><a href="#d3" class="ti hot">석창포</a><a href="#d4" class="ti mid">소합향</a><a href="#d5" class="ti mid">안식향</a></div></div><div class="tg"><a href="#ch1" class="tc">17장 보익약 ① 총론 · 보기약</a><div class="tis"><a href="#d6" class="ti hot">보익약 총론</a><a href="#d7" class="ti mid">보기약 총론</a><a href="#d8" class="ti hot">인삼</a><a href="#d9" class="ti mid">당삼</a><a href="#d10" class="ti ">서양삼</a><a href="#d11" class="ti ">태자삼</a><a href="#d12" class="ti hot">황기</a><a href="#d13" class="ti hot">백출</a><a href="#d14" class="ti mid">산약</a><a href="#d15" class="ti ">백편두</a><a href="#d16" class="ti hot">감초</a><a href="#d17" class="ti hot">대조</a><a href="#d18" class="ti mid">봉밀 (꿀)</a></div></div><div class="tg"><a href="#ch2" class="tc">17장 보익약 ② 보양약</a><div class="tis"><a href="#d19" class="ti hot">보양약 총론</a><a href="#d20" class="ti hot">녹용</a><a href="#d21" class="ti mid">녹각 · 녹각교 · 녹각상</a><a href="#d22" class="ti ">파극천</a><a href="#d23" class="ti mid">육종용</a><a href="#d24" class="ti ">선모</a><a href="#d25" class="ti mid">음양곽</a><a href="#d26" class="ti ">호로파</a><a href="#d27" class="ti hot">두충</a><a href="#d28" class="ti hot">속단</a><a href="#d29" class="ti hot">보골지</a><a href="#d30" class="ti hot">구척</a><a href="#d31" class="ti hot">익지</a><a href="#d32" class="ti mid">골쇄보</a><a href="#d33" class="ti mid">동충하초</a><a href="#d34" class="ti mid">합개</a><a href="#d35" class="ti mid">호도</a><a href="#d36" class="ti ">자하거</a><a href="#d37" class="ti mid">토사자</a><a href="#d38" class="ti ">사원자</a><a href="#d39" class="ti mid">쇄양</a><a href="#d40" class="ti mid">구자</a><a href="#d41" class="ti ">양기석</a><a href="#d42" class="ti mid">해구신</a><a href="#d43" class="ti mid">해마</a><a href="#d44" class="ti hot">사상자</a></div></div><div class="tg"><a href="#ch3" class="tc">17장 보익약 ③ 보혈약 · 보음약</a><div class="tis"><a href="#d45" class="ti mid">보혈약 총론</a><a href="#d46" class="ti hot">당귀</a><a href="#d47" class="ti hot">숙지황</a><a href="#d48" class="ti hot">백작약</a><a href="#d49" class="ti hot">하수오</a><a href="#d50" class="ti mid">아교</a><a href="#d51" class="ti ">용안육</a><a href="#d52" class="ti mid">보음약 총론</a><a href="#d53" class="ti ">사삼</a><a href="#d54" class="ti mid">맥문동</a><a href="#d55" class="ti mid">천문동</a><a href="#d56" class="ti ">석곡</a><a href="#d57" class="ti ">옥죽</a><a href="#d58" class="ti ">황정</a><a href="#d59" class="ti ">백합</a><a href="#d60" class="ti mid">구기자</a><a href="#d61" class="ti ">상심자</a><a href="#d62" class="ti ">한련초</a><a href="#d63" class="ti ">여정실</a><a href="#d64" class="ti mid">구판</a><a href="#d65" class="ti ">별갑</a><a href="#d66" class="ti ">흑지마</a><a href="#d67" class="ti ">저실자</a></div></div><div class="tg"><a href="#ch4" class="tc">18장 수삽약 (거두고 막아 새는 것을 멈추는 약)</a><div class="tis"><a href="#d68" class="ti mid">수삽약 총론 · 지한약 총론</a><a href="#d69" class="ti ">부소맥</a><a href="#d70" class="ti ">마황근</a><a href="#d71" class="ti ">나도근</a><a href="#d72" class="ti ">지사약 총론</a><a href="#d73" class="ti ">가자</a><a href="#d74" class="ti mid">육두구</a><a href="#d75" class="ti mid">오매</a><a href="#d76" class="ti ">적석지</a><a href="#d77" class="ti mid">앵속각</a><a href="#d78" class="ti ">우여량</a><a href="#d79" class="ti ">석류피</a><a href="#d80" class="ti ">저백피</a><a href="#d81" class="ti mid">오배자</a><a href="#d82" class="ti ">삽정축뇨지대약 총론</a><a href="#d83" class="ti hot">오미자</a><a href="#d84" class="ti mid">연자육</a><a href="#d85" class="ti ">검인</a><a href="#d86" class="ti hot">산수유</a><a href="#d87" class="ti ">금앵자</a><a href="#d88" class="ti mid">상표초</a><a href="#d89" class="ti ">복분자</a><a href="#d90" class="ti mid">해표초 (오적골)</a></div></div><div class="tg"><a href="#ch5" class="tc">19장 용토약 (토하게 하는 약)</a><div class="tis"><a href="#d91" class="ti mid">용토약 총론</a><a href="#d92" class="ti mid">과체</a><a href="#d93" class="ti mid">상산</a><a href="#d94" class="ti ">담반</a><a href="#d95" class="ti ">여로</a></div></div><div class="tg"><a href="#ch6" class="tc">20장 외용약</a><div class="tis"><a href="#d96" class="ti mid">외용약 총론</a><a href="#d97" class="ti mid">유황</a><a href="#d98" class="ti ">비석</a><a href="#d99" class="ti mid">웅황</a><a href="#d100" class="ti ">경분</a><a href="#d101" class="ti ">연단</a><a href="#d102" class="ti ">노감석</a><a href="#d103" class="ti mid">섬수</a></div></div><div class="tg"><a href="#ch7" class="tc">출제 예상 — 비교·공통점·모두 고르기 연습</a><div class="tis"></div></div></nav>
+<main>
+<section class="hero">
+<h1>본초학 기말고사 정리 — 16장 개규약 · 17장 보익약 · 18장 수삽약 · 19장 용토약 · 20장 외용약</h1>
+<p>교재에 밑줄 친 부분(진도 나간 부분)을 모아 <b>한글 위주</b>로 정리했습니다. 한자는 헷갈리기 쉬운 곳에만 아주 드물게 남겼습니다. 약재마다 <b>교과서 페이지</b>와 <b>녹음에서 다룬 시간</b>을 표시했고, 수업 녹음에서 교수님이 말씀하신 내용은 주황색 상자에 따로 모았습니다.</p>
+<p>👉 바로가기: <a href="#ginseng-combo"><b>인삼 배합 총정리</b></a> · <a href="#ch7">출제 예상 문제</a></p>
+<div class="legend">
+<span style="background:var(--prof)">주황: 교수님 강조 (녹음)</span>
+<span style="background:var(--book)">파랑: 교재 밑줄 핵심</span>
+<span style="background:var(--combo)">초록: 배합·처방</span>
+<span style="background:var(--cmp)">보라: 약재 간 비교</span>
+<span style="background:var(--exam)">빨강: 출제 예상</span>
+<span style="background:var(--memo)">노랑: 교재에 적힌 필기</span>
+<span>⏱ 녹음 시간 = 그 약재를 설명한 대략의 분량</span>
+</div>
+<p class="small">녹음이 있는 범위: 16장 전체, 17장 보익약 총론~인삼(임상응용 2번까지), 감초(임상응용)~봉밀, 보양약 총론~녹각상, 두충~쇄양, 구자~당귀. <b>녹음이 없는 범위</b>(교재 밑줄로만 정리): 인삼 임상응용 3번 이후~감초 앞부분(당삼·서양삼·태자삼·황기·백출·산약·백편두), 파극천·육종용·선모·음양곽·호로파(다음 시간 첫머리에 짧게 복습만 함), 숙지황 이후 보혈약·보음약 전부, 18~20장 전부.</p>
+</section>
+
+<div class="box">
+<h3>⏱ 녹음 파일별 길이 (총 약 5시간 22분)</h3>
+<table class="tb">
+<thead><tr><th>녹음 파일</th><th>길이</th><th>다룬 내용</th></tr></thead>
+<tbody>
+<tr><td>16장 (1)</td><td>약 26분 40초</td><td>개규약 총론 (약 9분 30초)<br>사향 (약 15분)<br>뒷부분은 시험 좌석 안내</td></tr>
+<tr><td>16장 (2)</td><td>약 38분 40초</td><td>용뇌 (약 11분)<br>석창포 (약 13분)<br>소합향 (약 9분)<br>안식향 (약 3분 30초)</td></tr>
+<tr><td>17장-1 총론</td><td>약 39분 30초</td><td>보익약 총론 (약 12분 30초)<br>보기약 총론 (약 5분)<br>인삼 (약 21분, 임상응용 2번까지)</td></tr>
+<tr><td>17장-1 감초·대조</td><td>약 45분 40초</td><td>보강 시험 일정 안내 (약 3분)<br>감초 (약 24분)<br>대조 (약 13분)<br>봉밀 (약 5분 30초)</td></tr>
+<tr><td>17장-1 녹용</td><td>약 39분 20초</td><td>보양약 총론 (약 12분 30초)<br>녹용 (약 21분)<br>녹각·녹각교·녹각상 (약 6분)</td></tr>
+<tr><td>17장-1 두충</td><td>약 47분</td><td>육종용·음양곽·호로파 복습 (약 1분)<br>두충 (약 11분 30초)<br>속단 (약 9분)<br>보골지 (약 12분)<br>구척 (약 13분)</td></tr>
+<tr><td>17장-1 익지</td><td>약 41분</td><td>익지 (약 12분 30초)<br>골쇄보 (약 6분)<br>동충하초 (약 5분 30초)<br>합개 (약 4분)<br>호도 (약 5분)<br>자하거 (약 1분 30초)<br>토사자 (약 3분)<br>사원자 (약 1분 30초)<br>쇄양 (약 3분)</td></tr>
+<tr><td>17장-2</td><td>약 43분 50초</td><td>학생회 선거 (약 3분)<br>구자 (약 3분)<br>양기석 (약 1분 30초)<br>해구신 (약 7분)<br>해마 (약 4분)<br>사상자 (약 4분 30초)<br>보혈약 총론 (약 6분)<br>당귀 (약 12분 30초)</td></tr>
+</tbody></table>
+</div>
+
+<div class="box">
+<h3>⏱ 녹음에서 오래 설명한 순서 (집중 순위)</h3>
+<p class="small">시간은 녹음 타임스탬프로 계산한 대략값입니다. 길게 설명할수록 시험에 나올 확률이 높다고 보고 카드에 "시험 최우선" 표시를 했습니다.</p>
+<div class="bar"><span>감초</span><div class="b" style="width:100%"></div><span>약 24분</span></div>
+<div class="bar"><span>인삼</span><div class="b" style="width:88%"></div><span>약 21분</span></div>
+<div class="bar"><span>녹용</span><div class="b" style="width:88%"></div><span>약 21분</span></div>
+<div class="bar"><span>사향</span><div class="b" style="width:63%"></div><span>약 15분</span></div>
+<div class="bar"><span>석창포</span><div class="b" style="width:54%"></div><span>약 13분</span></div>
+<div class="bar"><span>구척</span><div class="b" style="width:54%"></div><span>약 13분</span></div>
+<div class="bar"><span>대조</span><div class="b" style="width:54%"></div><span>약 13분</span></div>
+<div class="bar"><span>보익약 총론</span><div class="b" style="width:52%"></div><span>약 12.5분</span></div>
+<div class="bar"><span>보양약 총론</span><div class="b" style="width:52%"></div><span>약 12.5분</span></div>
+<div class="bar"><span>익지</span><div class="b" style="width:52%"></div><span>약 12.5분</span></div>
+<div class="bar"><span>당귀</span><div class="b" style="width:52%"></div><span>약 12.5분</span></div>
+<div class="bar"><span>보골지</span><div class="b" style="width:50%"></div><span>약 12분</span></div>
+<div class="bar"><span>두충</span><div class="b" style="width:48%"></div><span>약 11.5분</span></div>
+<div class="bar"><span>용뇌</span><div class="b" style="width:46%"></div><span>약 11분</span></div>
+<div class="bar"><span>개규약 총론</span><div class="b" style="width:40%"></div><span>약 9.5분</span></div>
+<div class="bar"><span>소합향</span><div class="b" style="width:38%"></div><span>약 9분</span></div>
+<div class="bar"><span>속단</span><div class="b" style="width:38%"></div><span>약 9분</span></div>
+<div class="bar"><span>해구신</span><div class="b" style="width:29%"></div><span>약 7분</span></div>
+<div class="bar"><span>녹각·녹각교·녹각상</span><div class="b" style="width:25%"></div><span>약 6분</span></div>
+<div class="bar"><span>골쇄보</span><div class="b" style="width:25%"></div><span>약 6분</span></div>
+<div class="bar"><span>보혈약 총론</span><div class="b" style="width:25%"></div><span>약 6분</span></div>
+<div class="bar"><span>봉밀</span><div class="b" style="width:23%"></div><span>약 5.5분</span></div>
+<div class="bar"><span>동충하초</span><div class="b" style="width:23%"></div><span>약 5.5분</span></div>
+<div class="bar"><span>호도</span><div class="b" style="width:21%"></div><span>약 5분</span></div>
+<div class="bar"><span>보기약 총론</span><div class="b" style="width:21%"></div><span>약 5분</span></div>
+<div class="bar"><span>사상자</span><div class="b" style="width:19%"></div><span>약 4.5분</span></div>
+<div class="bar"><span>합개 · 해마</span><div class="b" style="width:17%"></div><span>각 약 4분</span></div>
+<div class="bar"><span>안식향</span><div class="b" style="width:15%"></div><span>약 3.5분</span></div>
+<div class="bar"><span>구자 · 토사자 · 쇄양</span><div class="b" style="width:13%"></div><span>각 약 3분</span></div>
+<div class="bar"><span>양기석 · 자하거 · 사원자</span><div class="b" style="width:6%"></div><span>각 약 1.5분</span></div>
+</div>
+
+<div class="box">
+<h3>📢 수업 중 안내 (녹음)</h3>
+<ul>
+<li>"지금까지 중간고사 범위보다 기말고사는 <b>약재 개수는 조금 적지만 더 중요한 약들이 많다</b>" — 보익약은 임상에서 많이 쓰니 잘 알아둘 것. (16장 (1) 00:07)</li>
+<li>보강·시험 가능 시간: 12월 15일(화) 10교시, 또는 12월 16·17·18일 11교시 중에서 과대표가 투표로 정하기로 함. (17장-1 감초 녹음 00:50~03:13)</li>
+<li>시험 좌석: 앞자리부터 한 줄에 6명씩, 4줄로 앉음. 누군가 시험을 마치고 나간 뒤에는 입실 불가, 아무도 안 나갔으면 늦게 와도 응시 가능하나 시간 연장 없음. (16장 (1) 25:01~)</li>
+</ul>
+</div>
+<h2 class="ch" id="ch0">16장 개규약 (구멍을 열어 정신을 깨우는 약)</h2><p class="chsub">교과서 756~767쪽 · 녹음 16장 (1)(2)</p>
+<article class="card mid" id="d0"><header><h3>개규약 총론</h3><div class="bgs"><span class="bg pg">교과서 756쪽</span><span class="bg rc ">⏱ 약 9분 30초 (16장 (1) 00:07~09:45)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>개규약은 14장·15장과 이어서 <b>중풍 처방에 매우 자주 쓴다</b>. 여는 구멍은 주로 <b>심규(심장의 구멍)</b>.</li><li>심규를 막는 것은 <b>담</b>(풍담이 함께 올라가 막음). 막히면 "물 끓는 냄비 뚜껑 구멍이 막혀 터질 것 같은 상태" → 심화가 요동 → 번조·광조.</li><li><b>방향개규약</b>이라고도 함 → 방향 성분(정유)이 곧 약효 성분. 그래서 오래 끓이면 날아감 → <b>후하</b>하거나 <b>가루 내어 환·산제</b>로 복용. 보관 시 습기를 먹지 않게, 신선하게.</li><li>성질: <b>신향주찬</b> — 맵고 향기로우며 한 곳에 머물지 않고 달려 다니며 뚫어 줌 → 매우 강력.</li><li>통관개규: 여기서 '관'은 관절만이 아니라 <b>경락</b>으로 이해. 성신회소: 정신을 깨워 다시 깨어나게 함.</li><li>원인은 <b>열과 담</b> — 열사가 심포에 빠져들었거나, 담탁이 청규를 가로막음 → 신지혼미·경간·중풍 혼궐(정신을 잃고 쓰러졌는데 사지가 싸늘함). 위급하므로 빠른 약이 필요.</li><li>실증 = <b>폐증</b>(입을 꽉 다묾·주먹을 꽉 쥠·맥 유력). 스트레스·놀람으로 평소 있던 담이 간기상역으로 치고 올라간 경우가 많음.</li><li>폐증은 <b>한폐</b>(얼굴 푸르고 몸 차고 설태 흼, 맥 느림 → <b>온개법</b>, 거한·행기약 배합)와 <b>열폐</b>(얼굴 붉고 몸에 열, 설태 누렇고 맥 빠름 → <b>양개법</b>, 청열해독약 배합). 둘 다 실증이라 <b>맥은 유력</b>. 대부분 열사 때문이라 양개법을 많이 씀.</li><li>허증 = <b>탈증</b>(정신 잃고 식은땀, 사지 싸늘, 맥이 끊어질 듯) → <b>회양구역법</b>을 반드시 먼저. 개규약은 원칙상 부적합하지만, 실제로는 먼저 양을 되돌린 뒤 막힌 것을 뚫는 <b>부정거사</b> 방식으로 쓰기도 함.</li><li>개규약은 <b>구급·표치(증상만 다스림)</b> 약 → 뚫리면 바로 그만 써야 함. 너무 강해 잘못 쓰면 코피가 나고 잠을 못 잠.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>구급·표치의 약물이므로 일시적으로만 사용해 원기 소모를 피하고, <b>탈증에는 사용을 금함</b>.</li><li>신향주찬하고 쉽게 휘발하므로 내복할 때는 <b>환제·산제</b>로만, <b>전제(탕약)에는 넣을 수 없음</b>.</li></ul></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>폐증 vs 탈증 구별(맥 유력 vs 맥미욕절), 한폐→온개법 / 열폐→양개법 짝짓기.</li><li>"개규약은 탕제로 오래 달인다"(X) 같은 OX.</li></ul></div></div></article>
+<article class="card hot" id="d1"><header><h3>사향</h3><div class="bgs"><span class="bg pg">교과서 756~760쪽</span><span class="bg rc ">⏱ 약 15분 (16장 (1) 09:45~24:41)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">사향노루과 사향노루 <b>수컷의 사향선 분비물</b>. 내용물을 꺼내 말리면 '가루사향', 주머니(사낭)째 잘라 말리면 '주머니사향'. 산지는 네팔·부탄·티베트 등이 좋은 품질.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 따뜻함 · 심·비경 (따뜻하므로 온개법 쪽)</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">개규성신 <span class="star">★</span></td><td>온열병에서 열이 심포에 들어간 경우<br>경풍<br>전간<br>중풍 등의 폐증</td></tr><tr><td class="ef">활혈산결</td><td>창양종독<br>징가(뭉친 유형의 덩어리)<br>경폐</td></tr><tr><td class="ef">지통</td><td>심복폭통(협심증처럼 쥐어짜는 통증)<br>타박상<br>저린 통증</td></tr><tr><td class="ef">최산</td><td>태사복중(뱃속에서 죽은 태아)<br>포의불하(태반·막이 나오지 않음)</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li><b>공진단</b>에 들어가는 매우 비싼 약. 경희대 한방병원 중풍 환자에게 공진단을 매일 처방하는 경우가 많았음(금고에 보관).</li><li>개규성신에 <b>특효</b> — 소금 한 꼬집 정도만 넣어도 입 돌아간 사람이 30분 만에 돌아왔다는 일화. 그래서 <b>소량</b> 씀.</li><li>실증(폐증)뿐 아니라 허증에도 두루 쓰지만, 허증(탈증)에는 <b>반드시 회양구역을 먼저</b> 한 뒤 사용.</li><li>최산 작용이 있을 만큼 주찬성이 강함 → 기혈이 뭉친 태아까지 떨어뜨릴 수 있으므로 <b>임산부 금기</b>.</li><li>"뚫어 주는 약"이지 보하거나 자양하는 약이 아님.</li><li>포제: 주머니 바깥 껍데기의 <b>털을 잘 제거</b>하고 잡질을 없앤 뒤 가루 냄.</li><li><b>사향 vs 우황</b> 비교 부분을 직접 짚어 줌(아래 비교 상자).</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신온·방향으로 <b>12경을 온통</b>하고, 주찬하여 통경달락·개규성신. 개규 약효가 강해 사기가 심규를 몽폐한 신지혼미를 치료하는 <b>요약</b>.</li><li>온성이지만 <b>청열약을 배합하면 양개제</b>, <b>거한약을 배합하면 온개제</b>가 되어 <b>구급의 요약</b> — 급성 열병의 신혼, 중풍 혼미에 사용.</li><li>내복·외용 모두 가능(소종·지통).</li></ul></div>
+<div class="blk cmp"><div class="bt">비교 포인트</div><ul><li>사향과 우황은 둘 다 <b>개규하는 요약</b>이고 외과 창양의 좋은 약.</li><li>우황: 성질이 차서 <b>청심활담</b>, 청열해독. 사향: 성질이 따뜻해 <b>통경산결</b>, 활혈소종.</li><li>어혈이 엉겨 막힌 경우에는 <b>사향만</b> 쓰고 우황은 쓰지 않음.</li><li>열병의 신혼추축, 중풍의 담미경궐에는 <b>두 약을 함께</b> 써서 효과를 높임(경궐에 특히).</li><li>정리: <b>개규성신 = 사향, 활담정경 = 우황</b>.</li></ul></div>
+<div class="blk combo"><div class="bt">배합·처방</div><ul><li>열폐(온열병 열입심포, 소아급경, 중풍, 담열몽폐): 우황·서각·빙편·주사 → 지보단, 안궁우황환 (온병 삼보).</li><li>한폐(졸연혼도, 중악, 담습내성): 소합향·단향·안식향 → 소합향원.</li><li>활혈: 유향·몰약 → 성소환 / 심복폭통 → 목향·도인 → 사향탕 / 상과 → 칠리산·팔리산.</li><li>최산: 육계와 배합 → 하사태방.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">0.03~0.1g, 내복은 환·산제로만. 대량 1g은 외용.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">주찬개산하는 힘이 강해 원기를 손상 → 심허 혼미의 <b>탈증, 임부 금기</b>.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>효능 4가지(개규성신·활혈산결·지통·최산) 중 "해당하지 않는 것" 고르기.</li><li>사향 vs 우황: 어혈응체에는? / 개규성신에는? / 활담정경에는?</li><li>기원(수컷의 분비물), 용량(0.03~0.1g), 제형(환·산), 임부 금기.</li></ul></div></div></article>
+<article class="card hot" id="d2"><header><h3>용뇌 (빙편)</h3><div class="bgs"><span class="bg pg">교과서 760~762쪽</span><span class="bg rc ">⏱ 약 11분 (16장 (2) 00:00~11:23)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">용뇌향과 용뇌향 나무줄기의 상처에서 흘러나온 <b>수지</b>, 또는 줄기·가지를 썰어 수증기 증류해 얻은 흰 결정. 결정이 얼음처럼 하얗고 투명해 <b>빙편</b>이라 부름.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 쓰며 <b>약간 차가움</b> · 심·비·폐경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">개규성신</td><td>신혼경궐(정신 혼미 + 사지 싸늘)</td></tr><tr><td class="ef">청열지통</td><td>인후종통<br>구창<br>목적종통(눈이 붉게 붓고 아픔)<br>창양종독</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>키워드는 <b>울화</b> — 막혀서 생긴 화. 냄비 구멍이 다 막혀 끓는 상태를 타파.</li><li>청열지통은 <b>열독으로 인한 통증</b>, 특히 <b>상부</b>(목·입·눈)의 실증. 우리 몸의 구멍(제규)을 모두 통하게 함 → 귀·코까지 응용.</li><li>개규성신 작용은 사향과 비슷하지만 <b>약효가 약해 사향의 좌약</b>으로 씀.</li><li>약효가 약하고 서늘한 정도라서 <b>열폐·한폐 모두</b> 쓸 수 있고, <b>아이들(소아경풍·전간추축)</b>에게도 씀.</li><li>피부·점막 자극이 크지 않아 <b>외용</b>에 좋음 → 짓무른 곳, 구창엔 가글처럼.</li><li>풍화상공(간기울체 → 간화가 위로 치받음) → 목적종통.</li><li>방향성이 강해 탕에 잘 안 넣고, 넣는다면 후하. 실증 약이므로 허약자 X.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>맛이 맵고 쓰며, 매운맛으로 흩고 쓴맛으로 내리며, 방향으로 주찬해 <b>제규를 통하고 울화를 흩음</b> → 중풍담궐·고열신혼·서열졸궐.</li><li>열폐(중풍담궐·장열신혼): 서각·우황·사향 배합(안궁우황환·지보단). 한폐: 소합향·사향·안식향·유향 배합(소합향원).</li><li>외용: 빙붕산(인후·구창), 팔보안약(목적·예장).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">내복 0.03~0.1g 산제·환제(탕제 X), 외용 적량.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v"><b>기혈허약자 금</b>, 임부 신중.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>사향과 공통점(개규성신·신혼경궐) / 차이점(용뇌: 미한·청열지통·울화·사향의 좌약).</li><li>"용뇌는 열폐에만 쓴다"(X — 열폐·한폐 모두).</li></ul></div></div></article>
+<article class="card hot" id="d3"><header><h3>석창포</h3><div class="bgs"><span class="bg pg">교과서 762~764쪽</span><span class="bg rc ">⏱ 약 13분 (16장 (2) 11:23~25:00)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v"><b>천남성과</b> 석창포의 <b>뿌리줄기</b>. 천남성·반하처럼 아리거나 독이 있지는 않음. 약간 납작한 끈 모양에 <b>마디(환절)</b>가 많음 → 감별 포인트. 특유 냄새, 맛은 약간 씀.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 <b>따뜻함</b> · 심·위경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">개규영신 <span class="star">★</span></td><td>담탁이 심규를 덮어 가린(몽폐) 신지혼란<br>전광<br><b>건망</b><br>이명·이롱</td></tr><tr><td class="ef">화습화위</td><td>습이 막혀 더부룩함(습조비만)<br>금구리(먹지 못하는 이질)</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>포인트는 <b>개규</b>. "오래 먹으면 신선이 된다" — 심장의 막힌 구멍을 뚫어 하늘의 뜻을 잘 알게 됨 → <b>총명탕</b>에 들어가는 이유(총명해짐).</li><li>키워드: <b>활담개규</b>(=활담선옹), <b>건뇌</b>(뇌를 건강하게), <b>익심지</b>(지혜롭게), 담탁 <b>몽폐</b>.</li><li>방향성 약물은 습을 잘 말림 → 위에 습이 차서 가스 찬 듯 더부룩할 때(가스활명수 비유).</li><li><b>용뇌와의 차이</b>: 용뇌는 시원한 방향성(열독·울화), 석창포는 <b>따뜻한</b> 방향성.</li><li>성질이 <b>조산</b>(건조) → 과하면 건조 유발 → <b>음휴혈허·정활다한</b>에는 쓰지 않음.</li><li>개규약 중 <b>유일하게 탕(수전복)으로 쓰는 약</b>: 뿌리줄기라 용량이 많음(3~9g). 다만 오래 끓이지 않고 <b>후하</b>. 값도 싸고 구하기 쉬워 만만하게 쓰는 약.</li><li>본초비요: "보간익심, <b>개심공</b>, 이구규, 명이목, 발음성" — 심규를 열어 총명하게 하는 것이 포인트.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>습열담탁·고열신혼에는 따뜻한 약이지만 <b>울금·연교·죽엽·천축황</b> 같은 시원한 약과 배합해 씀(창포울금탕).</li><li>전광: 원지·담남성·복신·생철락. 건망·실면: 인삼·원지·복령 → 정지소환·개심산.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~9g, 수전복 또는 환·산, 외용 적량(가루를 바르거나 달인 즙으로 세척). 신선한 것은 양을 배로.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허양항으로 인한 번조·땀 많음·해수·토혈·정활에는 금함.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>개규약 중 탕으로 쓸 수 있는 약 / 건망·총명탕 관련 약 고르기.</li><li>기원(천남성과 뿌리줄기, 환절), 성미(신온), 용뇌와 성질 차이.</li></ul></div></div></article>
+<article class="card mid" id="d4"><header><h3>소합향</h3><div class="bgs"><span class="bg pg">교과서 764~766쪽</span><span class="bg rc ">⏱ 약 9분 (16장 (2) 25:00~33:45)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v"><b>조록나무과</b> 소합향나무의 <b>수지</b>를 가공 정제. (사향=동물 분비물, 용뇌·소합향·안식향=수지, 석창포=뿌리줄기 → 비교 포인트)</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 따뜻함 · 심·비경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">개규벽예</td><td>중풍 담궐증(담이 원인인 궐증)</td></tr><tr><td class="ef">지통</td><td>경간<br>흉복냉통</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>석창포처럼 <b>벽예</b>(더러운 것=담·가래를 없앰). 기관지 신경을 자극해 분비를 늘려 거담. 산람장기(학질 같은 전염병)도 다스림.</li><li>따뜻한 약 → <b>흉복냉통</b>, 그리고 <b>한폐 증후에 가장 많이</b> 씀.</li><li>키워드 4개: <b>온통·개규·벽예·해울</b> = 소합향의 특징.</li><li><b>소합향원</b> = 소합향 + 사향 + 빙편 + 주사 → 뚫는 약 3개 + 안신약. 내년 방제학에서 배움.</li><li>최근 <b>관상동맥경화증·협심통</b>에 쓰며 통증 완화가 비교적 빠름.</li><li>향이 강해 벌레를 쫓듯 <b>항균·멸균·방부</b> → 외용으로 개선·궤양·음슬 등 기생충성 피부병(술과 섞어 바름).</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>불통즉통 — 기체·혈어·한응·담탁으로 흉복이 그득하고 냉통할 때 농렬한 온통 성질을 취함.</li><li>소합향과 빙편 두 가지로 만든 소빙적환도 관심병에 효과.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">0.3~1g, <b>환·산제로만</b>(수전복 X), 외용 적량.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">온개 약 → <b>열폐, 정기허탈의 탈증 금</b>.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>한폐에 가장 많이 쓰는 약 / 소합향원 구성 / 기원(조록나무과 수지).</li></ul></div></div></article>
+<article class="card mid" id="d5"><header><h3>안식향</h3><div class="bgs"><span class="bg pg">교과서 766~767쪽</span><span class="bg rc ">⏱ 약 3분 30초 (16장 (2) 33:45~37:29)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v"><b>때죽나무과</b> 안식향나무(또는 백화수)의 <b>수지</b>. 주산지 수마트라(인도네시아), 월남·태국.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 쓰며 <b>평</b> · 심·비경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">개규청신</td><td>중풍담궐<br>기울폭궐<br>중악혼미</td></tr><tr><td class="ef">행기활혈·지통</td><td>심복동통<br>산후혈훈<br>소아경풍</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>평한 것 빼고는 <b>소합향과 매우 비슷</b> → 두 약을 묶어서 기억. 다만 소합향이 정유·방향성이 더 강함.</li><li>향이 강한 약재는 국내산보다 동남아산이 좋은 경우가 많음.</li><li>소합향원에 소합향과 안식향이 모두 들어감.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신지혼미·담연옹색의 폐증에 소합향·사향 배합(소합향원). 기체혈어 흉복통·소아복통에 침향·목향·정향.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">0.6~1.5g, 환·산.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">온개 약물 → <b>음허화왕, 열폐, 탈증 금</b>.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>소합향과 안식향의 공통점(수지, 개규, 심·비경, 온개, 소합향원) / 차이(안식향은 평, 행기활혈).</li></ul></div></div></article>
+<div class="box">
+<h3>16장 한눈에 비교 (모두 고르기 대비)</h3>
+<table class="tb">
+<thead><tr><th>약재</th><th>약용 부위</th><th>성질</th><th>핵심 키워드</th><th>제형·용량</th></tr></thead>
+<tbody>
+<tr><td>사향</td><td>사향노루 수컷 분비물</td><td>온</td><td>개규성신 특효<br>활혈산결 · 최산<br>임부 금기</td><td>0.03~0.1g<br>환·산</td></tr>
+<tr><td>용뇌(빙편)</td><td>용뇌향 수지 결정</td><td>미한</td><td>청열지통 · 울화<br>사향의 좌약<br>열폐·한폐 모두</td><td>0.03~0.1g<br>산·환</td></tr>
+<tr><td>석창포</td><td>천남성과 뿌리줄기</td><td>온</td><td>활담개규 · 건망<br>총명탕 · 화습화위<br>조산 → 음허 X</td><td>3~9g<br>수전복 가능(후하)</td></tr>
+<tr><td>소합향</td><td>조록나무과 수지</td><td>온</td><td>온통·개규·벽예·해울<br>한폐 · 소합향원<br>관상동맥</td><td>0.3~1g<br>환·산</td></tr>
+<tr><td>안식향</td><td>때죽나무과 수지</td><td>평</td><td>소합향과 유사<br>행기활혈</td><td>0.6~1.5g<br>환·산</td></tr>
+</tbody></table>
+<p class="small">공통: 모두 심경으로 들어감. 석창포 외에는 탕제로 쓰지 않음. 따뜻한 약(사향·석창포·소합향) / 서늘한 약(용뇌) / 평(안식향).</p>
+</div>
+<h2 class="ch" id="ch1">17장 보익약 ① 총론 · 보기약</h2><p class="chsub">교과서 768~806쪽 · 녹음 17장-1 총론, 감초·대조</p>
+<article class="card hot" id="d6"><header><h3>보익약 총론</h3><div class="bgs"><span class="bg pg">교과서 768~769쪽</span><span class="bg rc ">⏱ 약 12분 30초 (17장-1 총론 00:00~12:43)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>기말 범위의 절반(768~920쪽, 200쪽 이상). 보약에 쓰는 약재라 임상에서 많이 씀.</li><li>기·혈·음·양을 보익 → <b>보기약·보혈약·보음약·보양약</b> 4가지.</li><li>"보한다 = 채워 준다" → <b>허할 때(비어 있을 때)만</b> 씀. 가득 찬 데 더하면 넘침 → 건강한 사람에게 쓰지 않음. 보약이라고 부작용 없는 게 아님.</li><li>두 가지 의의: ① 병후 정기 허약 → 정기를 도움(부정) ② 사기가 성하고 정기가 허함 → 거사약과 배합(<b>부정거사</b>).</li><li><span class="star">★</span> "질병이 없다면 <b>강신·연년익수(오래 살려고)</b> 목적으로 쓸 수 없다" — 별것 아닌 것 같지만 꼭 기억.</li><li>기허 → 오래되면 양허. <b>기허·양허 공통 = 신체 활동 능력 감퇴</b>, 차이 = 양허는 <b>한상(찬 증상)</b>.</li><li>혈허 → 오래되면 음허. <b>혈허·음허 공통 = 영양 부족(정혈·진액 손상)</b>, 차이 = 음허는 <b>열상(허열)</b>.</li><li>그래서 보기약+보양약, 보혈약+보음약을 함께 씀. 기혈음양 모두 허하면 기혈을 겸해 음양을 보함.</li><li>자미농후(진하고 걸쭉함) → 오래 먹을 때는 <b>환이나 고</b>(경옥고·공진단). 달일 때는 <b>오래 달임</b>(뿌리류·동물성 약재가 많아서) — 방향성 약재와 정반대.</li><li><b>반드시 비위를 보호</b> → 소식제·이기제·습 없애는 약 배합, 숙지황처럼 끈적한 약 대신 <b>하수오</b>, 처음엔 용량을 적게 해 적응시키거나 소화제(환)를 같이 줌.</li></ul></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>"보익약은 건강한 사람의 연년익수에도 쓴다"(X).</li><li>기허와 양허의 공통점/차이점, 혈허와 음허의 공통점/차이점.</li></ul></div></div></article>
+<article class="card mid" id="d7"><header><h3>보기약 총론</h3><div class="bgs"><span class="bg pg">교과서 768~769쪽</span><span class="bg rc ">⏱ 약 5분 (17장-1 총론 12:43~17:59)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>보기 대상 장부: <b>비·폐·심</b> (심해지면 신까지). 대부분 <b>비기허에서 시작</b>.</li><li>비기허: 식욕부진, 살이 빠짐, 피로, 묽은 변, <b>장기하수(기함증 — 자궁하수·탈항)</b>.</li><li>폐기허: 숨이 짧음, <b>목소리가 작음</b>, 땀이 쉽게 남(위기가 약함).</li><li>심기허: <b>심계정충</b>, 맥이 약함.</li><li>기허의 공통 맥: <b>무력</b>.</li><li>기가 왕성하면 혈을 생성하고 혈을 통섭 → 보혈·지혈할 때도 보기약을 씀(기허로 인한 출혈엔 보기+지혈).</li></ul></div></div></article>
+<article class="card hot" id="d8"><header><h3>인삼</h3><div class="bgs"><span class="bg pg">교과서 769~774쪽</span><span class="bg rc ">⏱ 약 21분 (17장-1 총론 17:59~끝, 임상응용 2번까지)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">두릅나무과 인삼의 뿌리. <b>4~6년생</b>을 가을에 캐서 말린 것 = <b>백삼</b>, 잔뿌리를 제거하고 쪄서 말린 것 = <b>홍삼</b>.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v"><b>달고(먼저) 약간 쓰며</b>, 약간 따뜻함 · 비·폐경 (수업: 심에도 들어감, 오장에 모두 영향이라는 책도 있음)</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">대보원기 <span class="star">★</span></td><td>기허욕탈<br><b>맥미욕절증(쇼크)</b><br>혈허위황<br>양위</td></tr><tr><td class="ef">보비익폐</td><td>비기휴허증<br>폐기허약증</td></tr><tr><td class="ef">생진지갈 <span class="star">★</span></td><td>기진양상의 구갈<br>소갈</td></tr><tr><td class="ef">안신증지 <span class="star">★</span></td><td>기혈쌍휴로 인한 신지실양 병증</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li><b>"대보원기" = 인삼에만 쓰는 용어</b>. 대보원기 하면 인삼, 인삼 하면 대보원기. → "대보원기하는 약의 다른 효능은?" 식으로 출제 가능.</li><li>맛이 쓴 것보다 <b>단맛이 주</b> — 찌면 덜 쓰고 끈적한 점액이 나옴 → 자보. 보약은 대부분 감미 + 약간 따뜻함(중초는 항상 따뜻해야 함).</li><li><b>독삼탕</b>: 인삼 하나로 쇼크(기탈)를 치료 → 매우 센 약. 약효가 세서 치고 올라가 코피가 날 수 있으므로 <b>식혀서 냉복</b>(부자 넣은 탕도 냉복하는 것과 같음).</li><li>세 번째·네 번째 효능(생진지갈·안신증지)을 잘 기억할 것. 생맥산(여름철 기진 손상).</li><li><b>안신증지의 차이</b>: 석창포는 실증(담이 구멍을 막음)으로 인한 건망, 인삼은 <b>허증(기혈 부족)</b>으로 뇌수를 길러주지 못한 것. (거식증 환자가 지능이 떨어지는 예)</li><li>6년근이 가장 크고 효능이 좋다고 함(효능이 계속 늘지 않고 포화되기 직전).</li><li><b>노두(뇌두) 제거</b> — 고서에 두통 등 부작용 기록.</li><li>탈증(교통사고·대출혈·산후출혈로 갑자기 혼미)에도 → <b>보허구급의 요약</b>.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>비는 생화의 근원, 폐는 전신의 기를 주관 → 비·폐의 기가 충족되면 원기가 크게 보해짐. 양생음장으로 생진지갈, 원기 충족 → 안신익지 → <b>만성병 기허에 모두</b>.</li><li>원기가 허탈한 위급 병증, 대출혈·대토사로 허극욕탈·맥미욕절에 <b>가장 주요한 약물</b>.</li></ul></div>
+<div class="blk combo"><div class="bt">배합·처방</div><ul><li>단미 진하게 달임 → <b>독삼탕</b> (대실혈·대한·대토사 쇼크).</li><li>+ 부자 → <b>삼부탕</b> (기허 → 망양: 보기고탈·회양구역).</li><li>+ 맥문동·오미자 → <b>생맥산</b> (기음양허: 익기렴음·구탈).</li><li>+ 숙지황 → <b>양의고</b> (실혈기탈).</li><li>+ 백출 → 삼출고 / + 복령·백출·감초 → <b>사군자탕</b> (보기 기본방).</li><li>사군자탕 + 산약·백편두·사인·진피 → <b>삼령백출산</b> (비허 설사).</li><li>+ 황기·백출·승마·시호 → <b>보중익기탕</b> (하함증·장기하수).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">5~10g, 문화로 달인 삼즙을 다른 탕약에 넣음. 가루는 하루 1~2회 삼킴. 급한 허탈엔 15~30g을 달여 여러 번 나눠 복용.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허양항의 조열골증, 폐열해혈, 담옹기급, 간양상승 두훈목적, <b>모든 화울내실증 금기</b>.</span></div>
+<div class="blk memo"><div class="bt">필기 메모</div><ul><li>"구복 X, 급한 치료", "인삼을 쓰려면 허증이 있어야 함", "인삼은 구복 X / 황기는 구복 O".</li></ul></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>대보원기 / 독삼탕·삼부탕·생맥산·양의고 짝짓기.</li><li>사군자탕 구성(인삼·백출·복령·감초), 삼령백출산(설사) vs 보중익기탕(하함증).</li><li>안신증지: 인삼(허증) vs 석창포(실증).</li></ul></div></div></article>
+<div class="box" id="ginseng-combo" style="border:2px solid var(--combo-b)">
+<h3>🌱 인삼 배합 총정리 — "무엇과 함께 쓰면 어떤 효능이 좋아지나" (교과서 770~772쪽)</h3>
+<p class="small">교재 772쪽 본초신편 상자에 밑줄과 필기(기를 올리려면 승마·시호 / 건비하려면 복령·백출 / 지해하려면 박하·소엽)가 집중되어 있습니다. 녹음에서는 독삼탕·삼부탕·생맥산·양의고·사군자탕·삼령백출산·보중익기탕을 설명했습니다.</p>
+<table class="tb">
+<thead><tr><th>목적</th><th>인삼과 배합하는 약</th><th>처방·비고</th></tr></thead>
+<tbody>
+<tr><td>기를 끌어올림 (제기)</td><td>승마 · 시호</td><td>본초신편 ★ (필기: 기를 올리려면 승마·시호)</td></tr>
+<tr><td>속을 조화 (화중)</td><td>진피 · 감초</td><td>본초신편 ★</td></tr>
+<tr><td>비를 튼튼히 (건비)</td><td>복령 · 백출</td><td>본초신편 ★ (필기: 건비하려면 복령·백출)<br>→ 사군자탕의 뼈대</td></tr>
+<tr><td>가슴 두근거림 진정 (정정충)</td><td>원지 · 산조인</td><td>본초신편 ★</td></tr>
+<tr><td>기침 멎게 함 (지해수)</td><td>박하 · 소엽</td><td>본초신편 ★ (필기: 지해하려면 박하·소엽)</td></tr>
+<tr><td>담을 삭임 (소담)</td><td>반하 · 백개자</td><td>본초신편 ★</td></tr>
+<tr><td>위의 화를 내림 (강위화)</td><td>석고 · 지모</td><td>본초신편 ★<br>→ 백호가인삼탕</td></tr>
+<tr><td>음한을 없앰 (청음한)</td><td>부자 · 건강</td><td>본초신편 ★</td></tr>
+<tr><td>독을 풂 (패독)</td><td>황금 · 황련 · 치자</td><td>본초신편 ★</td></tr>
+<tr><td>음식을 내림 (하식)</td><td>대황 · 지실</td><td>본초신편 ★</td></tr>
+<tr><td>쇼크·기탈 (단독)</td><td>인삼 단미</td><td>독삼탕 — 냉복 (녹음 강조)</td></tr>
+<tr><td>망양 (기허 → 양 탈진)</td><td>부자</td><td>삼부탕: 보기고탈 + 회양구역</td></tr>
+<tr><td>기와 음이 함께 허함 (여름)</td><td>맥문동 · 오미자</td><td>생맥산: 익기렴음·구탈</td></tr>
+<tr><td>출혈로 기가 빠짐 (실혈기탈)</td><td>숙지황</td><td>양의고: 양혈익기·고탈</td></tr>
+<tr><td>비위 기허</td><td>백출 (+복령·감초)</td><td>삼출고 → 사군자탕 (보기 기본방)</td></tr>
+<tr><td>비허 + 습 → 설사</td><td>사군자탕 + 산약·백편두·사인·진피</td><td>삼령백출산 (설사의 정방)</td></tr>
+<tr><td>중기하함 (탈항·장기하수)</td><td>황기 · 백출 · 승마 · 시호</td><td>보중익기탕</td></tr>
+<tr><td>폐기허 기침</td><td>관동화 · 자원 · 백부 · 오미자</td><td>보폐·지해</td></tr>
+<tr><td>폐신양허 천식</td><td>합개 · 호도 · 오미자</td><td>인삼합개산 · 인삼호도탕</td></tr>
+<tr><td>열병으로 기진 손상 (갈증·땀)</td><td>석고 · 지모 · 감초 · 갱미</td><td>백호가인삼탕</td></tr>
+<tr><td>소갈</td><td>천화분 · 맥문동 · 지모</td><td>생진지갈</td></tr>
+<tr><td>심비양허 (불면·건망)</td><td>황기 · 용안육 · 산조인 · 복신 · 원지</td><td>귀비탕 · 안신정지환</td></tr>
+<tr><td>심신 부족 (음허혈소)</td><td>생지황 · 맥문동 · 단삼 · 백자인</td><td>천왕보심단</td></tr>
+<tr><td>건망</td><td>석창포 · 원지 · 복신 · 복령</td><td>영인불망방 (산제)</td></tr>
+<tr><td>혈허·기혈쌍휴 (기혈호생)</td><td>당귀</td><td>삼귀탕 → + 숙지황·백작약·백출·복령 = 팔진탕<br>(필기: 황기·육계 2개 더 → 십전대보탕)</td></tr>
+<tr><td>신허양위 (익신장양)</td><td>녹용 · 숙지황 · 부자 · 보골지</td><td>인삼녹용환 · 삼용위생환 (술에 담가도 효과)</td></tr>
+<tr><td>사실정허 (부정거사)</td><td>강활 · 시호 · 독활</td><td>인삼패독산: 기허외감 → 익기해표</td></tr>
+<tr><td>이실정허 (부정공하)</td><td>당귀 · 대황 · 망초 · 후박</td><td>황룡탕</td></tr>
+</tbody></table>
+<p class="small">녹음 다른 곳의 인삼 배합: 녹용 + 황기·당삼·당귀(적혈구 생성), 해구신 + 인삼·녹용·양기석(올눌제환), 합개 + 인삼(폐신허천), 동충하초 + 합개·인삼·오미자, 대조 + 인삼·백출·복령(삼조환), 용안육 + 인삼·황기·당귀·산조인(귀비탕), 오미자 + 인삼·맥문동(생맥산), 연자육 + 인삼·백출·산약(삼령백출산).</p>
+</div>
+<article class="card mid" id="d9"><header><h3>당삼</h3><div class="bgs"><span class="bg pg">교과서 774~777쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">초롱꽃과 만삼 · 소화당삼 · 천당삼의 뿌리. 이명 상당인삼.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 평 · 비·폐경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보중익기</td><td>중기부족<br>폐기휴허</td></tr><tr><td class="ef">생진양혈</td><td>기진양허<br>혈허 또는 기혈휴허</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>성미가 달고 평하여 완화 → <b>비를 보하되 건조하지 않고, 위를 기르되 끈적하지 않음</b> → 비폐기허·병후 기혈허약의 상용 약.</li><li>보기 작용이 인삼과 비슷 → 보기·건비 방제에서 <b>인삼의 대체약</b>. 단 보하는 힘이 약해 허탈 위중증엔 <b>인삼</b>을 써야 함.</li><li>구병·사열로 기음양상(갈증·숨참) → 인삼 대신 맥문동·오미자와 배합해 생진.</li><li>기혈쌍휴: 백출·감초 + 당귀·백작약 → 팔진환. 체약 감기(풍한): 자소엽·갈근·전호 → 삼소환.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~10g, 대제 30g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">허증에만, 실증·열증 금. <b>인삼 대용 시 약 4배 양</b>.</span></div>
+<div class="blk memo"><div class="bt">필기 메모</div><ul><li>"인삼보다 약함, 급할 때 X".</li></ul></div>
+<div class="blk cmp"><div class="bt">비교 포인트</div><ul><li>인삼: 보기 강, 생진·안신 / 당삼: 감평 완화, 비폐 보익, 인삼 대용 / 황기: 승양·고표·탁독·이수.</li></ul></div></div></article>
+<article class="card " id="d10"><header><h3>서양삼</h3><div class="bgs"><span class="bg pg">교과서 778~779쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">두릅나무과 서양삼(미국·캐나다·프랑스산) 뿌리.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 약간 달며 <b>차가움</b> · 심·폐·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보기양음 · 청화생진</td><td>폐신음허증<br>기음양허증<br>진액휴허증<br>장조변비</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>보기양음·청폐화·생진액 → 기음양허 + <b>화(열)가 있는</b> 경우.</li><li>폐신음허 허화왕 → 맥문동·아교·지모·패모. 열병 기음 손상 번갈 → 맥문동·오미자·생지황·석곡.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~6g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">중양허한, 기울화화 등 실증 금.</span></div>
+<div class="blk memo"><div class="bt">필기 메모</div><ul><li>"청화" 기억.</li></ul></div></div></article>
+<article class="card " id="d11"><header><h3>태자삼</h3><div class="bgs"><span class="bg pg">교과서 779~781쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">패랭이꽃과(석죽과) 개별꽃의 덩이뿌리.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 약간 쓰며 평 · 비·폐경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보기생진</td><td>비허·위음부족<br>폐허해수<br>기음부족<br>진상구갈<br>심계실면</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>보기약 중 <b>청보(맑게 보하는)</b> 약. 보익 약효는 인삼보다 많이 떨어지고 당삼보다도 약함 → 대량·지속 복용해야 유효.</li><li>서양삼·태자삼 모두 허증에 열이 있는 경우에 쓰지만, 태자삼은 서양삼보다 약함 → 화가 성하지 않으면 <b>태자삼</b>, 화가 성하면 <b>서양삼</b>. 가벼운 증상엔 태자삼으로 서양삼을 대용.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">10~30g.</span></div>
+<div class="blk memo"><div class="bt">필기 메모</div><ul><li>"작용 약함", "약효가 약하다".</li></ul></div></div></article>
+<article class="card hot" id="d12"><header><h3>황기</h3><div class="bgs"><span class="bg pg">교과서 781~786쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">콩과 황기 또는 몽골황기의 뿌리. 섬유성, 맛이 달다. 밀황기(꿀로 볶음).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 따뜻함 · 폐·비경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보기승양</td><td>비폐기허<br>기불섭혈<br>중기하함<br>기혈양휴<br>기허발열</td></tr><tr><td class="ef">익위고표</td><td>체허다한(땀)</td></tr><tr><td class="ef">탁창생기</td><td>옹저가 오래 터지지 않음<br>터진 뒤 아물지 않음</td></tr><tr><td class="ef">이수퇴종</td><td>기허수종</td></tr><tr><td class="ef">(기타)</td><td>혈비마목<br>중풍 후유증<br>소갈</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>비폐 보익, 양기를 끌어올리고 기표에 도달 → 원기가 내려앉은 것을 들어 올림, 보기고표로 지한, 기를 보해 생혈, 정기를 북돋아 탁독생기, 양기를 온운해 이수소종.</li><li>온보·조화 성질 → 표사, 기체습조, 식적, 옹저 초기, 음허양항에는 부적합.</li><li><span class="star">★</span> <b>생황기 = 표(고표지한·탁독생기·이수소종)</b>, <b>자황기(밀자) = 리(보기승양)</b>.</li><li>비위 허약엔 단미로 고(황기고), 당삼·인삼과 배합 → 효과 더 강함.</li><li>기불섭혈(변혈·붕루) → 인삼·백출·당귀·산조인 → <b>귀비탕</b>.</li><li>중기하함(탈항·위하수·장기탈수) → 인삼·백출·승마·시호 → <b>보중익기탕</b>(가장 적합).</li><li>대출혈 후·혈허발열 → 당귀 → <b>당귀보혈탕</b> (필기: 황기:당귀 = 5:1).</li><li>기허발열 → 감온제대열 → 보중익기탕.</li><li>자한: 모려·마황근·부소맥 → 모려산 / 오풍 → 백출·방풍 → <b>옥병풍산</b>(익기고표·지한어풍) / 양허 한출 → 포부자·생강 → 기부탕.</li><li>옹저가 화농 후 터지지 않음 → "<b>창가성약</b>(헌데의 성약)" → 당귀·천궁·천산갑·조각자 → 투농산 / 터진 뒤 아물지 않음 → 십전대보탕.</li><li>수종: 백출·방기·감초·생강 → 방기황기탕 / 혈비 → 황기계지오물탕 / 중풍 후유증(반신불수) → 생황기 중용 + 당귀·천궁·도인·홍화·지룡 → <b>보양환오탕</b>(보기활혈).</li></ul></div>
+<div class="blk cmp"><div class="bt">비교 포인트</div><ul><li>황기·인삼·당삼 모두 보기. <b>인삼</b>은 보기 작용 강하고 생진·안신. <b>당삼</b>은 감평 완화, 비폐만 보익. <b>황기</b>는 보기는 인삼에 못 미치나 <b>승양거함·고표탁독·이수소종</b>은 인삼·당삼보다 우수.</li><li>본경봉원: 인삼과 함께 → 보기, 당귀와 → 보혈, 백출과 → 보위, 방풍과 → 운비, 방기와 → 거풍습, 계지·부자와 → 위기 망양을 다스림. (필기: 황기는 기를 보하는 것이 인삼과 같음)</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">10~15g, 대제 30~120g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">표실사성, 이실적체, 기실흉만, 음허양항, 상열하한, 옹저 초기 또는 터진 뒤 열독이 성할 때 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>생황기 vs 자황기 용도, 옥병풍산·당귀보혈탕·보중익기탕·보양환오탕 구성.</li><li>인삼 vs 황기 vs 당삼 차이.</li></ul></div></div></article>
+<article class="card hot" id="d13"><header><h3>백출</h3><div class="bgs"><span class="bg pg">교과서 786~790쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">국화과 삽주 또는 백출의 뿌리줄기. 특유 냄새, 달고 약간 매움, 씹으면 끈적. 토초백출(복룡간과 볶음), 부초백출(밀기울과 볶음).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 달며 따뜻함 · 비·위경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보기건비 · 조습이수</td><td>비위기허증<br>수종증<br>담음증</td></tr><tr><td class="ef">지한</td><td>기허자한</td></tr><tr><td class="ef">안태 <span class="star">★</span></td><td>태동불안증</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>달고 따뜻해 비위를 보하고, 쓰고 따뜻해 습을 말림 → <b>보비익기·조습이수</b>. 보기 작용은 비교적 약하나 비양을 보함(비는 건조한 것을 좋아하고 습을 싫어함).</li><li>비가 튼튼해지면 수습이 스스로 화하고 기표가 튼튼해져 지한 → 임신 중 하지부종·태동불안에도.</li><li>조습이수엔 <b>생용</b>, 보비지사엔 <b>초용</b>.</li><li>비위허약: 백출고, 사군자탕 / 식적기체 → 지실 → <b>지출환</b> / 비허한 복통 → 건강·인삼·자감초 → <b>이중환</b>.</li><li>비허 수종 → 복령·저령·택사 → 사령산 / 양허 겸 → 계지 → 오령산 / 비신양허 → 부자·복령·생강 → 진무탕.</li><li>담음 현훈·심계 → 계지·복령·감초 → <b>영계출감탕</b> / 풍담 → 반하·천마 → 반하백출천마탕.</li><li>자한 → 황기·방풍 → <b>옥병풍산</b>.</li><li><span class="star">★</span> 임신 비허 태동불안 → <b>안태</b>; 기허내열 → <b>황금</b> → 안태환; 신허 → 상기생·두충·속단·아교; 태루(임신 중 출혈) → 저마근·아교·애엽.</li><li>생백출 중용 → 변비 통변.</li></ul></div>
+<div class="blk cmp"><div class="bt">비교 포인트</div><ul><li><b>백출 vs 창출</b>: 모두 비위의 요약, 건비조습. 창출은 맵고 쓰며 조렬 → 조습운비 주, 발한도 함. 백출은 달고 완화 → <b>보비익기 주, 지한</b>. 비위허약엔 백출, 습이 성한 실증엔 창출, 비허+습성엔 병용.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">4~12g, 통변엔 60~120g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">조습 → 상음; 중초에 습사가 있을 때만. 음허내열·진액휴모 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>안태 작용이 있는 약 모두 고르기(백출·두충·속단·황금 등).</li><li>백출 vs 창출, 옥병풍산 구성.</li></ul></div></div></article>
+<article class="card mid" id="d14"><header><h3>산약</h3><div class="bgs"><span class="bg pg">교과서 790~793쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">마과 마 또는 참마의 주피를 제거한 뿌리줄기(담근체). 단면 가루성, 흰색, 맛·냄새 거의 없음. 하남 회산약이 양품. 부초산약.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 평 · 비·폐·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">익기양음 · 보비폐신</td><td>비위허약증<br>폐허증<br>소갈증<br>신허유정</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>감평 온화, 차지도 덥지도 않음 → 보기하면서 양음, <b>보하되 체하지 않고 자양하되 끈적하지 않아</b> 비위를 평보하는 요약. 비양허·비음허 모두.</li><li>폐신을 보하면서 수렴 → 고신삽정, 비허설사, 대하, 폐허천해, 소갈.</li><li>성질이 평화로워 <b>용량을 많이</b>, 보음엔 생용·건비지사엔 초용.</li><li>비허 → 삼령백출산, 산우환(인삼·백출) / 대하 → 완대탕 등 / 폐 → 자생탕 / 소갈 → 생황기·지모·갈근 → 옥액탕.</li><li><span class="star">★</span> 신음허(요슬산연·두훈목현·조열도한) → 숙지황·산수유 + 목단피·택사·복령 → <b>육미지황환</b>.</li><li>신허 하원불고(소변빈삭·유뇨) → 익지·오약 → <b>축천환</b>.</li></ul></div>
+<div class="blk memo"><div class="bt">필기 메모</div><ul><li>육미지황환: 숙지황·산약·산수유(삼보) / 목단피·택사·복령(삼사).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">15~30g, 대량 60~250g, 가루 1회 6~10g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">양음하고 습을 도움 → 습성중만·적체 금.</span></div></div></article>
+<article class="card " id="d15"><header><h3>백편두</h3><div class="bgs"><span class="bg pg">교과서 793~795쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">콩과 편두의 잘 익은 흰 씨. 초백편두.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 약간 따뜻함 · 비·위경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">건비화습</td><td>비허유습 식소변당<br>서습(여름 더위+습) 토사<br>번갈</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>보비하되 자니하지 않고, 방향화습하되 조열하지 않음. 큰 병 뒤 처음 보약을 쓸 때 먼저 씀(허불수보 폐단이 없음).</li><li>서사협습엔 생용, 건비화습엔 초용.</li><li>비위허약 → 삼령백출산 / <span class="star">★</span> 여름철 서습상중 구토·설사 → <b>소서</b>(더위를 풀어 줌) → 향유·후박 → 향유산.</li><li>해독: 주독, 비상독, 복어독.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">10~30g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">상한한열, 외사가 성한 경우 금. 혈구응집소 A는 가열하면 독성 소실.</span></div>
+<div class="blk memo"><div class="bt">필기 메모</div><ul><li>"서습 — 기억".</li></ul></div></div></article>
+<article class="card hot" id="d16"><header><h3>감초</h3><div class="bgs"><span class="bg pg">교과서 795~800쪽</span><span class="bg rc ">⏱ 약 24분 (17장-1 감초 03:13~27:20, 임상응용 위주)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">콩과 감초 · 광과감초 · 창과감초의 뿌리·뿌리줄기. 이명 <b>국로</b>. 내몽고산이 가장 좋음. 자감초(꿀로 볶음).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 평 · 심·폐·비·위경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보비익기</td><td>비위허약<br>심허동계<br><b>맥결대</b><br>장조증</td></tr><tr><td class="ef">윤폐지해</td><td>모든 해수·천식</td></tr><tr><td class="ef">완급지통</td><td>완복 또는 사지가 오그라들며 아픔</td></tr><tr><td class="ef">청열해독</td><td>옹저창독<br>인후종통<br>음식·약물·농약 중독<br>약성 완화<br><b>조화백약</b></td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>별명 <b>국로</b>, "약방의 감초" → <b>조화제약(조화백약)</b>. 마일드해 보이지만 <b>해독</b> 작용도 있음(독성 있는 약의 독을 풂).</li><li><b>완급지통</b> = 경련성으로 오그라든 근육을 풀어 통증을 멎게 함.</li><li>키워드: 보비익기, 윤폐지해, 완급지통, 청열해독, 완화독성, 조화제약. <span class="star">★</span> <b>맥결대 치료</b>를 잘 기억 → 심맥에 작용, <b>밀자</b>해서 씀 → <b>자감초탕</b>.</li><li>사군자탕 구성(인삼·백출·복령·감초)을 잘 알아둘 것.</li><li><span class="star">★</span> 장조증: '조'는 건조할 조가 아니라 <b>조급할 조</b> — 울화로 심신이 요란, 심허·간울. <b>감맥대조탕</b>에서는 <b>감초가 주약</b>(보좌약만 하는 게 아님) + 소맥·대조.</li><li><span class="star">★</span> 해수기천에 <b>한열허실, 담이 있든 없든 모두</b> 적용(단맛이 진한 약은 담·습이 많은 사람에게 조심하지만 감초는 예외). 본초강목: 자감초 단미 산제로 폐위 치료 → 단미로도 효과.</li><li>풍한·풍열(상국음)·폐열(<b>마행감석탕</b>: 석고·마황·행인)·폐한담음 모두 사용.</li><li><span class="star">★</span> 비허간왕(스트레스로 비를 침, 간비불화) 완복연급동통 → <b>작약과 상수</b> → <b>작약감초탕(작감탕)</b>. 작약은 '연증'(명치 아래 근육 긴장)에 씀. 임상에선 교통사고 환자(근육 긴장성 통증), 쥐가 날 때. <b>작약 2 : 감초 1</b>, 감초는 밀자한 것을 쓰기도 함.</li><li>소건중탕, <b>소요산</b>(갱년기에 많이, 단치소요산) — 내년 방제학.</li><li>혈허로 근맥을 기르지 못해 사지(특히 하지)가 오그라들며 아픔 → 작약 병용, 심하면 <b>모과</b>(하지·앉은뱅이를 일으킴) 추가.</li><li><span class="star">★</span> 인후종통(열독이 목을 태움) → 단미 또는 <b>길경(도라지)</b> → <b>감길탕</b>. 목을 겨냥할 땐 <b>트로키(사탕)</b> 제형이 좋음 → 시판 목캔디 대부분이 감길탕 베이스.</li><li><span class="star">★</span> 중독 해독 → <b>녹두</b>와 함께 = <b>감두탕</b>. 반하·부자처럼 아리고 독성 강한 약을 해독(오래 삶는 것도 포인트).</li><li>주의: 단맛이 꾸덕하게 해 <b>기를 막아 중만(가스 참)</b> → 습이 많은 사람 주의. 오래·많이 먹으면 <b>수종</b>. 대조도 같은 이유로 주의.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>밀자하면 성질이 약간 따뜻해져 보비익기·윤폐지해, 생용하면 평(양)하여 청열해독.</li><li>열약과 쓰면 열성을 완화, 한약과 쓰면 한성을 완화, 보약과 쓰면 조열하지 않게, 사하약과 쓰면 준급함을 완화 → 약성을 조화하고 독성을 교정. <b>12경을 통행</b>하는 보좌약.</li><li>임상10: 부자·건강의 열성 완화, 석고·지모의 한성 완화, 대황·망초의 준하 완화.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~10g, 대량 15~30g. 탕·환·산·고, 외용 적량.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">① 감완하여 기를 막아 중만 → 습성의 위완창만·구토·부종 금. ② 기를 막고 진액을 정체 → 오래·많이 복용하면 수종.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>감초가 <b>주약</b>인 처방(감맥대조탕) vs 보좌약.</li><li>자감초탕(맥결대) / 작약감초탕(완급지통, 작약과 상수) / 감길탕(인후) / 감두탕(해독) 짝짓기.</li><li>"해수에 한열허실·유담무담을 막론하고 쓴다" 맞는 약 고르기.</li><li>감초·대조·봉밀 공통점(단맛, 완화, 중만 주의).</li></ul></div></div></article>
+<article class="card hot" id="d17"><header><h3>대조</h3><div class="bgs"><span class="bg pg">교과서 800~803쪽</span><span class="bg rc ">⏱ 약 13분 (17장-1 감초 27:20~40:27)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">갈매나무과 대추나무 또는 보은대추나무의 잘 익은 <b>열매</b>. (산조인 = 묏대추나무의 <b>씨</b>, 안신약에 속함)</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 따뜻함 · 비·위경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보중익기 <span class="star">★</span></td><td>중기부족 위허식소<br>비위허약 변당</td></tr><tr><td class="ef">양혈안신</td><td>영혈부족의 장조증<br>심신불녕</td></tr><tr><td class="ef">완화약성</td><td>준열한 약과 함께 써서 약성 완화</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li><b>강삼조이</b>(생강 3쪽, 대추 2개)의 '조'. 후세방에 많이 들어감.</li><li>가장 큰 포인트는 <b>양음 — 영혈(영기)을 자양</b>함.</li><li>산조인과 비교: 산조인은 안신이 주효능, 대조는 <b>보중익기</b>가 주효능이고 안신은 "보해서" 안신시키는 것.</li><li>장조증 → 감맥대조탕(감초에 소맥·대조). 심허간울 = 전신 혈허 + 울화(억울함).</li><li><span class="star">★</span> <b>영위 조화</b>: 대조 = <b>영</b>(영혈 자양), 생강 = <b>위</b>(밖으로 발산) → 몸 안팎을 조화. 해표제(감기약)에 강삼조이를 넣으면 좋음.</li><li>생강은 대조를 얻어 자극성이 완화되고, 대조는 생강을 얻어 창만(가스 참)을 막음.</li><li>생강은 <b>위</b>를 겨냥해 위기상역을 내리고, 대조는 <b>비</b>에 들어가 승청을 도움 → 식욕 증강, 약이 잘 넘어감.</li><li><span class="star">★</span> <b>십조탕</b>: 감수·대극·원화(독성 강한 축수약)의 독을 완화하려고 대추 10개를 꼭 넣으라고 처방 이름에까지 붙임. 대조가 주약은 아님.</li><li>주의: 습을 조장 → 과량·장복 시 창만. 다만 숙지황처럼 토하게 하지는 않음.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>감윤으로 약성을 온화하게 하고 보비생혈·익기생진, 양심안신.</li><li>공하약과 병용하면 준열한 약성을 완화해 사기를 공격할 때 정기를 상하지 않게, 비위를 보양해 공축이 지나치지 않게 함.</li><li>생강과 배합의 두 의의: ① 해표약과 배합 → 생강은 발한을 돕고 대조는 영혈을 보익해 땀으로 영이 상하는 것을 막음 → <b>조화영위의 묘품</b> ② 생강은 화중조위, 대조는 보비익기 → 비위 조화·식욕 증강, 보익약과 쓰면 흡수 추진.</li><li>정력자 + 대조 → 정력대조사폐탕(폐를 상하지 않게).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~12매 또는 10~30g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">조습생열하여 중만하게 함 → 습성 창만, 식적, 충적, 감치, 담열해수 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>강삼조이의 의미(영위조화, 비위조화, 약성 완화).</li><li>십조탕에서 대조의 역할(독성 완화 — 주약 아님).</li><li>대조 vs 산조인(열매 vs 씨, 보중익기 vs 안신).</li></ul></div></div></article>
+<article class="card mid" id="d18"><header><h3>봉밀 (꿀)</h3><div class="bgs"><span class="bg pg">교과서 803~806쪽</span><span class="bg rc ">⏱ 약 5분 30초 (17장-1 감초 40:27~45:41)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">꿀벌과 양봉꿀벌 또는 재래꿀벌이 벌집에 모은 감미물.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 평 · 폐·비·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보중 · 완급지통</td><td>중초허증 복통</td></tr><tr><td class="ef">윤폐지해</td><td>폐허 해수<br>조사범폐</td></tr><tr><td class="ef">활장통변</td><td>장조 변비</td></tr><tr><td class="ef">해독</td><td>창양<br><b>탕상(화상)</b><br>눈병<br><b>오두 해독</b></td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>포제: 끓여서 위에 뜨는 하얀 거품(<b>밀랍</b>)을 걷어내고 체·사포에 거른 뒤 다시 달여 점성이 강해지면 식힘(경옥고 만들 때).</li><li>폐로 들어가 윤폐지해, 비로 들어가 보중완급지통 → 복통에 따뜻한 꿀물.</li><li><b>감초·대조·봉밀이 비슷한 이유 = 단맛</b>(비로 들어가 완화·부드럽게).</li><li>오두(반하 형제, 독성 강하고 대열) 해독.</li><li><span class="star">★</span> <b>생밀은 서늘 → 청열윤폐</b>, <b>숙밀(연밀, 끓인 것)은 따뜻 → 보중완급지통</b>.</li><li>오래된 기침으로 기와 음이 상함 → 윤폐(도라지탕+꿀, 감길탕 응용, 꿀로 포제).</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>자양완화·청열·보중·생진·윤조·지통·지갈·해독. 단맛으로 해독, 윤조로 백약을 조화.</li><li>한산복통 수족궐냉 → 오두 → 대오두전 / 혈허진휴 → 경옥고(생지황·인삼·복령) / 조사상폐 → 행인전 / 변비 → 밀전도법.</li><li>밀자하면 황기·감초의 보익, 관동화·백부·자원·비파엽의 윤폐지해 효능 증강.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">15~30g 충복, 환·고, 외용 적량.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">습을 도와 중만하게 하고 활장 → 습열담체, 흉민불관, 변당·설사 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>생밀 vs 숙밀, 오두 해독, 감초·대조·봉밀 공통 주의사항.</li></ul></div></div></article>
+<h2 class="ch" id="ch2">17장 보익약 ② 보양약</h2><p class="chsub">교과서 806~858쪽 · 녹음 17장-1 녹용·두충·익지, 17장-2</p>
+<article class="card hot" id="d19"><header><h3>보양약 총론</h3><div class="bgs"><span class="bg pg">교과서 806~807쪽</span><span class="bg rc ">⏱ 약 12분 30초 (17장-1 녹용 00:29~13:00)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>기허가 오래되면 양허 → 양허 증상 = <b>기허 증상 + 한상</b>(사지궐냉 등). 그래서 '온'이 들어가 <b>온양약</b>, 또는 <b>조양약</b>.</li><li>양허 3가지: 심양허·비양허·<b>신양허</b>. 비양허가 오래되면 신양허. 민간에서 말하는 보양은 대부분 <b>신양허</b>.</li><li>신양 = <b>원양·진양·우명문의 화</b>(근본 불기운). 부족하면 신수(찬물)를 증등기화하지 못해 <b>하초에 찬물이 고임</b>.</li><li>심양·비양을 데우는 육계·계지·부자·사인 등은 <b>온리약</b>에서 다룸(부자는 회양구역).</li><li>신양을 보하는 약은 <b>익정수·건근골</b> — 정을 붙잡아 두는 것도 양기(부족하면 유정), 골수를 통해 뼈를 기르는 것도 신.</li><li>신양허 증상: 신피지냉, <b>요슬산연</b>(허리는 신의 집), <b>소변 빈뇨·유뇨 — 소변은 맑고 양이 많음(청장)</b>, 양위(발기부전)·유정(몽정·조루 포함), <b>설담맥침</b>, 두훈·이명(노인), 불임·불육(습관성 유산), 소아 <b>오지</b>(걷기·이 나기가 늦음).</li><li>신양이 쇠하면 비위를 데우지 못해 <b>설사</b>(비신양허), 신이 <b>납기</b>하지 못하면 <b>천식</b>(폐신양허) — 폐의 맑은 기를 신이 끌어당겨야 깊은 숨. (교수님 본인 비염도 폐신양허일 수 있다는 예)</li><li><span class="star">★</span> 보양약은 대부분 <b>온조</b> → 양허에 음혈까지 부족하면 보음약도 같이 써서 보양조화·음혈 손상을 피함.</li></ul></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>신양허 소변의 특징(청장), 비신양허→설사 / 폐신양허→천식 짝짓기.</li><li>"보양약의 공통 주의: 온조하여 음허화왕에 금" 류 문제.</li></ul></div></div></article>
+<article class="card hot" id="d20"><header><h3>녹용</h3><div class="bgs"><span class="bg pg">교과서 807~810쪽</span><span class="bg rc ">⏱ 약 21분 (17장-1 녹용 13:00~33:52)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">사슴과 <b>매화록(중국)·마록(시베리아)·대록(캐나다)</b> 수사슴의, 털이 빽빽하고 <b>아직 골질화되지 않았거나 약간 골질화된 어린 뿔</b>을 잘라 말린 것.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 짜며 따뜻함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보신양 · 익정혈 <span class="star">★</span></td><td>신허양위<br>불임<br>붕루대하<br>혈허병증</td></tr><tr><td class="ef">강근건골</td><td>근골위연(허리·무릎이 약함)<br>골절이 오래 붙지 않음</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>기원 3가지와 산지를 구분해 설명(중국·시베리아·캐나다).</li><li>양품 포인트: <b>골질화되지 않은 것</b> — 단면에 구멍이 없고 불그스름(피). 막 자란 뿔을 자르면 피가 올라옴. 뿔은 양기가 가장 강한 부위, 어릴수록 양기가 강함.</li><li>골질화된 것은 <b>녹각</b> → 양기가 약하고 싸서, 반려동물 보약·사료로 많이 개발됨.</li><li>동물성 약재는 짠맛 + 보혈 작용("남의 살을 먹어야 한다" = 빈혈에 붉은 살코기). 녹용은 자르면 피가 나오니 <b>보신양뿐 아니라 익정혈</b> — 반드시 기억.</li><li>간·신을 <b>준보</b>(아주 강하게 보함). 키워드: <b>보진양·익정혈</b>.</li><li>독맥을 보하고 <b>충임맥</b>(생식기를 지나는 맥)을 튼튼히 → 불임·생식기 문제.</li><li><span class="star">★</span> <b>녹용 vs 부자·육계</b>: 모두 온신조양. 부자·육계는 신열·강조, 작용이 빨라 보양하면서 <b>거한</b>(한상이 뚜렷·사지궐냉에 빨리 되돌릴 때 — 회양구역). 녹용은 감온·<b>유윤</b>, 완만하게 보양하면서 <b>생정</b>(1제·2제·3제 천천히). 엄밀히는 부자·육계는 <b>부양</b>(양이 일어나도록 부채질), 녹용은 <b>보양</b>(허한 것을 채움). 부자·육계는 정수 부족엔 부적합, 녹용은 신양부족·정수휴허를 막론하고 씀.</li><li>대하청희(양허라 맑은 대하), 붕루, 불임 → 단미 가루 탄복. <b>적혈구 생장 촉진</b>(=익정혈). 황기·당삼·당귀와 쓰면 더 좋음.</li><li>소아 발육 불량(행지·치지) → <b>녹용분</b> 탄복, 아이 보약으로 단미 탕(교수님 6살 때 기억). 동물성이라 냄새가 남.</li><li>상과: 노인 골절이 오래 안 붙을 때(염증·폐렴 위험) 강골.</li><li>술에 담가 <b>녹용정</b> — "적은 양은 정신을 맑게, 대량은 성기능 강화". 탕에 넣을 땐 <b>별전</b>.</li><li><span class="star">★</span> <b>순양의 약물</b>(양 덩어리) → 신허유화, 상초 담열, 위화, 음허화치의 토혈·하혈에는 금(양끼리 부딪혀 코피 등 출혈).</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신양을 강장하고 정혈을 보익 → 근골을 강하게 하는 양약. 모든 신양부족·정혈휴허·충임불고 병증에 응용.</li><li>처방: 녹용주(산약), 삼용위생환(인삼·숙지황·구기자·부자), 녹용산(숙지황·육종용·오적골), 가미지황환.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">1~2g, 가루로 충복 또는 환·산.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">순양 → 노상·정혈 부족엔 성약이나, 신허유화엔 부적합, 상초 담열·위화·음허화치 토혈·하혈 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>기원 3종(매화록·마록·대록), 골질화 여부(녹용 vs 녹각).</li><li>녹용 vs 부자·육계(보양+생정 vs 부양+거한).</li><li>효능 "보신양·익정혈" / "순양의 약물".</li></ul></div></div></article>
+<article class="card mid" id="d21"><header><h3>녹각 · 녹각교 · 녹각상</h3><div class="bgs"><span class="bg pg">교과서 810~812쪽</span><span class="bg rc ">⏱ 약 6분 (17장-1 녹용 33:52~끝)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">녹각 = 같은 사슴의 <b>골질화된 뿔</b>. 녹각교 = 녹각을 물로 끓여 농축한 <b>아교질 덩어리</b>(젤라틴). 녹각상 = 녹각교를 만들고 <b>남은 찌꺼기 뼈</b>.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">녹각: 짜고 따뜻함 · 간·신 / 녹각교: 달고 짜며 따뜻함 · 간·신 / 녹각상: 짜고 따뜻함 · 간·신</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">녹각</td><td>숙용: 신양을 보해 근골 강장(녹용 대용, 약효 약함)<br>생용: <b>활혈·산어·소종</b>(창양종독·유옹)</td></tr><tr><td class="ef">녹각교</td><td>보신양·익정양혈 + <b>지혈</b>(토혈·뉵혈·붕루·음저내함)</td></tr><tr><td class="ef">녹각상</td><td>익신조양(아주 미약) + <b>수렴</b>: 삽정·지혈·염창</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>녹각: 혈이 없으니 <b>익정혈이 없음</b>, 보양도 약함 → 싸서 반려동물 보약에.</li><li>녹각교: '교'는 아교의 교 → 콜라겐 덩어리. 데우면 녹고 식으면 굳음. 익정양혈도 있지만 녹용보다 훨씬 약하고, <b>녹각보다는 좋음</b>. <b>지혈</b> 작용 추가(십전대보탕 젤리 등).</li><li>녹각상: '상'은 퍼석퍼석한 가루(파두상처럼). 귀하니 찌꺼기까지 씀. 보하는 힘은 가장 약하고 <b>수렴</b>이 강해짐 → 정이 새는 것, 지혈, 염창.</li><li>보하는 힘 순서: <b>녹용 &gt; 녹각교 &gt; 녹각 &gt; 녹각상</b>, 수렴 작용은 녹각교 → 녹각상으로 갈수록 강해짐.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">녹각 4~12g / 녹각교 4~12g(따뜻한 술에 녹여) / 녹각상 9~15g(먼저 달임).</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">모두 음허화왕 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>녹각류 각각의 원료(골질화 뿔 / 농축 아교 / 찌꺼기)와 특징 효능(활혈소종 / 지혈 / 수렴).</li></ul></div></div></article>
+<article class="card " id="d22"><header><h3>파극천</h3><div class="bgs"><span class="bg pg">교과서 813~814쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">꼭두서니과 파극천의 뿌리(수염뿌리 제거, 목심 제거 → 파극육). 염파극.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 매우며 약간 따뜻함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보신조양</td><td>신허 양위<br>근골위연<br>궁랭불잉<br>월경부조</td></tr><tr><td class="ef">거풍제습</td><td>신허의 풍한습비<br>요슬비통</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>달고 따뜻해 보하고, 맵고 따뜻해 흩음. 성질이 <b>온윤하여 건조하지 않음</b>. 일반 풍습비통엔 부적합하고 <b>신허에 풍습을 겸한 요슬비통</b>에 적용.</li><li>약효가 비교적 약하나 익정혈을 겸해 복방으로 씀(우슬과 술, 파극환).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">10~15g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허화왕, 습열 금.</span></div></div></article>
+<article class="card mid" id="d23"><header><h3>육종용</h3><div class="bgs"><span class="bg pg">교과서 814~817쪽</span><span class="bg rc none">⏱ 녹음 없음 (두충 시간 첫머리 복습 약 30초)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">열당과 육종용의 <b>육질경</b>.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 시고 짜며 따뜻함 · 신·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보신양 · 익정혈 · 윤장통변</td><td>신양부족 양위·불임<br>요슬냉통<br>근골무력<br>장조변비</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>(복습) 약효가 <b>완화</b>하지만 녹용처럼 보간신·익정하고, <b>윤장통변</b>이 한 문장으로 이어져 있음.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li><span class="star">★</span> 일반 보양약은 건조하고, 자음약은 끈적한데, 육종용은 <b>따뜻하되 건조하지 않고, 자양하되 끈적하지 않으며</b>, 보양·보음하고 <b>보하되 세지 않음</b> → 약효 완화가 특징.</li><li>질이 기름져 윤장통변 우수 → 대실혈·과한·구병으로 진액이 마른 변비, 특히 <b>노인·허약자의 변비</b>(4냥 달여 노인 혈고변비).</li><li>단미는 대량 또는 오래 / 정양육과 죽 / 내보환 / 금강환 / 용종윤장환(마자인·침향).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">10~20g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">조양·활장 → 음허화왕, 대변설사, 실열변비 금.</span></div></div></article>
+<article class="card " id="d24"><header><h3>선모</h3><div class="bgs"><span class="bg pg">교과서 816~818쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">수선화과 선모의 뿌리줄기. 주선모.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 열하며 <b>독이 조금 있음</b> · 신·간·비경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">온신장양</td><td>신양허쇠 양위<br>정랭<br>소변불금<br>심복냉통</td></tr><tr><td class="ef">거한제습</td><td>한습비증<br>요슬냉비</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신양을 보하는 요약, 명문을 보해 양도를 일으킴. 장양에 유효하나 <b>신열·유독 → 오래 복용 X</b>.</li><li>음양곽·파극천과 비슷하나 <b>조열이 더 심함</b>. 갱년기 고혈압 → 음양곽·당귀·지모·황백 → <b>이선탕</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허화왕 금.</span></div></div></article>
+<article class="card mid" id="d25"><header><h3>음양곽</h3><div class="bgs"><span class="bg pg">교과서 818~821쪽</span><span class="bg rc none">⏱ 녹음 없음 (복습 약 20초)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">매자나무과 삼지구엽초 등의 지상부. 이명 <b>삼지구엽초·선령비</b>. 자음양곽(양 기름과 볶음).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 달며 따뜻함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보신장양</td><td>양위<br>불육</td></tr><tr><td class="ef">거풍제습</td><td>풍한습비<br>편고불수</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>(복습) 모양을 따라 <b>삼지구엽초</b>, '신선' <b>선령비</b> — 보양 효능이 매우 강함. 민간에서 <b>술에 담가</b> 먹음.</li><li>(해마 설명 중) 성욕 촉진·음위 치료 효능: <b>음양곽 &gt; 해마 &gt; 합개</b>. 음양곽은 술에 담그기만 해도, 단미로도 좋다.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>온신장양이 비교적 강 → 남자 양위, 여자 자궁 발육부전, 풍한비통. 최근 갱년기 고혈압, 소아마비 급성기.</li><li>단미로도 즉시 효과: <b>선령비주</b>(음양곽 1근을 술에 3일) — 양기를 일으킴.</li><li><span class="star">★</span> 명의별록 "장부가 오래 먹으면 자식이 없다" → 온조해 오래·많이 먹으면 <b>양기가 지나치고 욕망이 많아져 정기가 소모 → 결국 양위·생식 기능 저하</b>.</li><li>신정휴손 겸 → 단미 장복 부적합, 숙지황·구판교·자하거와 "음 중에서 양을 구함". 신음양 양허 → 이선탕.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~9g, 수전·술·고·환산.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v"><b>음허화왕 금</b>.</span></div></div></article>
+<article class="card " id="d26"><header><h3>호로파</h3><div class="bgs"><span class="bg pg">교과서 821~822쪽</span><span class="bg rc none">⏱ 녹음 없음 (복습 약 10초)</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">콩과 호로파의 <b>씨</b>. 초호로파, 염호로파.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 따뜻함 · 신·간경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">온신양 · 축한습</td><td>한습기체의 <b>산통(疝)</b><br>복통<br>각기냉통</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>(복습) 호로파는 특히 <b>산증</b>에 많이 쓴다.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>따뜻하되 건조하지 않음, 한습을 몰아내고 지통 → 산기편추, 소복냉통. 본초강목: 우명문의 약.</li><li>부자·선모와 비슷하나 약효 미약 → 부자·오수유 배합. 호로파환(오수유·천오두·파극천·회향).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~10g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허화왕, 습열 금.</span></div></div></article>
+<article class="card hot" id="d27"><header><h3>두충</h3><div class="bgs"><span class="bg pg">교과서 823~825쪽</span><span class="bg rc ">⏱ 약 11분 30초 (17장-1 두충 01:19~12:53)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">두충과 두충의 <b>줄기껍질</b>(주피 제거). 꺾으면 <b>가늘고 끈기 있는 흰 실</b>이 나옴. 염두충.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 따뜻함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보간신 · 강근골 <span class="star">★</span></td><td>신허요통<br>양위</td></tr><tr><td class="ef">안태 <span class="star">★</span></td><td>태동불안<br>태루<br>습관성 유산</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li><b>두충과 속단은 연결해서</b> 공부 — 처방에서 거의 같은 목적으로 같이 씀 → <b>상수</b>.</li><li>껍질을 벌리면 나오는 흰 실이 <b>근막</b>과 닮음 → 닮은 부위를 낫게 함. 간(근)·신(골) → <b>근골</b>을 강하게.</li><li>음양곽이 성기능 쪽이라면 두충은 같은 보양약이어도 <b>근골</b> 쪽.</li><li><span class="star">★</span> <b>안태</b>: 태동불안의 원인 중 열(황금)·기체(백출 등)와 달리, 두충은 <b>하원(간신)이 허해서</b> 태아에게 영양을 못 줄 때. 표현: "<b>태원을 굳힌다</b>" = <b>고경안태</b>.</li><li><b>고혈압</b>: 혈압강하 작용 입증 → 단, <b>신허가 반드시 있어야</b> 적용.</li><li>난임 부부 상담 예: 허리가 아프고, 아침에 무릎에 힘이 없어 못 일어나고, 비염이 오래감 → 신양허 변증.</li><li>본초강목: 오미자와 달여 찌꺼기 버리고 <b>양신(양의 콩팥)</b>을 넣어 삶아 먹으면 신허요통 치료(보양약은 양고기와 함께).</li><li>두충환: 두충 가루 환 → 안태.</li><li>초해서 쓰면 보신 강화 → 신으로 보내려면 <b>소금</b> → <b>염두충</b>을 주로 씀.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>단 오직 온보하는 약물 → 음허화왕엔 부적합.</li><li>간신부족 요통·무력 → 속단·구척·보골지·호도 → <b>청아환·금강환</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~9g, 단미로 고혈압 치료 시 15~40g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">온보 → 음허화왕 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>두충·속단 공통점(보간신·강근골·안태) / 차이(아래 속단 참고).</li><li>안태 효능이 있는 보양약 고르기(두충·속단·토사자 등).</li></ul></div></div></article>
+<article class="card hot" id="d28"><header><h3>속단</h3><div class="bgs"><span class="bg pg">교과서 825~828쪽</span><span class="bg rc ">⏱ 약 9분 (17장-1 두충 12:53~22:00)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">산토끼꽃과 <b>천속단(천단)</b>의 뿌리. '천'은 중국 <b>사천</b> 지방. <b>한속단은 위품</b>. 주속단, 염속단.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 매우며 약간 따뜻함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보간신</td><td>간신허 요통<br>각약(다리가 약함)</td></tr><tr><td class="ef">안태지루</td><td>태루<br>태추</td></tr><tr><td class="ef">활혈 · 속근골 <span class="star">★</span></td><td>근상골절<br>옹저</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>'속'은 <b>이을 속</b> → 끊어진 근골을 이어 줌. 이으려면 재생(영양: 혈·진액·정) → 간신을 보함.</li><li>이름에 지역명이 붙은 약(천속단)이 중국산이라고 나쁜 게 아님.</li><li>주속단: 술의 힘을 빌려 활혈·상행 등.</li><li>두충과 거의 같지만 <b>활혈</b>이 더 있음. <span class="star">★</span> 두충 = <b>강근골</b>(영양을 넣어 강하게), 속단 = <b>속근골</b>(끊어진 것을 이음) → 함께 쓰면 시너지(상수).</li><li>혈맥을 통행시켜 골을 이음 = <b>활혈속골</b> → <b>상과(외상과)의 요약</b>.</li><li><span class="star">★</span> "보하되 체하지 않고, 통하게 하되 새지 않으며, 따뜻하되 건조하지 않다" → 아주 좋은 특성.</li><li>두충은 감온으로 <b>오직 신을 보하는 효능이 강해</b> 신허요통에 가장 좋고 혈압을 내림. 속단은 고온으로 혈맥을 통리 → 근골 손상.</li><li>우슬(소 무릎)과도 함께 씀.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신허 요통 보행곤란 → 속단 주약 + 두충·우슬·토사자.</li><li>태루하혈·태동욕추 → 두충과 배합해 안태 효과 상승, 수태환(+토사자·아교·상기생).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">9~15g, 붕루하혈엔 초용. 외용 가능.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">고한약과 배합, 태전·산후 제증과 고열·내열에 신열약 배합 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>두충 vs 속단(강근골·신허요통·혈압 vs 속근골·활혈·상과 요약).</li><li>천속단(양품) vs 한속단(위품).</li></ul></div></div></article>
+<article class="card hot" id="d29"><header><h3>보골지</h3><div class="bgs"><span class="bg pg">교과서 828~830쪽</span><span class="bg rc ">⏱ 약 12분 (17장-1 두충 22:00~33:30)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">콩과 보골지의 <b>씨</b>. 이명 <b>파고지</b>. 염보골지(부풀어 오르고 향기 날 때까지 볶음).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 쓰며 따뜻함 · 신·비경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보신장양 · 고정축뇨 <span class="star">★</span></td><td>하원불고의 양위<br>활정<br>유뇨<br>빈뇨<br>요슬냉통</td></tr><tr><td class="ef">온비지사</td><td>비신양허 설사</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>이명 <b>파고지 = "종이를 뚫는다"</b> → 그만큼 보양이 강함(정력 광고의 "변기를 깬다"). 음양곽 쪽과 비슷.</li><li>두충·속단과 함께 처방에 자주 들어감.</li><li>씨앗이라 볶아서(향이 나게) 유효 성분이 잘 나오게, 소금물로 신 쪽 강화.</li><li>신으로 먼저, 그리고 <b>비</b>로도 감 → 신양·비양.</li><li><b>장양</b>으로 양기를 북돋아 정·소변이 새지 않게 함 → 수삽 작용 때문이 아니라 <b>허한 원인을 채워</b> 근본적으로 잡음.</li><li>신양(명문의 화)을 길러 주면 비양도 같이 길러져 승청 → <b>비허설사</b>에도.</li><li>납기평천 → 허한천해(신양이 허해 기침)에도 어느 정도.</li><li><span class="star">★</span> 성질이 <b>온조</b> — 속단은 "따뜻하되 건조하지 않다"인데 보골지는 건조 → 음액 손상 → <b>음허유화·대변조결 금</b>.</li><li>노인 야뇨빈다 → 찹쌀과 <b>죽</b>. 소변실금 → 회향과 환(파고지환).</li><li>(참고) 술에 담가 바르거나 주사 + 자외선 → <b>백반(백전풍)</b> 색소 증가.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신고온조로 신·비 → 보신장양·온비지사의 주약.</li><li>비신양허 설사 → 육두구 → <b>이신환</b>, + 오미자·오수유 → <b>사신환</b>.</li><li>두충·속단·호도인 → 청아환.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~9g, 외용은 팅크제.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">온조하여 상음조화 → 음허화왕, 대변조결 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>파고지의 뜻, 신·비경, 사신환 구성, 온조(속단과 대비).</li></ul></div></div></article>
+<article class="card hot" id="d30"><header><h3>구척</h3><div class="bgs"><span class="bg pg">교과서 830~832쪽</span><span class="bg rc ">⏱ 약 13분 (17장-1 두충 33:30~46:41)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">구척과 <b>금모구척</b>의 뿌리줄기. 바깥에 <b>황금색 융모(털)</b>가 빽빽 — 잘 남아 있는 것이 양품.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 달며 따뜻함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보간신 · 강요슬 <span class="star">★</span></td><td>신허 요통·척강<br>신기불고 소변불금<br>백대과다</td></tr><tr><td class="ef">거풍습 <span class="star">★</span></td><td>풍습비통</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>이름 = <b>개 허리(개 척추)</b> → 생김새가 척추를 닮아 척추·허리에 좋음(모양과 효능으로 명명).</li><li>포제 <span class="star">★</span> <b>사초</b>(모래로 볶음): 털이 빽빽한 약(선복화처럼)은 고운 모래가 열을 머금고 털 사이사이로 열을 전달 → 볶은 뒤 체로 모래를 치고, 식혀서 털이 파삭해지면 <b>비벼서 털 제거</b>(먹으면 근질거림). 내년 포제학에도 자주 나옴.</li><li>주구척: 활혈·관절 통리를 위해 술.</li><li>두충의 강근골과 달리 구척은 <b>강요슬</b> — 허리·척추 쪽이 더 강함. 원인은 반드시 신허(양허).</li><li>거풍습: 습은 음사 → 물리칠 양기가 없으니 머묾 → 양기를 넣어 주면 간접적으로 물리침. 요슬이 저릿한 비통.</li><li><span class="star">★</span> 상대 비교: <b>두충</b>은 간신 보익이 가장 강하고 안태. <b>파극천</b>은 질윤해 건조하지 않고 보신장양이 구척보다 좋음. <b>구척</b>은 거풍습이 파극천보다 좋음. → 요슬산통 + 풍한습이면 구척, 단순 신허면 두충 함께, 양위·요슬무력이면 파극천.</li><li>털(융모)을 태워 <b>외상 출혈에 바르면 지혈</b>(머리카락 태운 것처럼) — 포인트.</li><li>온보고섭 → 소변불금·백대에 보골지와 비슷.</li><li>양위에 단미는 효과가 좋지 못함 → <b>복방</b>으로.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">온보고섭 → 신허유열의 소변불리, 단삽황적, 구고설건 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>사초 포제 이유, 금모구척 융모 지혈.</li><li>구척 vs 두충 vs 파극천 상대 비교.</li></ul></div></div></article>
+<article class="card hot" id="d31"><header><h3>익지</h3><div class="bgs"><span class="bg pg">교과서 832~834쪽</span><span class="bg rc ">⏱ 약 12분 30초 (17장-1 익지 00:03~12:36)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v"><b>생강과</b> 익지의 <b>열매</b>. 사인과 생김새가 매우 비슷 → 감별 주의. 특유 냄새(정유). 염익지인.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 따뜻함 · <b>비·신경</b> (비가 앞)</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">온비개위 · 섭연 <span class="star">★</span></td><td>비위허한의 설사<br>완복냉통<br>토사<br><b>구다타연(침이 줄줄)</b></td></tr><tr><td class="ef">온신고정 · 축뇨 <span class="star">★</span></td><td>신허 유뇨<br>유정<br>붕중누혈</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>'지혜를 더함' — 실증이면 심규를 뚫고(석창포), 허증이면 정·혈로 뇌수를 길러 줌 → 익지는 <b>보하는 쪽</b>.</li><li>다른 보양약은 간·신인데 익지는 <b>비·신</b>, 비가 먼저 → 생강과의 특징.</li><li><b>개위</b> = 입맛을 좋게 함 → 사인과 닮은 점. 비위허한 설사도 사인과 비슷.</li><li><b>섭연</b>: 양기가 부족해 침이 줄줄 새는 것(청연)을 잡아 줌.</li><li>온신고정축뇨는 <b>보골지와 비슷</b> — 줄줄 새는 것을 잡음.</li><li>생강과라 신조(맵고 건조) → 신음을 말릴 수 있어 상신을 피하려면 <b>초</b>해서 건조함을 줄이고, 신으로 보내거나 온비지사하려면 <b>소금물에 볶음(염수초)</b>.</li><li>단미를 진하게 달이면 낮이고 밤이고 계속되는 설사(일야불지)에 효과.</li><li><span class="star">★</span> <b>익지 vs 사인</b>: 둘 다 온비개위. 사인은 <b>쾌체행기</b>(막힌 것을 잘 뚫음, 소화제·아이 보약) / 익지는 <b>산한</b>(따뜻하게) → 복냉 창통이 심하면 사인을 배합.</li><li>야다소변: 익지 24매 + 소금 달여 복용 / + 오약·산약 → <b>축천환</b> (노인 야간뇨).</li><li>붕루(하원불고) → 단미 산제를 미음에 소금 조금. 신으로 보낼 땐 대부분 <b>소금</b>.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신온·향 → 온비난신, 하원을 튼튼히 → <b>비신허한</b>. 온열고삽 → 연다자류, 유뇨·요빈.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">조열하여 상음조화 → 음허화왕, 습열 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>익지 vs 사인, 축천환 구성, 귀경(비·신), 섭연.</li></ul></div></div></article>
+<article class="card mid" id="d32"><header><h3>골쇄보</h3><div class="bgs"><span class="bg pg">교과서 834~836쪽</span><span class="bg rc ">⏱ 약 6분 (17장-1 익지 12:36~18:40)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">고란초과 곡궐의 뿌리줄기(비늘조각을 태워 제거). 채취 후 <b>융모를 불에 그슬림</b>. 사초골쇄보, 염골쇄보.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 따뜻함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보신강골</td><td>신허 요통<br>구사<br><b>양부(떠오른 양)로 인한 치통·이명</b></td></tr><tr><td class="ef">지통 · 속근골</td><td>타박·염좌<br>근골 손상</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>'쇄'는 <b>부서질 쇄</b> → 뼈가 부서졌을 때 보함 → 두충·<b>속단과 비슷</b>. 그런데 속단과 달리 <b>안태가 없음</b>.</li><li>털이 많아 <b>사초</b>해서 제거, 신으로 보내려 염골쇄보.</li><li>성질이 <b>내려가는(강성)</b> → 신으로 잘 감, 신허로 떠오른 양을 수렴 → <b>아통(치통)·이명</b>. (음양이 순환하지 못해 양이 뜸)</li><li>치아는 골의 여분, 귀는 신의 구멍 → 신허면 대소변을 관장하지 못해 실금·오래된 설사.</li><li>외용: 짓찧어 환부에 바름(술에 담가 복용도).</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>보신 → 골이 강건, 활혈 → 골 손상 치료 → <b>상과의 요약</b>. 온신 → 신허 구사.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~9g, 외용 적량.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허내열, 실화로 인한 치통 금. 고온 → 음허화왕 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>골쇄보 vs 속단 차이(안태 없음, 치통·이명).</li></ul></div></div></article>
+<article class="card mid" id="d33"><header><h3>동충하초</h3><div class="bgs"><span class="bg pg">교과서 836~838쪽</span><span class="bg rc ">⏱ 약 5분 30초 (17장-1 익지 18:40~24:36)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">맥각균과 동충하초균이 <b>박쥐나방과 곤충의 유충에 기생</b>해 자란 <b>자실체와 유충의 몸체</b>(둘 다 사용). 겨울엔 벌레, 여름엔 풀.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 따뜻함 · <b>폐·신경</b> (보양약 중 폐가 처음 나옴)</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">익신보폐 · 지혈화담</td><td>신양양위<br>폐음허 구해<br>노수객혈<br>병후체허<br>자한외한</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>한 문장(익신보폐지혈화담) — 출혈과 담은 신·폐에 문제가 있을 때. 원인은 <b>신허</b>.</li><li>폐(금)·신(수)은 <b>상생(모자)</b> 관계 — 폐의 맑은 기를 신이 <b>납기</b>로 받아줌, 폐는 통조수도·신은 주수 → 수액대사에 긴밀(폐=상수원, 신=하수원).</li><li>신허 → <b>폐음허</b> 오래된 기침, 건조해 <b>객혈</b>, 담은 적음(노수객혈). 위기가 허해 자한·외한 → <b>면역력</b>이 떨어진 사람.</li><li>음양을 <b>평보</b>(폐음 양 + 신양 보).</li><li>약리: <b>면역 기능 증가 및 조절</b> → 노인·암 환자.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">표사가 있으면 신중, 표증·폐열해혈 금.</span></div></div></article>
+<article class="card mid" id="d34"><header><h3>합개</h3><div class="bgs"><span class="bg pg">교과서 838~840쪽</span><span class="bg rc ">⏱ 약 4분 (17장-1 익지 24:36~28:32)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">합개과 합개(<b>도마뱀</b> 종류)의 <b>내장을 제거한 몸체</b>(오징어포처럼 벌려 말림). 유자합개(참기름), 주합개.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">짜고 평(약간 따뜻한 쪽) · 폐·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보폐기 · 조신양</td><td>허천노수<br>허천기촉<br>노수해혈</td></tr><tr><td class="ef">익정혈 · 정천수 <span class="star">★</span></td><td>신양부족·정혈휴손의 양위<br>유정</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>합개부터는 구하기 어렵고 동물성 약재가 많아 <b>포인트만</b> 빠르게.</li><li>동충하초와 비슷(폐·신, 음양 모두 넣음). 핵심은 <b>정천</b> — 기침(천식)을 멎게 하는 데 아주 좋은 약. 신의 납기를 도와 기침을 멎게 함 → <b>폐신허천의 요약</b>.</li><li><span class="star">★</span> 약효는 <b>꼬리</b>가 좋음 → 꼬리가 온전한 것이 좋고 불완전하면 미약.</li><li>외감 실증 기침에는 금.</li><li><span class="star">★</span> 장양 효능은 <b>녹용·해구신보다 못하지만, 정천지해에는 뛰어남</b>.</li></ul></div>
+<div class="blk combo"><div class="bt">배합·처방</div><ul><li>인삼과 함께 → 인삼합개산·삼개산(폐로 구해). 녹용·음양곽 → 양위.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~15g, 가루 1회 1~2g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">외감풍한, 실증 천해 금.</span></div></div></article>
+<article class="card mid" id="d35"><header><h3>호도</h3><div class="bgs"><span class="bg pg">교과서 841~842쪽</span><span class="bg rc ">⏱ 약 5분 (17장-1 익지 28:32~33:30)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">가래나무과 호도나무의 <b>씨</b>(호두). 기름이 많아 질이 윤함.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 따뜻함 · 신·폐·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보신익정</td><td>신허정휴<br>요통<br>근골무력</td></tr><tr><td class="ef">온폐정천</td><td>허한 천수(오래된 허증 기침)</td></tr><tr><td class="ef">윤장통변</td><td>장조변비</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>뇌를 닮아 먹으면 똑똑해진다고 하지만, 본질은 신에 들어가 <b>익정</b>(정이 뇌수를 길러 줌).</li><li>기름이 많아 대장 → 윤장통변.</li><li>성질이 <b>완화</b> → 보좌하는 약물(먹는다고 바로 낫는 게 아님).</li><li>식료본초: 늘 먹으면 골육이 부드러워지고 윤기, 머리가 검고 윤기 → <b>장복</b>해야. 노인 변비에 꾸준히.</li><li><span class="star">★</span> <b>정천지해에는 껍질째</b>, <b>윤장통변에는 껍질을 버리고</b> 씀.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">4.5~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허화왕, 담열해수, 변당(설사) 금.</span></div></div></article>
+<article class="card " id="d36"><header><h3>자하거</h3><div class="bgs"><span class="bg pg">교과서 842~844쪽</span><span class="bg rc ">⏱ 약 1분 30초 (17장-1 익지 33:00~34:27)</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v"><b>건강한 사람의 태반</b>. 실제로는 구할 수 없음(IRB로도 불가) → <b>양태반</b>을 대신 씀(바르고 먹고 주사).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 짜며 따뜻함 · 심·폐·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보정 · 양혈 · 익기</td><td><b>정휴불잉</b><br><b>양위</b><br>기혈쌍휴<br>산후 젖이 적음<br>허천노수<br>전간</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>태아가 자라는 집이라 영양이 응축 → 녹용처럼 보양하면서 정혈도 넣어 줌. 생식 기능 문제(불임·양위)에 주로 썼음.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>강장약으로 저항력 증강 → 반드시 <b>장기간</b> 복용. 폐신허천 → 발작 전 장시간 복용.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">2~3g 가루, 캡슐 1일 2~3회.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허화왕에 단독 사용 부적합.</span></div></div></article>
+<article class="card mid" id="d37"><header><h3>토사자</h3><div class="bgs"><span class="bg pg">교과서 845~847쪽</span><span class="bg rc ">⏱ 약 3분 (17장-1 익지 34:27~37:20)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">메꽃과 갯실새삼의 <b>씨</b>. 염토사자(소금물).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 달며 평 · <b>간·신·비경</b></span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보양익음 · 고정축뇨</td><td>신허 양위<br>실익(유뇨)<br>붕대</td></tr><tr><td class="ef">명목 · 지사 <span class="star">★</span></td><td>신휴목혼(눈이 침침)<br>비허변당<br>설사</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>고정축뇨는 <b>보골지와 비슷</b>. 특이점은 <b>명목</b>(간에 들어가 영양 부족으로 인한 눈 침침)과 <b>지사</b>(비에도 들어감).</li><li>교수님 암기법: '토'를 흙 토로 생각 → 비 → <b>지사</b>.</li><li>음허·양허 모두 쓰지만 <b>보양에 편중</b>.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>감신평 질윤, 덥지도 건조하지도 않고 끈적하지도 않음 → 간·신·비를 평보하는 양약.</li><li>오자연종환(구기자·복분자·오미자·차전자), 토사환. 안태(두충·상기생·아교).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">보양 편중 → 음허화왕, 대변조결, 소변단적 금.</span></div></div></article>
+<article class="card " id="d38"><header><h3>사원자</h3><div class="bgs"><span class="bg pg">교과서 847~848쪽</span><span class="bg rc ">⏱ 약 1분 30초 (17장-1 익지 37:20~38:30)</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">콩과 <b>편경황기</b>의 씨(황기와 같은 속). 염사원자.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 따뜻함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보신고정</td><td>신허 요통<br>활정<br>유정<br>대하</td></tr><tr><td class="ef">양간명목</td><td>간신휴허 목혼불명<br>두혼안화</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>효능·주치가 <b>토사자와 비슷</b>(간신을 평보). 차이: 토사자는 명목 + <b>지사</b>까지, 사원자는 명목까지만 → <b>지사 없음</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">9~15g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">온보고삽 → 음허화왕, 소변불리 금.</span></div></div></article>
+<article class="card mid" id="d39"><header><h3>쇄양</h3><div class="bgs"><span class="bg pg">교과서 848~850쪽</span><span class="bg rc ">⏱ 약 3분 (17장-1 익지 38:30~끝)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">쇄양과 쇄양의 <b>육질경</b> → 육종용과 비슷.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 따뜻함 · 비·신·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보신조양</td><td>양위<br>불임</td></tr><tr><td class="ef">윤장통변</td><td>장조변비</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>음양이 모두 부족한 오래된 허증의 변비.</li><li><span class="star">★</span> 육종용은 따뜻하되 건조하지 않고 보하되 세지 않음. <b>쇄양은 비교적 따뜻하고 건조하며 조양 효력이 큼</b>(교수님: '쇄'가 센 느낌), <b>윤장은 육종용에 못 미침</b>(육종용 = 노인성 변비).</li><li>흥양은 쇄양이 강하고, 익정양혈은 육종용이 좋음 → 둘은 <b>상수</b>.</li><li>간신부족으로 근골이 약해 보행이 어려운 병증에도.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">5~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허화왕, 비허설사, 실열변비 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>쇄양 vs 육종용(조양 강·윤장 약 vs 익정양혈 좋음·노인변비).</li></ul></div></div></article>
+<article class="card mid" id="d40"><header><h3>구자</h3><div class="bgs"><span class="bg pg">교과서 850~851쪽</span><span class="bg rc ">⏱ 약 3분 (17장-2 03:05~05:50)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">백합과 <b>부추의 씨</b>.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 달며 따뜻함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보간신 · 난요슬 · 장양고정</td><td>요슬냉통<br>양위유정<br>대하청희<br>소변빈삭</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>민간에서 부추가 남자에게 좋다는 말이 근거 없는 게 아님 — 보양약. 약용은 <b>씨</b>.</li><li>한 문장으로 이어진 효능(보간신 → 요슬을 데움 → 장양고정). 냉통·유정의 원인은 신양허.</li><li>대하청희: 한증이라 맑음. 양기가 고섭을 못해 소변빈삭도.</li><li><span class="star">★</span> 신양허쇠·<b>정관불고의 요약</b> — 정이나 소변이 새는 것을 잡아주는 것으로 포인트.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허화왕 금.</span></div></div></article>
+<article class="card " id="d41"><header><h3>양기석</h3><div class="bgs"><span class="bg pg">교과서 851~852쪽</span><span class="bg rc ">⏱ 약 1분 30초 (17장-2 05:50~07:00)</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v"><b>광물성</b> — 규산염광물 <b>투각섬석</b>(또는 투섬석석면). 주로 투각섬석 함유.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">짜고 약간 따뜻함 · 신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">온신장양</td><td>신양허쇠의 양위·활정<br>궁랭불잉<br>자궁허랭<br>요슬냉비</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>성상: 가로로 쉽게 쪼개지고 <b>손으로 비비면 실 같은 모양</b>.</li><li>보양약은 대부분 따뜻 → <b>조화(화를 도움)</b>하기 쉬움이 공통 주의점. 그렇지 않은 약도 있으니 구별.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~6g, 환·산.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허화왕 금, <b>단미로 쓰지 않으며 장복 금</b>.</span></div></div></article>
+<article class="card mid" id="d42"><header><h3>해구신</h3><div class="bgs"><span class="bg pg">교과서 852~854쪽</span><span class="bg rc ">⏱ 약 7분 (17장-2 07:00~14:20)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">물개과 <b>물개의 음경과 고환</b>을 건조. (해구 = 바다의 개) 비린 냄새, 맛은 약간 짬.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">짜고 <b>열함</b> · <b>신경만</b></span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">온신장양 · 보정익수</td><td>허손노상<br><b>양위정쇠</b><br>요슬위약</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>신장을 쓰는 게 아니라 <b>생식기</b>를 씀 → 그래서 <b>신경으로만</b> 감.</li><li>포제: 활석분에 넣어 볶는 <b>탕법</b>, 술에 담그는 <b>주해구신</b>.</li><li>중국에서 환으로 많이 팜(크기가 18~30cm로 커서 가루 내면 많이 나옴, 비싸게).</li><li>보약은 <b>허증에만</b>.</li><li>대용품: <b>황구신</b>(누렁이 개의 생식기) — 구하기 쉬움, 목적은 같음(양위·음랭·외한지냉·소변빈삭).</li><li><span class="star">★</span> <b>해구신 vs 녹용</b>: 둘 다 동물성, <b>장양보정</b>이 공통. 녹용이 약효가 훨씬 셈. 해구신은 보익이 녹용에 못 미치고 성질이 <b>대열</b> → <b>양위정냉</b>(한상이 훨씬 심할 때)에 적용.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">4~21g 또는 1구, 장시간 고아 충복. 주초 후 가루 1회 1~3g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">대열조양 → 음허화치, 골증노수 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>기원(음경·고환), 귀경(신경만), 대용품 황구신, 녹용과 비교.</li></ul></div></div></article>
+<article class="card mid" id="d43"><header><h3>해마</h3><div class="bgs"><span class="bg pg">교과서 854~855쪽</span><span class="bg rc ">⏱ 약 4분 (17장-2 14:20~18:30)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">실고기과 천문해마 등의 <b>동물체</b>(내장·외막 제거). 중국 노점에서 꼬치로 팖.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 <b>따뜻함</b> · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보신장양</td><td>신허 양위<br>유뇨<br>허천</td></tr><tr><td class="ef">조기활혈</td><td>부인 <b>난산</b><br>징하적취<br>정창종독</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li><span class="star">★</span> 지금까지 바다 약재는 대부분 <b>차고 짰는데</b>, 해마는 <b>따뜻함</b> → 헷갈리지 말 것.</li><li>조기활혈 → 부인과 <b>최산</b>(난산 시 진통 촉진 — 옥시토신 비유).</li><li>성욕을 촉진하고 양허 <b>음위</b>(발기부전의 한 종류) 치료 → 그 효능이 <span class="star">★</span> <b>합개보다 강하고, 사상자·음양곽보다는 약함</b>.</li><li>노인·허약자의 정신쇠약·복통에도.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">4~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v"><b>임부</b>, 음허화왕 금.</span></div></div></article>
+<article class="card hot" id="d44"><header><h3>사상자</h3><div class="bgs"><span class="bg pg">교과서 855~858쪽</span><span class="bg rc ">⏱ 약 4분 30초 (17장-2 18:30~23:00)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v"><b>산형과</b> 벌사상자 또는 사상자의 <b>열매</b>. 이름은 뱀(사)이 이 풀 주변에 많아서. 열매껍질이 부드러워 <b>비비면 쉽게 떨어짐</b>, 씨는 작고 <b>기름기</b>, <b>특유의 향기</b>, 맛은 약간 맵고 혀를 자극.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 쓰며 따뜻함 · 신·비경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">온신장양</td><td>신양허 양위<br>궁랭불잉</td></tr><tr><td class="ef">산한거풍</td><td>한습대하<br>습비요통</td></tr><tr><td class="ef">조습살충 <span class="star">★</span></td><td>습진<br>습창<br>개선<br>피부소양</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>향이 강한 약은 습을 잘 말림 → <b>조습살충</b>(습진·개선 등 벌레·균으로 인한 피부병).</li><li><span class="star">★</span> <b>내복</b> → 온신조양(양위·궁랭불잉·한습대하·습비요통), <b>외용</b> → 조습살충(음양대하 — 음부가 가렵고 대하, 주로 백대하 / 피부소양). <b>내복은 주초, 외용은 생용</b>.</li><li>예전엔 외용으로 많이 씀. <span class="star">★</span> 본초정의: "외양습열양통·침음습창(진물)에 <b>달인 물로 씻거나 가루를 발라도</b> 효과가 좋다. <b>천한 약물이라 소홀히 보아서는 안 된다</b>. 단미로도 즉시 효과."</li><li>여기까지 보양약 — 보익약 중 약물 수가 가장 많지만 임상에서 실제 쓰는 건 절반도 안 됨(그래도 관련 환자가 많이 옴).</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>비급천금요방 신허양위 처방의 절반 이상에 사상자. 토사자·오미자 등분 환.</li><li>금궤요략 <b>사상자산</b>: 가루 + 백분 → 음도에 넣어 음한·한습대하.</li><li>사상자산(고반·유황·대풍자) → 독창·습진·소양.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">내복 3~10g / 외용 훈세 15~30g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">하초습열, 신음부족, 상화역동으로 정관불고 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>내복 vs 외용 효능 구분, 산형과 열매, 조습살충.</li></ul></div></div></article>
+<div class="box">
+<h3>보양약 비교 한눈에 (공통점·차이 — 모두 고르기 대비)</h3>
+<table class="tb">
+<thead><tr><th>묶음</th><th>공통점</th><th>차이</th></tr></thead>
+<tbody>
+<tr><td>녹용 vs 부자·육계</td><td>온신조양</td><td>녹용: 감온유윤, 완만, 보양 + 생정(정수휴허에도)<br>부자·육계: 신열강조, 빠름, 거한(부양), 정수부족엔 부적</td></tr>
+<tr><td>녹용 vs 해구신</td><td>동물성, 장양보정</td><td>녹용이 약효 강함<br>해구신은 대열 → 양위정냉</td></tr>
+<tr><td>녹용 > 녹각교 > 녹각 > 녹각상</td><td>같은 사슴, 간·신, 따뜻함</td><td>녹각: 생용 활혈소종<br>녹각교: 지혈<br>녹각상: 수렴(삽정·지혈·염창)</td></tr>
+<tr><td>두충 vs 속단</td><td>보간신·강근골·안태, 요슬산통 요약, 상수</td><td>두충: 강근골, 신허요통 최고, 혈압 강하<br>속단: 속근골·활혈, 상과 요약, 체·설·조하지 않음</td></tr>
+<tr><td>속단 vs 골쇄보</td><td>뼈를 이음, 상과 요약</td><td>골쇄보: 안태 없음, 양부 치통·이명, 구사</td></tr>
+<tr><td>구척 vs 두충 vs 파극천</td><td>간신 보, 요슬</td><td>두충: 보익 최강 + 안태<br>파극천: 보신장양 우세, 건조하지 않음<br>구척: 거풍습 우세, 강요슬, 융모 지혈</td></tr>
+<tr><td>보골지 · 익지 · 구자 · 토사자</td><td>고정축뇨(정·소변이 새는 것을 잡음)</td><td>보골지: 온조, 온비지사(사신환)<br>익지: 비가 먼저, 섭연·개위(축천환)<br>구자: 정관불고 요약<br>토사자: 명목·지사, 평보</td></tr>
+<tr><td>토사자 vs 사원자</td><td>간신 평보, 고정, 명목</td><td>토사자만 지사(비경)</td></tr>
+<tr><td>육종용 vs 쇄양</td><td>육질경, 보신양, 윤장통변, 상수</td><td>육종용: 완화, 익정양혈·윤장 우수(노인 변비)<br>쇄양: 조양 강, 건조, 윤장 약</td></tr>
+<tr><td>동충하초 vs 합개 vs 호도</td><td>폐·신, 허천·오래된 기침</td><td>동충하초: 지혈화담, 면역<br>합개: 정천 요약, 꼬리<br>호도: 윤장통변, 껍질째(정천)/껍질 제거(통변)</td></tr>
+<tr><td>음양곽 > 해마 > 합개</td><td>성욕 촉진·음위 치료</td><td>해마: 바다 약재인데 따뜻, 최산</td></tr>
+<tr><td>음양곽 · 선모 · 파극천</td><td>보신장양 + 거풍습(한습)</td><td>선모: 유독·조열 심함<br>음양곽: 장복하면 오히려 양위<br>파극천: 온윤</td></tr>
+<tr><td>사상자</td><td colspan="2">내복 = 온신장양 / 외용 = 조습살충 (보양약 중 외용 강조)</td></tr>
+</tbody></table>
+<p class="small">안태 효능이 있는 약(17장 안): 백출, 두충, 속단, 토사자(배합). 산(疝)증: 호로파. 최산: 사향(16장), 해마.</p>
+</div>
+<h2 class="ch" id="ch3">17장 보익약 ③ 보혈약 · 보음약</h2><p class="chsub">교과서 858~919쪽 · 녹음 17장-2 (당귀까지)</p>
+<article class="card mid" id="d45"><header><h3>보혈약 총론</h3><div class="bgs"><span class="bg pg">교과서 858~859쪽</span><span class="bg rc ">⏱ 약 6분 (17장-2 23:50~29:30)</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>보혈약은 보익약 중 <b>약물 수가 가장 적지만 다 많이 씀</b> — 하나도 허투루 볼 수 없음. 다른 이름 <b>양혈약·익혈약</b>.</li><li>혈 = <b>영양분</b> → 영양이 부족한 상태(<b>혈허</b>)에서만 씀.</li><li>장부: <b>간(간장혈)·심(심주혈맥 — 생혈·행혈)·비(생화의 근본 → 생혈, 통섭 → 출혈 방지)</b>.</li><li>혈허 증상: 안색 위황·창백, 입술·손톱 창백, 현훈, 이명, 눈 침침, 심계(심혈허), 실면, 건망. 혈허면 <b>부인과</b>를 꼭 생각 → 월경 지연·양 적음·색 옅음 → 심하면 경폐.</li><li><span class="star">★</span> 보혈약 대부분 <b>자니</b>(꾸덕꾸덕) → 잘못하면 <b>니체</b>(체함: 울렁거림·소화불량). 습탁중조의 완복창만·식욕부진·변당(비기허·비양허)에는 부적합.</li><li>그런데 소화가 안 되는 사람은 혈로 전환이 안 돼 결국 혈허가 옴 → 보혈은 해야 하니 <b>소도제·이기제(진피·목향)</b>를 가하거나 증량. 즉 반드시 써야 하면 <b>건비·소화를 돕는 약과 함께</b>.</li></ul></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>보혈약의 공통 주의사항(자니 → 소화 방해 → 건비·이기약 병용).</li></ul></div></div></article>
+<article class="card hot" id="d46"><header><h3>당귀</h3><div class="bgs"><span class="bg pg">교과서 859~864쪽</span><span class="bg rc ">⏱ 약 12분 30초 (17장-2 29:30~42:00)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v"><b>산형과 참당귀</b>의 뿌리(토당귀=참당귀, 우리나라). 주당귀(술), <b>당귀탄</b>(태움).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 매우며 따뜻함 · 심·간·비경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보혈</td><td>심간혈허의 병증</td></tr><tr><td class="ef">활혈지통</td><td>월경부조<br>통경<br>경폐<br>태전산후 모든 병증<br>타박상<br>비통마목<br>옹저창양</td></tr><tr><td class="ef">윤장</td><td>혈허장조증(변비)<br>해천</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>술로 축이면(<b>주당귀</b>) 보혈하면서 <b>활혈</b>, 태우면(<b>당귀탄</b>) <b>지혈</b> → 당귀는 보혈·활혈·지혈, 혈과 관련된 모든 것을 다 함.</li><li>단맛 = 보함, 매운맛 = 발산이 아니라 <b>주(달림)</b> → 혈을 뻗어 나가게 = 활혈.</li><li><span class="star">★</span> <b>부위별 효능</b>: 전체 = <b>전당귀</b>, 머리(노두) = <b>당귀두</b>(보통 제거; 지혈), 몸통 = <b>당귀신</b>(보혈), 꼬리 = <b>당귀미</b>(활혈거어·<b>파혈</b>). 전당귀는 보혈화혈. (경악전서·본초강목·동의보감)</li><li><span class="star">★</span> 포제별: <b>주초 → 활혈 증강</b>(혈어경폐), <b>토초(복룡간) → 혈허로 인한 변당</b>(비를 따뜻하게), <b>초탄 → 지혈</b>. 당귀미를 주초하면 활혈거어가 아주 강해짐.</li><li>당귀미는 어혈+혈허, 덩어리 생리·생리통, 특히 <b>타박상으로 멍</b>이 들었을 때.</li><li>활혈지통 = 어혈로 막혀 아픈 것을 풂 → 통경·경폐(생리통), 태전·산후 모든 병, 타박상.</li><li>윤장: 당귀 자체가 윤하고 정유가 많아 장조변비에 좋지만, 변비 없는 사람에겐 설사를 일으킬 수도.</li><li><span class="star">★</span> 신향선주 → <b>혈중기약</b>(혈 속의 기약). 보혈·활혈·행기·진통.</li><li><span class="star">★</span> 심은 혈을 주관, 간은 혈을 저장, 비는 혈을 통솔 → <b>모든 혈증을 치료하는 혈병의 요약</b>. 혈허·혈체를 막론하고 주약으로 쓰는 <b>부인과 양약</b>. 삼계탕의 기본.</li><li>특히 <b>혈분에 한사</b>가 있는 경우에 더 적합(열사에도 다른 약을 배합하면 가능).</li><li>행혈 작용 → 붕루·월경과다가 순전히 허하고 어체가 없으면 <b>신중히</b>. 습사가 중초에 막혀 중만·대변당설하면 쓰지 마라.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>임상1 심간혈허 → 숙지황·백작약·천궁 → <b>사물탕</b>(보혈 요방이자 조경 주방, 월경기 모든 질병의 기초). 기허 겸 → 황기 → 당귀보혈탕. 인삼·백출·용안육·산조인 → <b>귀비탕</b>(필기: 심비양허).</li><li>혈허 열 → 생지황·목단피·적작약·황금(금련사물탕). 비위허한 → 생강·양고기 → 당귀생강양육탕, 당귀건중탕.</li><li>어혈경폐 → 홍화·도인 → 도홍사물탕 / 혈허한체 → 오수유·계지 → <b>온경탕</b> / 간울기체(필기: 스트레스) → 작약·시호·백출·복령 → <b>소요산</b> / 간울화화 → 목단피·산치자 → <b>단치소요산</b> / 기혈양휴 → 팔진탕 / 갱년기 → 이선탕.</li><li>임신·산후: 천궁과 → <b>불수산</b>(필기: 당귀+천궁), 당귀작약산, 생화탕(산후 악로), 당귀황기탕(산후 자한).</li><li>질타손상 → 복원활혈탕. 혈비 → 견비탕·독활기생탕. 옹저 → 십전대보탕·사묘용안탕.</li><li>임상7 <span class="star">★</span> "진액과 혈은 <b>동원</b>" → 혈허 장액휴핍 변비 → 육종용·지각·우슬 → <b>제천전</b>(노년성 신허 변비). (필기: 당귀신+당귀미 사용)</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g, 술에 담그거나 환·산. 외용 적량.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v"><b>습성중만, 대변설사, 붕루과다 금</b>.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>부위별(두·신·미·전당귀)과 포제별(주초·토초·초탄) 효능 짝짓기.</li><li>혈중기약, 혈병의 요약, 부인과 양약, 혈분 한사에 적합.</li><li>사물탕 구성(숙지황·당귀·백작약·천궁), 소요산 구성.</li></ul></div></div></article>
+<article class="card hot" id="d47"><header><h3>숙지황</h3><div class="bgs"><span class="bg pg">교과서 864~869쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">현삼과 지황의 뿌리를 포제 가공 — 술을 섞어 <b>아홉 번 찌고 아홉 번 말림(구증구포)</b>. 지황즙 가공 시 물에 가라앉는 인황·뜨는 천황을 함께 씀. 검고 광택, 점성이 큼.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 약간 따뜻함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">양혈자음 · 보정익수</td><td>혈허(부녀 월경불순·붕루)<br>간신음휴<br>소갈<br>정혈휴허<br>신허천해</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>맛이 두텁고 질이 유윤 → 자음양혈 + <b>생정익수</b> → 간·신 보익 요약. 간신음허·심간혈허의 모든 증후에 <b>군약</b>.</li><li><span class="star">★</span> 성질이 <b>끈적(점니)</b> → 위장 장애·습탁 정체 → <b>사인</b>을 배합하면 점니성이 줄어 위장 장애를 피함. 비위에 습사가 있으면 복만변당 금.</li><li>당귀와 배합 → 보혈 증강 + 보하되 체하지 않음(내보원). + 백작약·천궁 = <b>사물탕</b>. 기허 겸 → 인삼 → <b>양의고</b>. + 백출·복령·당귀·백작약 → 팔진탕.</li><li>붕루 → 아교·애탄·산수유·오적골. 점니하여 지혈에 유리, 초탄하면 지혈.</li><li><span class="star">★</span> 간신음허(요슬산연·두훈목현·이명·조열도한·유정) → <b>숙지황 군약</b> + 산약·산수유·목단피·복령·택사 = <b>육미지황환</b>(자음장수·제화). 대보음환(지모·황백·구판), 호잠환, 음중구양 → 우귀환(부자·육계).</li><li>소갈: 청열작용이 없으므로 지모·황백 → 지백지황환.</li><li><span class="star">★</span> "정과 혈은 <b>동원</b>" → 소아 발육지연, 조쇠, 건망, 백발 → 하수오·구기자·녹각교·구판교·토사자.</li><li>신허해천 → 오미자 → 도기환, 금수육군전.</li></ul></div>
+<div class="blk cmp"><div class="bt">비교 포인트</div><ul><li>경악전서: 보기는 인삼이 주, 보혈은 숙지황이 주.</li><li>하수오는 숙지황과 비슷하나 끈적하지 않음(아래).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">10~30g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v"><span class="star">★</span> 점니하여 소화 장애 → <b>기체담다, 완복창만, 식소변당 금</b>.</span></div>
+<div class="blk memo"><div class="bt">필기 메모</div><ul><li>"숙지황 + 사인", 육미지황환 3보(숙지황·산약·산수유) 3사(목단피·택사·복령).</li></ul></div></div></article>
+<article class="card hot" id="d48"><header><h3>백작약</h3><div class="bgs"><span class="bg pg">교과서 869~873쪽</span><span class="bg rc none">⏱ 녹음 없음 (감초 시간에 작약감초탕 설명)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">작약과 작약의 뿌리(외피 제거). 주백작, 초(식초)백작, 초(볶음)백작.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 <b>시며</b> 약간 차가움 · 간·비경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">양혈렴음</td><td>간혈휴허 월경부조<br>태전산후 제증<br>체허다한</td></tr><tr><td class="ef">평억간양</td><td>허동풍요<br>간양상항</td></tr><tr><td class="ef">유간지통</td><td>간급 제통(오그라드는 통증)</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신맛으로 수렴, 쓰고 서늘해 설열 → 양혈렴음·유간지통·평억간양 → <b>모든 통증의 양약</b>.</li><li><span class="star">★</span> <b>여로와 반(反)</b>. 평간엔 생용, 양혈렴음엔 초용.</li><li><span class="star">★</span> <b>백작약 vs 적작약</b>: 백작약은 <b>보혈평간·염음</b>, 적작약은 <b>양혈활혈·산어</b> → 양혈보혈·유간지통 방제엔 백작약, 청열양혈·활혈소종 방제엔 적작약.</li><li>생용: 염음평간 강 → 간양상항 두통·현훈 / 주초: 화중완급 → 협통·복통, 산후복통 / 초용: 양혈렴음 → 간왕비허.</li><li>사물탕(보혈조경 기본방). 도한(음허) vs 자한(양허 → 계지가용골모려탕·계지탕).</li><li>허풍내동 → 이갑복맥탕·대정풍주. 간양상항 → 건령탕·진간식풍탕·영각구등탕.</li><li><span class="star">★</span> 간혈휴허 → 근맥실양 → 협·완복통, 사지 경련 → <b>감초와 배합 → 작약감초탕</b>(완급지통). 간울 → 시호·당귀·백출 → <b>소요산</b>. 중초허한 → 계지·이당 → <b>소건중탕</b>. 간왕비허 장명복통 설사 → <b>백출작약산(통사요방)</b>. 습열하리 → 작약탕.</li></ul></div>
+<div class="blk cmp"><div class="bt">비교 포인트</div><ul><li>감초 녹음: "작약은 풀어주는 약, 연증(명치 아래 근육 긴장)은 작약증" → 작약 2 : 감초 1.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">5~10g, 대제 15~30g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">허한 복통설사 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>백작약 vs 적작약, 작약감초탕·소요산·소건중탕, 여로와 반.</li></ul></div></div></article>
+<article class="card hot" id="d49"><header><h3>하수오</h3><div class="bgs"><span class="bg pg">교과서 873~876쪽</span><span class="bg rc none">⏱ 녹음 없음 (총론에서 숙지황 대체약으로 언급)</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">여뀌과 하수오의 <b>덩이뿌리</b>(적하수오). 제하수오(흑두즙과 쪄서).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 달며 떫고 약간 따뜻함 · 간·심·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">제용: 보익정혈</td><td>정혈부족의 모든 병증(백발·두훈·요슬산연)</td></tr><tr><td class="ef">생용: 해독절학</td><td>구학<br>옹저창양<br>나력</td></tr><tr><td class="ef">생용: 윤장통변</td><td>장조변비</td></tr></tbody></table></div>
+<div class="blk prof"><div class="bt">교수님 강조 (녹음)</div><ul><li>(총론) 숙지황처럼 꾸덕한 약 대신, <b>비슷하지만 꾸덕하지 않은 하수오</b>를 대신 씀.</li></ul></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>제하면 단맛으로 바뀌어 간신을 보해 정혈 보익. 머리카락은 혈의 여분 → <b>머리를 검게</b>, 정기를 수렴.</li><li><span class="star">★</span> 숙지황과 비슷해 <b>상수</b>. 숙지황은 맛이 두텁고 자니해 자음이 강하지만, 하수오는 온화해 <b>차지도 건조하지도 않고, 보하되 끈적하지 않아</b> 허해서 보약을 받아들이지 못하는 병증에 특히 적합.</li><li>생용은 보익이 약하고 수렴 없음 → 통변·해독(임상에서 자주 쓰지는 않음).</li><li>하수오환(우슬·흑두), 칠보미염단(구기자·토사자·당귀), 수오연수단.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">통변·윤장 → 대변당설 금.</span></div>
+<div class="blk memo"><div class="bt">필기 메모</div><ul><li>백수오(부약): 박주가리과 은조롱 덩이뿌리, 하수오 대용(이엽우피소 = 위품). 건비화기·익기보허·보간신. 사상의학 <b>소음인</b> 약재.</li></ul></div></div></article>
+<article class="card mid" id="d50"><header><h3>아교</h3><div class="bgs"><span class="bg pg">교과서 878~882쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">당나귀(말과) 또는 소의 <b>가죽</b>을 물로 끓여 추출·지방 제거·농축 건조한 교질. 합분초아교(조개가루), 포황초아교.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 평 · 폐·간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보혈지혈</td><td>혈허증<br>토혈·뉵혈·붕루 등 출혈</td></tr><tr><td class="ef">자음윤폐</td><td>음허증<br>허로해수<br>음허조수</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>질이 끈적 → 간 보혈, 신 자음, 폐 윤 → 혈락을 응고시켜 지혈 현저. 혈허 허번실면 등 실혈증 상용약.</li><li>끈적해 안에 어체가 있으면 오히려 어혈을 남김. 비위허약·표사엔 부적합.</li><li><span class="star">★</span> <b>지혈 증강 → 포황초</b>, <b>청폐 증강 → 합분초</b>.</li><li>혈허 → 당귀·백작약·숙지황 → 아교사물탕.</li><li>지혈 주약 → 각 부위 출혈, 특히 음허혈휴. 비양부족 출혈 → 조심토·부자 → <b>황토탕</b>. 붕루·월경과다·임신하혈 → 애엽 → <b>교애탕</b>.</li><li>음허 심번불면 → 황련·황금·계자황 → <b>황련아교탕</b>. 대정풍주.</li><li>폐 윤조 → 허로해천(거담 효능은 없어 화담약 배합) → 보폐아교산, 월화환. 청조구폐탕.</li><li>노인 변비 → 꿀·총백 → 교밀탕. 저령탕(음허 소변불리).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">5~10g, 물이나 황주에 녹여 복용, 탕제엔 녹여서 충복(양화).</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">점니 → 소화 장애 → 비위허약, 식욕부진, 구토설사 금.</span></div></div></article>
+<article class="card " id="d51"><header><h3>용안육</h3><div class="bgs"><span class="bg pg">교과서 882~883쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">무환자과 용안의 헛씨껍질(과육). 이명 계원육.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 따뜻함 · 심·비경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보심비 · 익기혈</td><td>노상심비·기혈양휴의 경계정충<br>실면건망<br>식소체권</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>질이 윤해 심혈을 기르고 안신, 비기를 보함 → <b>자니하지 않고 옹체하지 않는</b> 자보 양약. 대조와 함께 → 신경성 심계항진.</li><li>심비양허 → 인삼·황기·당귀·산조인 → <b>귀비탕</b>.</li><li><span class="star">★</span> 기혈 보하는 효능은 <b>인삼·황기에 못 미침</b>. 화가 많은 체질엔 <b>서양삼 3g</b>을 더하면 보기혈·청허화 → <b>옥령고(대삼고)</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">9~15g, 대제 30g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">습조중초, 정음, 담화 금.</span></div></div></article>
+<article class="card mid" id="d52"><header><h3>보음약 총론</h3><div class="bgs"><span class="bg pg">교과서 883~884쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>음액을 자양해 음허·진액부족 개선(자음약·양음약).</li><li>폐위음허: 외감열병으로 진액 손상(급성) → 구조인건·건해소담·객혈 / 위음허: 설강소태·진소구갈.</li><li>신음허: 요슬산연·이명·유정·조열도한 / 간음허: 눈 침침·현훈·불면다몽(간은 신음에 의존 → 간신음허가 동시에).</li><li>폐위의 음을 보하는 약 / 간신의 음을 보하는 약 → 증에 따라 선택. 열사 미진 → 청열약, 음허양항 → 잠양약, 음허내열 → 퇴허열약, 혈허 → 보혈약 병용.</li><li><span class="star">★</span> 대부분 <b>감한자니</b> → 비위허약·담습내조·복만변당엔 사용하지 않음.</li></ul></div></div></article>
+<article class="card " id="d53"><header><h3>사삼</h3><div class="bgs"><span class="bg pg">교과서 884~886쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">초롱꽃과 잔대 또는 사삼의 뿌리(남사삼).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 약간 차가움 · 폐·위경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">양음청폐 · 거담</td><td>폐조·폐열 해수<br>음허노수</td></tr><tr><td class="ef">익위생진</td><td>위음허증</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>단맛으로 양음, 찬 성질로 청열 → 양음청열의 좋은 약. 폐위음상에 열이 있을 때만, 허한엔 X.</li><li>조열 상폐 → 맥문동·옥죽·천화분·상엽 → <b>사삼맥동탕</b>. 온조 → 상엽·두시·패모·행인 → <b>상행탕</b>.</li><li>청폐하되 끈적하지 않고 자음 + 거담 → 유담·무담 막론. 위음휴허 → 옥죽·맥문동·생지황·빙당 → <b>익위탕</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">9~15g, 신선품 15~60g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">한음해수, 비위허한 금.</span></div></div></article>
+<article class="card mid" id="d54"><header><h3>맥문동</h3><div class="bgs"><span class="bg pg">교과서 886~889쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">백합과 맥문동 또는 소엽맥문동의 <b>뿌리의 팽대부</b>(덩이뿌리).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 약간 쓰며 약간 차가움 · 폐·심·위경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">윤폐양음</td><td>조사상폐<br>음허노수</td></tr><tr><td class="ef">익위생진</td><td>위음부족<br>내열 소갈</td></tr><tr><td class="ef">청심제번 <span class="star">★</span></td><td>심번<br>실면</td></tr><tr><td class="ef">겸능윤장</td><td>장조변비</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>감한 질윤 → 양음생진·윤조 + 고한 청열 → 폐·심·위의 음 부족을 청양. 허한설사 금, 외감 표사 미해 X.</li><li><span class="star">★</span> 폐위음 청양·생진엔 <b>심(芯)을 제거</b>, 자음청심화엔 <b>심을 붙인 연심맥문동</b>, 자보약엔 술에 담가 심 제거, 안신엔 <b>주사로 버무린 주맥문동</b>.</li><li>조사상폐 → <b>청조구폐탕</b>. 음허노수 → 천문동과 → <b>이동고</b>, + 지모·패모 → 이동이모탕, 이동 기초 + 생지황·패모·백부·아교 → 월화환.</li><li>위음허 → 사삼·생지황·옥죽·빙당 → <b>익위탕</b> / 기역구오 → 반하·갱미·감초 → <b>맥문동탕</b> / 기음 손상 → 인삼·오미자 → <b>생맥산</b>.</li><li>심번불면 → 청영탕, 죽엽석고탕, 천왕보심단, 백자양심환.</li><li>음허 변비 → 현삼·생지황 → <b>증액탕</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">차고 윤함 → 외감풍한·담음습탁 해수, 비위허한 설사 금.</span></div></div></article>
+<article class="card mid" id="d55"><header><h3>천문동</h3><div class="bgs"><span class="bg pg">교과서 890~892쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">백합과 천문동의 덩이뿌리(삶거나 쪄서 껍질 제거). 밀천문동.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 쓰며 <b>크게 차가움(대한)</b> · 폐·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">청폐강화 · 자음윤조</td><td>조열 해수<br>허로해수<br>열병상진<br>내열소갈<br>장조변비<br>인후종통</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>감대한 질윤 → 폐열 청, 신음 자양 → 폐신 음허유열의 노수해수·객혈, 신허내열 소갈, 장조변비.</li><li><span class="star">★</span> <b>천문동 vs 맥문동</b>: 둘 다 자음청폐 → 조해·객혈·갈증·변비. 천문동은 <b>폐신음상의 요약</b>, 청화자음 약효가 <b>맥문동보다 뛰어남</b>. 맥문동은 윤폐·청심·양위 → <b>폐위음상의 요약</b>, 자양 효력은 천문동보다 떨어지나 <b>끈적하지 않음</b>. 폐위음허엔 병용. <span class="star">★</span> <b>위음에는 천문동을 쓰지 않고, 신음허에는 맥문동을 쓰지 않음</b>.</li><li>조사화화 → 천문동고, 맥문동과 → <b>이동고</b>. 노수객혈 → 월화환. 열병후기 → 기음양상엔 인삼·건지황 → <b>삼재탕</b>.</li><li><span class="star">★</span> 소갈: 위로 폐, 아래로 신 → <b>상·중·하 삼초의 열</b>에 적합. 상소 → 맥문동·천화분·지모·황금(이동탕), 중소 → 석고·지모·생지황·황련, 하소 → 지모·황백·숙지황·산수유·택사.</li><li>고기와 함께 → 최유, 유방종통.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">감고한 → 허한설사, 외감풍한 해수 금.</span></div></div></article>
+<article class="card " id="d56"><header><h3>석곡</h3><div class="bgs"><span class="bg pg">교과서 893~895쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">난초과 금채석곡·환초석곡·마편석곡·황초석곡·철피석곡의 <b>줄기</b>.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 약간 차가움 · 위·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">양위생진</td><td>열병 진상<br>위음허</td></tr><tr><td class="ef">자음제열</td><td>음허발열</td></tr><tr><td class="ef">명목강요</td><td>음허의 시물혼화<br>요슬연약</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>위·신 → 양명의 허열을 맑히고 양음생진 → 온병 상음의 요약. 단, 사기를 남기고 습을 도움 → 습온병 초기엔 부적합. 신선 석곡은 청열생진 강.</li><li>청열보진법(천화분·생지황·맥문동·연교). 위음부족 → 사삼·맥문동·옥죽.</li><li>간은 눈에 개규, 간신동원 → 천문동·숙지황·구기자·국화·결명자 → <b>석곡야광환</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g, 신선 15~30g, 탕제엔 먼저 달임.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">온병 초기, 허하면서 화가 없으면 금.</span></div></div></article>
+<article class="card " id="d57"><header><h3>옥죽</h3><div class="bgs"><span class="bg pg">교과서 895~897쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">백합과 둥굴레의 뿌리줄기. (필기: + 황정과 비교)</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 약간 차가움 · 폐·위경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">자음윤폐</td><td>조해<br>노수</td></tr><tr><td class="ef">생진양위</td><td>위음허<br>음허외감<br>소갈</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li><span class="star">★</span> <b>보하되 끈적·체하지 않고, 양음하되 사기를 남기지 않는</b> 장점 → 폐위 조열. 생용 청열양음, 숙용 자보양음.</li><li>조사범폐 → <b>사삼맥동탕</b>. 위음허 → <b>옥죽맥문동탕·익위탕</b>.</li><li><span class="star">★</span> 음허 + 외감(신열·미오풍한·건해·인통) → 자음 + 해표. 투달 효능이 없어 박하·백미·두시·길경 배합 → <b>가감위유탕</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">자음윤조 → 비허 습담 금.</span></div></div></article>
+<article class="card " id="d58"><header><h3>황정</h3><div class="bgs"><span class="bg pg">교과서 898~901쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">백합과 층층갈고리둥굴레·진황정·전황정·다화황정의 뿌리줄기. 주황정, 증황정. (필기: 니체 여부가 매우 중요 포인트)</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 평 · 비·폐·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">자음윤폐</td><td>음허 노수<br>폐조 해수<br>신허 정휴<br>소갈</td></tr><tr><td class="ef">보비익기</td><td>비위허약</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>비기를 보하고 폐음을 익하고 정을 익함 → 보비·윤폐·익정약.</li><li><span class="star">★</span> <b>숙지황과 비슷</b> — 숙지황은 오직 신음을 보해 정혈 보익, 황정은 보비윤폐가 주 → 기를 보하고 음을 길러 <b>비폐의 기음이 모두 상한 병증의 요약</b> → 온열병 후기 사열은 없어졌으나 기음 미회복에 가장 적합.</li><li>자니 → 습을 도움 → 담습옹체·기체복만·중한변당엔 부적합.</li><li>신허정휴 → 황정고, 구기자 등분 → <b>이정환</b>, 황정주, 구전황정단(당귀).</li><li>소갈: 폐·비·신 → 상·중·하소 모두, 평하여 한열에 치우치지 않음.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">9~15g, 신선 30~60g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">자니 → 비허유습, 해수담다, 중한변당 금.</span></div></div></article>
+<article class="card " id="d59"><header><h3>백합</h3><div class="bgs"><span class="bg pg">교과서 901~903쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">백합과 참나리·백합·큰솔나리의 <b>비늘줄기</b>. 밀백합, 증백합.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 차가움 · 심·폐경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">윤폐지해</td><td>폐조해수<br>노수객혈</td></tr><tr><td class="ef">청심안신</td><td>열병후기 허번경계<br>신지황홀</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>생용 → 청심안신(열병 뒤 여열), <b>밀자 → 윤폐지해 증강</b>.</li><li>폐허 해수토혈 → 신선 백합 즙, 관동화 → 백화고, <b>백합고금탕</b>.</li><li>심폐음허 정신황홀 → 지모·생지황·계자황 → <b>백합지모탕·백합지황탕</b>, 백합활석산.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">풍한해수, 중한변당 금.</span></div></div></article>
+<article class="card mid" id="d60"><header><h3>구기자</h3><div class="bgs"><span class="bg pg">교과서 903~906쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">가지과 구기자나무 또는 영하구기의 <b>열매</b>. 충남 청양 주산지, 영하산 품질 좋음. (필기: 구기자나무 뿌리껍질 = 지골피)</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 평 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">자신보간 · 명목</td><td>간신음허의 모든 병증<br>음혈휴허<br>소갈</td></tr><tr><td class="ef">윤폐</td><td>폐신음허 노수</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신을 보해 생정, 간혈을 길러 명목 → 간신 보익 요약. 신음휴허·신양부족을 막론, 정휴혈허 모두.</li><li><span class="star">★</span> 효능이 <b>토사자·사원자와 비슷</b>(음양 평보). 토사자·사원자는 <b>조양 &gt; 양음</b>, 구기자는 <b>양음 &gt; 조양</b>, 보혈·보익 둘 다 우수.</li><li><span class="star">★</span> 평 → 대한·조열에 치우치지 않고 완만, 자니하되 위장 장애 없음 → 허약자 장복 상용.</li><li>간은 눈에 개규, 동공은 신 → 명목. 이정환(황정), 좌귀환, <b>기국지황환</b>(국화·숙지황·산수유·복령: 간신음허 눈이 침침·건삽·바람에 눈물).</li><li>경악전서 "보양엔 음 중에서 양을 구함" → 우귀환. 칠보미염단.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">비허변당 금.</span></div></div></article>
+<article class="card " id="d61"><header><h3>상심자</h3><div class="bgs"><span class="bg pg">교과서 906~908쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">뽕나무과 뽕나무의 <b>완전히 익기 전 열매</b>.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 시며 차가움 · 심·간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">자음보혈</td><td>음휴혈허의 현훈·목암·이명·수발조백</td></tr><tr><td class="ef">생진</td><td>진상구갈<br>소갈</td></tr><tr><td class="ef">윤장</td><td>장조변비</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>양혈·보혈·익음의 요약. <span class="star">★</span> 간신 보익·음혈 양 → <b>하수오와 효능 유사</b>.</li><li>단미 고, 수오연수단(하수오·한련초·여정실·생지황).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">9~15g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">비위허한 설사·소화불량 금.</span></div></div></article>
+<article class="card " id="d62"><header><h3>한련초</h3><div class="bgs"><span class="bg pg">교과서 908~909쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">국화과 한련초의 전초.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 시며 차가움 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">자음익신</td><td>간신음허 수발조백<br>두훈목현<br>요슬산연</td></tr><tr><td class="ef">양혈지혈</td><td>혈열망행 토혈·뉵혈·객혈·혈뇨·혈변·붕루</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li><span class="star">★</span> 보간익신 → <b>여정실과 상수</b> → 밀환 = <b>이지환</b>.</li><li>혈분에 작용해 양혈지혈 → 혈열출혈의 요약. 외상출혈엔 신선품 즙.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g(신선품 배).</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">비위허한 대변설사 금.</span></div></div></article>
+<article class="card " id="d63"><header><h3>여정실</h3><div class="bgs"><span class="bg pg">교과서 910~912쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">물푸레나무과 당광나무 또는 광나무의 <b>열매</b>. 이명 동청자. 주여정실.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 쓰며 서늘함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보간익신 · 청열명목</td><td>간신음허<br>음허내열<br>음허 시력감퇴</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>간신을 <b>청보</b>(맑게 보함)하는 양품 → 머리를 검게, 명목.</li><li><span class="star">★</span> 보음 효능은 숙지황보다 못하지만 <b>보하되 끈적하지 않고 보하는 가운데 청열</b>. 간신 자양 효능은 구기자·상심자와 비슷.</li><li><span class="star">★</span> <b>구기자</b>는 음양 평보(음허·양허 막론), <b>상심자</b>는 간신 음 보 + 보혈, <b>여정실</b>은 보음만(조양 없음, 보혈 없음) → 간신 음허만.</li><li>한련초 → <b>이지환</b>. 작용 완만 → 오래 복용해야 효과.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">고·량 → 비양 손상 → 비위허한 설사, 양허 금.</span></div></div></article>
+<article class="card mid" id="d64"><header><h3>구판</h3><div class="bgs"><span class="bg pg">교과서 912~914쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">남생이과 남생이의 <b>배딱지(복갑) 또는 등딱지</b>. 초구갑(모래로 볶아 식초에 담금).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">짜고 달며 약간 차가움 · 간·신·심경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">자음잠양</td><td>음허양항<br>허풍내동<br>음허발열</td></tr><tr><td class="ef">익신건골</td><td>신허골연(소아 신문불합)</td></tr><tr><td class="ef">양혈보심</td><td>심허경계<br>실면건망</td></tr><tr><td class="ef">지혈</td><td>혈열 붕루<br>월경과다</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>질이 무거워 잠양(떠오른 양을 가라앉힘).</li><li><span class="star">★</span> <b>구판 vs 녹용</b>: 둘 다 익신건골 → 근골 위연. 구판은 <b>신음</b>을 보익하고 임맥을 통함 → 자음잠양·보혈지혈 → 음허발열·음허붕루. 녹용은 <b>신양</b>을 강장하고 독맥을 보함 → 온신조양·생정익수 → 양허·허한붕루. 하나는 보음, 하나는 보양 → <b>혼용 불가</b>, 음양양허엔 배합.</li><li>간양상항 → 백작약·현삼·우슬·대자석·용골 → <b>진간식풍탕</b>. 음허화왕 골증조열 → 숙지황·지모·황백 → <b>대보음환</b>.</li><li>허풍내동 → 삼갑복맥탕·대정풍주. 근골불건 → 호잠환, 귀록이선교(녹각·구기자·인삼). 심허 → 용골·원지·석창포 → <b>공성침중단</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">9~24g, 탕제엔 <b>먼저 달임(선전)</b>.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허유열에만, 비위허한 금.</span></div></div></article>
+<article class="card " id="d65"><header><h3>별갑</h3><div class="bgs"><span class="bg pg">교과서 914~917쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">자라과 자라의 <b>등딱지</b>. 초별갑(식초).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">짜고 약간 차가움 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">자음잠양</td><td>허풍내동<br>음허발열</td></tr><tr><td class="ef">연견산결</td><td>구학학모(간비종대)<br>경폐징가</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>열병후기 음상 허풍내동 → 이갑복맥탕·삼갑복맥탕·대정풍주.</li><li>음허 진상 허열 → 청호·목단피·생지황·지모 → <b>청호별갑탕</b>(자음투열의 묘), 진교별갑산, 청골산.</li><li>학질이 오래 안 나음 → 별갑전환. 혈어경폐 → 별갑환.</li><li><span class="star">★</span> <b>자음잠양엔 생용, 연견산결엔 초자(식초)</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">9~24g, 먼저 달임.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">함한 → 비위허한, 식소변당, <b>임부</b> 금.</span></div>
+<div class="blk cmp"><div class="bt">비교 포인트</div><ul><li>구판: 익신건골·양혈보심·지혈 / 별갑: 연견산결(학모·징가) — 둘 다 자음잠양, 갑각류라 선전.</li></ul></div></div></article>
+<article class="card " id="d66"><header><h3>흑지마</h3><div class="bgs"><span class="bg pg">교과서 917~918쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">참깨과 참깨의 <b>검은 씨</b>. 초흑지마.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 평 · 간·신·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보익정혈</td><td>간신 정혈부족의 백발<br>혈허생풍 두훈목현</td></tr><tr><td class="ef">윤조활장</td><td>장조변비</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>질이 윤하고 기름 많음. 평하여 한열에 치우치지 않고 향기로워 입맛을 돋움, 비위를 상하지 않음.</li><li>상엽·구기자·여정실·상심자 → <b>상마환</b>(조발백·두훈·이명).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">5~15g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">기름지고 매끄러움 → 대변당설 금.</span></div></div></article>
+<article class="card " id="d67"><header><h3>저실자</h3><div class="bgs"><span class="bg pg">교과서 918~919쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">뽕나무과 꾸지나무 또는 닥나무의 <b>핵과</b>. 초저실.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 차가움 · 간·비·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보신청간</td><td>요슬산연<br>양위<br>허로골증</td></tr><tr><td class="ef">명목</td><td>혈허 두훈<br>안화목통</td></tr><tr><td class="ef">이뇨</td><td>수종</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신을 보해 근골을 튼튼히, 간을 길러 명목, 비경을 보익해 삼습이뇨 → 수종.</li></ul></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">비위허한 금.</span></div></div></article>
+<div class="box">
+<h3>보혈약·보음약 비교 한눈에</h3>
+<table class="tb">
+<thead><tr><th>묶음</th><th>공통점</th><th>차이</th></tr></thead>
+<tbody>
+<tr><td>숙지황 vs 하수오</td><td>간신 정혈 보익, 상수</td><td>숙지황: 자니, 자음 강, 군약, 사인 배합<br>하수오: 끈적하지 않음, 머리를 검게, 허불수보에 적합</td></tr>
+<tr><td>숙지황 vs 황정</td><td>보음익정</td><td>숙지황: 오직 신음<br>황정: 보비윤폐, 비폐 기음 양상</td></tr>
+<tr><td>백작약 vs 적작약</td><td>작약 뿌리</td><td>백작약: 보혈평간·염음·지통<br>적작약: 양혈활혈·산어</td></tr>
+<tr><td>맥문동 vs 천문동</td><td>자음청폐, 조해·객혈·갈증·변비</td><td>맥문동: 폐위음상, 청심, 끈적하지 않음 (신음허엔 X)<br>천문동: 폐신음상, 대한, 청화자음 강 (위음엔 X)</td></tr>
+<tr><td>구기자 vs 토사자·사원자</td><td>간신 평보, 명목</td><td>구기자: 양음 > 조양, 보혈<br>토사자·사원자: 조양 > 양음</td></tr>
+<tr><td>구기자 vs 상심자 vs 여정실</td><td>간신 자양</td><td>구기자: 음양 평보<br>상심자: 보음 + 보혈<br>여정실: 보음만, 청보, 조양·보혈 없음</td></tr>
+<tr><td>한련초 + 여정실</td><td colspan="2">상수 → 이지환</td></tr>
+<tr><td>구판 vs 녹용</td><td>익신건골</td><td>구판: 신음 보, 임맥, 자음잠양<br>녹용: 신양 보, 독맥, 온신조양 → 혼용 불가</td></tr>
+<tr><td>구판 vs 별갑</td><td>자음잠양, 갑각, 선전</td><td>구판: 익신건골·양혈보심·지혈<br>별갑: 연견산결, 임부 금</td></tr>
+<tr><td>옥죽 · 산약 · 하수오 · 여정실 · 당삼 · 백편두</td><td colspan="2">"보하되 끈적·체하지 않는다"는 표현이 붙는 약 (모두 고르기 함정 대비)</td></tr>
+</tbody></table>
+</div>
+<h2 class="ch" id="ch4">18장 수삽약 (거두고 막아 새는 것을 멈추는 약)</h2><p class="chsub">교과서 920~958쪽 · 녹음 없음 (교재 밑줄 기준)</p>
+<article class="card mid" id="d68"><header><h3>수삽약 총론 · 지한약 총론</h3><div class="bgs"><span class="bg pg">교과서 920~921쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>수렴고삽 → 땀·설사·정·소변·대하·출혈·기침이 <b>새어 나가 멈추지 않는(활탈불금)</b> 증후. 맛은 대체로 <b>시고 떫음</b> → 염한·지사·고정·축뇨·지대·지혈·지해.</li><li>"삽가고탈"(내경). 활탈의 근본 원인은 <b>정기 허쇠</b> → 수렴고삽은 <b>표치</b> → 보익약과 함께 써서 <b>표본 겸고</b>.</li><li>기허 자한 → 보기약, 음허 도한 → 양음약 / 비위허약 구사·대하 → 보비위약 / 신허 유정·유뇨 → 보신약 / 붕루 → 보간신·고충임약 / 구해 → 보폐익신·지해화담약.</li><li><span class="star">★</span> 외감 사실이면 금 또는 신중(<b>사기를 가둠 = 유사</b>). 허극욕탈이면 수렴약만 쓰지 말고 근본을 구함.</li><li>지한약: 기표·위분에 작용해 주리를 치밀하게 → 자한·도한. 땀은 심의 액 → 심허엔 양심약, 심화항성엔 사화청심. 망양허탈은 근본을 다스림.</li></ul></div></div></article>
+<article class="card " id="d69"><header><h3>부소맥</h3><div class="bgs"><span class="bg pg">교과서 921~922쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">벼과 밀의 <b>불완전하게 성숙해 물에 뜨는</b> 열매.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 서늘함 · 심경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">익기제열 · 지한</td><td>자한<br>도한<br>골증노열<br>부녀 저열</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>익기퇴열 → 심액이 화에 핍박되는 것을 막아 자한·도한을 그침, 골증도 퇴.</li><li><span class="star">★</span> <b>부소맥 vs 마황근</b>: 둘 다 자한·도한. 부소맥은 익기제열(정기 돕고 사열 제거) → 지한 외 <b>골증노열</b>에도. 마황근은 수렴만 하고 정기를 돕지 않음 → <b>지한에만</b>.</li><li>단미 볶아 가루(독성산), 마황근·황기·모려 → 모려산.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">15~30g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">외감 표증 미해 금.</span></div></div></article>
+<article class="card " id="d70"><header><h3>마황근</h3><div class="bgs"><span class="bg pg">교과서 922~924쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">마황과 초마황 또는 중마황의 <b>뿌리·뿌리줄기</b>.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 평 · 심·폐경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">지한</td><td>표허자한<br>음허도한</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>오직 수렴지한 → 표허자한·음허도한 모든 허한증, 치표약. 황기·당귀 → 마황근산. 모려 가루 외용.</li><li>(필기: cf. 에페드린) 약리: 마황근의 ephedradine은 <b>혈압을 낮춤</b>(pseudoephedrine은 혈압을 높임).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">오직 지한 → <b>표사 금</b>.</span></div></div></article>
+<article class="card " id="d71"><header><h3>나도근</h3><div class="bgs"><span class="bg pg">교과서 924~925쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">벼과 찰벼의 뿌리줄기·뿌리.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 평 · 심·간경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">익위생진 · 지한퇴열</td><td>기허자한<br>음허도한<br>골증노열</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>기허 자한·음허 도한 모두 + <b>구갈</b>에 더 좋고 허열에도. 부소맥·대조·모려와.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">15~30g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">외감 표증 금.</span></div></div></article>
+<article class="card " id="d72"><header><h3>지사약 총론</h3><div class="bgs"><span class="bg pg">교과서 925쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>삽장지사 → 구사·구리. 산삽수렴이 지사의 기초. 비위 허약 → 보비위약, 비신양쇠 오경설·노인허사 → 비신을 데움, 습열구리로 사기 쇠 → 청열조습약 병용. 사열치성에 장기 투여하면 유사.</li></ul></div></div></article>
+<article class="card " id="d73"><header><h3>가자</h3><div class="bgs"><span class="bg pg">교과서 925~927쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">사군자과 가자 또는 융모가자의 잘 익은 <b>열매</b>. 가자육, 외가자(밀기울로 구움).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 시고 떫으며 평 · 폐·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">염폐하기 · 이인</td><td>폐허천해<br>목이 쉼<br>실음(목소리가 안 나옴)</td></tr><tr><td class="ef">삽장지사</td><td>구사<br>탈항</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신맛으로 수렴, 쓴맛으로 기를 내림 → 폐·대장 → 삽장지사·염폐지해 + 하기강화.</li><li>수렴이 강해 담해·사리 초기 실사엔 부적. <span class="star">★</span> <b>염폐강화엔 생용, 삽장지사엔 외숙하고 씨 제거</b>.</li><li>허한구사 → 가리륵산(단미 외), 가자피산. 구해실성 → 생가자를 입에 머금음, 가자탕·가자청음음.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">외사 미해, 체내 습열적체 단미 X.</span></div></div></article>
+<article class="card mid" id="d74"><header><h3>육두구</h3><div class="bgs"><span class="bg pg">교과서 927~929쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">육두구과 육두구의 잘 익은 <b>씨</b>(씨껍질 제거). 외육두구(밀가루 반죽으로 구워 기름 제거).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 따뜻함 · 비·위·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">삽장지사</td><td>구사불지</td></tr><tr><td class="ef">온중행기</td><td>완복냉통<br>창만</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신온 방향 → 비위를 데우고 행기, 수렴 → 비위허한·기체 창만·구토·구사구리.</li><li>삽장조화 → 사리 초기·습열적체 금. 구우면 신산이 줄고 고삽 증가.</li><li><span class="star">★</span> 구사불지 3처방(본초강목) 모두 육두구 주약: 창만 심 → <b>목향</b>(행기소창), 위한복통 → <b>숙부자</b>(온중산한), 복통 매우 심 → <b>앵속각</b>(지통+고삽).</li><li>보익부정은 약함 → 인삼·황기·백출 등과 표본동치. 비허한 → 양장탕. 비신허한 <b>오경설사 → 보골지·오미자·오수유 → 사신환</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">습열하리, 음허화왕 금.</span></div></div></article>
+<article class="card mid" id="d75"><header><h3>오매</h3><div class="bgs"><span class="bg pg">교과서 929~931쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">장미과 매실나무의 덜 익은 열매를 <b>연기에 쬔 것</b>(훈매). 오매육, 초오매(식초), 오매탄.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">시고 떫으며 평 · 간·비·폐·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">염폐 · 삽장</td><td>폐허구해<br>비허 구사구리</td></tr><tr><td class="ef">생진</td><td>번열구갈</td></tr><tr><td class="ef">안회</td><td>회충으로 인한 구토·복통(회궐)</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>산감화음 → 생진지갈.</li><li><span class="star">★</span> <b>매우 셔서 회충이 신맛을 만나면 엎드림</b> → 안회의 좋은 약 → 회충 구토·복통, 최근 담도회충증.</li><li>폐허구해 → 일복산. 구사구리 → 고장환. 서열 번갈, 소갈 → 옥천환.</li><li><span class="star">★</span> 회궐 → 세신·촉초·부자·황련 → <b>오매환</b>.</li><li>초탄 → 지혈. 외용 → 사마귀·노육 제거.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~30g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">산렴 강 → 외감해수, 실열적체 사용 X.</span></div></div></article>
+<article class="card " id="d76"><header><h3>적석지</h3><div class="bgs"><span class="bg pg">교과서 931~933쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">규산염광물 <b>다수고령토</b>(규산알루미늄 함수화물). 단적석지(식초 반죽 → 달궈 가루).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 시고 떫으며 따뜻함 · 위·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">삽장지사 · 지혈</td><td>사리부지<br>탈항<br>붕루대하</td></tr><tr><td class="ef">외용: 생기렴창</td><td>궤양이 아물지 않음</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>질이 무거워 내려가고 산삽 → 하초를 굳힘. 흡착 → 독소 흡착, 점막 보호.</li><li><span class="star">★</span> 구사구리·탈항 → <b>우여량과 함께 → 적석지우여량탕</b>. 비위허한 하리·농혈 → 건강·갱미 → <b>도화탕</b>.</li><li>붕루 → 오적골. 외용 → 생기산.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">9~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">온성 수렴 → 하리 초기, 습열적체 금.</span></div></div></article>
+<article class="card mid" id="d77"><header><h3>앵속각</h3><div class="bgs"><span class="bg pg">교과서 933~935쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">양귀비과 양귀비의 성숙한 <b>삭과 껍질</b>(씨 제거). 초앵속각(식초), 밀앵속각.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">시고 떫으며 평 · 폐·신·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">염폐지해</td><td>폐허구해</td></tr><tr><td class="ef">삽장 · 고정지유</td><td>구사구리<br>신기불고 유정활설</td></tr><tr><td class="ef">지통</td><td>심복·근골의 모든 통증</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li><span class="star">★</span> <b>지통 효능이 현저</b>. 표치 약 → 사리·해수 초기 금, 많이·오래 X.</li><li>폐허구해 → 단미 가루, 본을 다스리지 못하므로 백출·산약·감초 등 보비익폐약과 표본동치. 오매 → 소백로산.</li><li>가자·육두구와 → 삽장고탈 증강, 인삼·백출 → 부정거사.</li><li><span class="star">★</span> <b>지해엔 밀자, 지사·지통엔 초자(식초)</b>. 약리: 모르핀·코데인 → 반복 사용 시 내성·성벽.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">사리·해수 초기 금.</span></div></div></article>
+<article class="card " id="d78"><header><h3>우여량</h3><div class="bgs"><span class="bg pg">교과서 935~937쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">갈철광의 일종인 분말상 광석 FeO(OH). 단우여량(달궈 식초).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 떫으며 평(약간 차가움) · 비·위·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">삽장지사</td><td>구사<br>구리<br>활설불금</td></tr><tr><td class="ef">수렴지혈</td><td>붕루<br>대하<br>변혈<br>혈리</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li><span class="star">★</span> <b>적석지와 비슷해 서로 상수</b> → 고삽 증강(적석지우여량탕). 수렴이 강해 실증엔 X. 질이 무거워 최생 → 임부 신중.</li><li>중초허한 → 계피·건강·백출. 붕루 → 적석지·관중탄·연방탄.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">9~15g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">실증 금, 임부 신중.</span></div></div></article>
+<article class="card " id="d79"><header><h3>석류피</h3><div class="bgs"><span class="bg pg">교과서 937~938쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">석류나무과 석류나무의 열매껍질. 석류탄.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">시고 떫으며 따뜻함 · 위·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">삽장지사 · 지혈</td><td>구사구리<br>탈항<br>붕루하혈</td></tr><tr><td class="ef">살충</td><td>회충<br>조충<br>충적복통</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>떫어 수렴 → 삽장지사·고붕지혈, 신맛 → 안회구충. 빈랑과 → 충적복통. 구리 습열 미진 → 황련·황백 → 황련탕.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">사리 초기 단미 X.</span></div></div></article>
+<article class="card " id="d80"><header><h3>저백피</h3><div class="bgs"><span class="bg pg">교과서 938~940쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">소태나무과 가죽나무의 주피를 제거한 <b>수피 또는 근피</b>. 부초저백피.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 떫으며 차가움 · 대장·위·간경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">청열조습 · 삽장</td><td>습열 구사구리<br>습열 적백대하</td></tr><tr><td class="ef">지혈</td><td>혈열붕루<br>변혈</td></tr><tr><td class="ef">살충</td><td>회충<br>창선</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>쓰고 차가워 기분의 습열을 맑히고, 차고 떫어 혈분을 수삽 → <b>지대·지사·지혈</b>. 사군자·무이·관중과 살충.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">비위허한, 신의 진음허로 인한 붕대, 적체 미진 이질 금.</span></div></div></article>
+<article class="card mid" id="d81"><header><h3>오배자</h3><div class="bgs"><span class="bg pg">교과서 940~943쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">옻나무과 붉나무·청부양·홍부양 잎에 <b>오배자면충이 기생해 만든 벌레집</b>(두배·각배).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">시고 떫으며 차가움 · 폐·신·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">염폐강화</td><td>폐허구해</td></tr><tr><td class="ef">삽장 · 고정</td><td>구사구리<br>탈항<br>유정활정</td></tr><tr><td class="ef">염한 · 지혈</td><td>자한도한<br>붕루하혈</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>탄닌 → 단백질 응고 → 수렴·지혈·항균. 외감 해수·습열적체 사리엔 부적.</li><li>폐 허열 담중대혈 → 오미자·앵속각·천문동·현삼. 구사구리 → 단미 볶아 가루. 유정 → 백복령·용골 → <b>비정옥쇄단</b>. 자한·도한 → 가루를 배꼽에.</li><li>외용 해독소종·수습렴창.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">3~6g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">산삽수렴 → 외감풍한 해수, 습열적체 사리 단용 금.</span></div></div></article>
+<article class="card " id="d82"><header><h3>삽정축뇨지대약 총론</h3><div class="bgs"><span class="bg pg">교과서 942~943쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>감삽, 간·신 → 하초를 고섭 → 유정·활정·소변빈삭·유뇨·소변백탁·대하. 신허 섭납 실조, 비신허약·하초습열 등 → 복방, 단순 수렴만으로는 효과 없음.</li></ul></div></div></article>
+<article class="card hot" id="d83"><header><h3>오미자</h3><div class="bgs"><span class="bg pg">교과서 943~946쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">오미자과 오미자의 잘 익은 <b>열매</b>. 초오미자(식초), 주오미자, 밀오미자.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">시고 달며 따뜻함 · 폐·심·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">염폐자신</td><td>폐허구해<br>담천</td></tr><tr><td class="ef">생진렴한</td><td>진상구갈<br>자한도한</td></tr><tr><td class="ef">삽정지사</td><td>신허 유정활정<br>오경설사<br>구사불지</td></tr><tr><td class="ef">영심안신</td><td>심허 심계<br>실면다몽</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>다섯 맛을 갖추었으나 <b>신맛이 주</b>, 따뜻하되 건조하지 않음 → 위로 폐기를 수렴, 아래로 신음을 자양.</li><li><span class="star">★</span> <b>염폐지해엔 생용, 익신고정엔 주초</b>, 초자(식초)하면 산삽수렴 강화.</li><li>폐허구해 → 오미자탕, 맥미지황환. 육미지황환 + 오미자 = <b>도기환</b>(신허천촉). 인삼·합개 → 폐신부족.</li><li><span class="star">★</span> 폐한 해수 → 선폐산한하는 <b>마황·세신</b>과 배합 → <b>"일산일수"</b>(하나는 흩고 하나는 거둠)의 상반상성 → 정천지해 = <b>소청룡탕</b>.</li><li><span class="star">★</span> 열로 기음 손상(심계·구갈·다한) → 인삼·맥문동 → <b>생맥산</b>.</li><li><span class="star">★</span> 비신허한 <b>오경설사</b> → 보골지·오수유·육두구 → <b>사신환</b>.</li><li>심음혈 부족 심계·실면 → 인삼·당귀·생지황·맥문동·산조인 → <b>천왕보심단</b>.</li><li>동공 산대엔 수렴 명목. 약리: 인삼 같은 적응원 작용, 간 보호.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">2~6g, 산제 1회 1~3g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">내유실열, 해수 초기, 마진 초발 금.</span></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>오미자가 들어가는 처방(생맥산·사신환·소청룡탕·도기환·천왕보심단), "일산일수".</li></ul></div></div></article>
+<article class="card mid" id="d84"><header><h3>연자육</h3><div class="bgs"><span class="bg pg">교과서 946~948쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">수련과 연꽃의 잘 익은 <b>씨</b>(연심 제거).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 떫으며 평 · 비·신·심경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보비지사</td><td>비허구사</td></tr><tr><td class="ef">익신고정</td><td>신허 유정<br>활설<br>대하</td></tr><tr><td class="ef">양심안신</td><td>허번<br>경계실면</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>단맛으로 보익, 떫은맛으로 고삽. 석련산(단미), 인삼·백출·산약 → <b>삼령백출산</b>.</li><li>사원자·토사자·녹용 → 유정. 백과·검실·금앵자 → 백대.</li><li>산조인·원지·복령 → <b>청심연자음</b>(심신불녕 불면·동계).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~15g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">중만비장, 대변조결 금.</span></div></div></article>
+<article class="card " id="d85"><header><h3>검인</h3><div class="bgs"><span class="bg pg">교과서 948~949쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">수련과 가시연꽃의 잘 익은 <b>씨</b>. 초검인. (필기: 연자육과 비교)</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 떫으며 평 · 비·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보비거습</td><td>비허 구사구리</td></tr><tr><td class="ef">익신고정</td><td>신기불고의 활정<br>소변불금<br>백대하</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li><span class="star">★</span> 효능이 <b>산약과 비슷</b>, 온화, 건조하지도 끈적하지도 않아 두 약을 배합. 차이: <b>산약은 보익이 강하고 폐를 보함, 검인은 수렴이 우수하고 비장을 보함</b>.</li><li>비허 설사 → 자생탕. <span class="star">★</span> 신허불고 → <b>금앵자와 배합 → 수륙이선단</b>, 금쇄고정환. 습열 황대 → 황백·차전자.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">9~15g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">외감 전후, 학질·이질·감적·변비 금.</span></div></div></article>
+<article class="card hot" id="d86"><header><h3>산수유</h3><div class="bgs"><span class="bg pg">교과서 949~951쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg hot">시험 최우선</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">층층나무과 산수유나무의 잘 익은 열매(<b>씨 제거</b>). 구례·봉화·이천 등. 주산수유.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">시고 떫으며 약간 따뜻함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">보익간신</td><td>간신휴손의 현훈<br>양위유정<br>요슬산랭</td></tr><tr><td class="ef">수렴고삽</td><td>활정유뇨<br>허한<br>붕루<br>대하</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신맛으로 수렴, 온윤으로 보함 → 간신 보익 + 삽정지한.</li><li><span class="star">★</span> <b>보양하면서 자음도 해 간신을 평보</b>(필기: 구기자와 비슷) → 양허·음허 막론. 감한자윤약과 → 음혈 보, 감온·신열약과 → 양기 보.</li><li>습열이 속에 있는 소변불리엔 금.</li><li>간신 정혈휴손 → 숙지황·산약 → 좌귀환·우귀환·<b>육미지황환</b>. 보골지·음양곽·토사자 → 신양허.</li><li>대한허탈 → 인삼·부자·황기·모려. 월경과다 → 아교.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g, 중용 30g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">명문화치 양강불위, 습열내온 소변불리 금.</span></div></div></article>
+<article class="card " id="d87"><header><h3>금앵자</h3><div class="bgs"><span class="bg pg">교과서 951~953쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">장미과 금앵자의 잘 익은 <b>열매</b>. 금앵자육(털·씨 제거). (필기: 하초)</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">시고 떫으며 평 · 신·방광·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">고정축뇨 · 지대</td><td>신허 유정활정<br>방광 약함 요빈<br>백대과다</td></tr><tr><td class="ef">삽장지사</td><td>비허 구사구리</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>오직 수렴 → 고정·축뇨·지대. <span class="star">★</span> 실화·실사 금.</li><li>검인과 → <b>수륙이선단</b>. 당삼·복령·백출·산약 → 구사구리.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">실화, 실사 금.</span></div></div></article>
+<article class="card mid" id="d88"><header><h3>상표초</h3><div class="bgs"><span class="bg pg">교과서 953~955쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">사마귀과 사마귀·좀사마귀·넓적배사마귀의 <b>알이 들어 있는 알집</b>을 찐 것. 염상표초.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 짜며 평 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">조양고정 · 축뇨</td><td>신허 양위<br>몽유<br>활정<br>요빈<br>백대과다</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>신과 방광은 표리 → 신이 튼튼하면 방광도 튼튼 → <b>유뇨·빈뇨에 현저</b>. 단미 → 임신 소변빈삭, <span class="star">★</span> <b>빈뇨와 소변불통 모두 조절</b>.</li><li>복분자·익지·금앵자 → <b>상표초산</b>(유뇨). 인삼·산조인·석창포·원지 → 활정·심신황홀.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">5~9g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허화왕, 방광유열 빈삭 금.</span></div></div></article>
+<article class="card " id="d89"><header><h3>복분자</h3><div class="bgs"><span class="bg pg">교과서 955~956쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">장미과 복분자딸기의 <b>채 익지 않은</b> 열매. 염복분자, 주복분자.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 시며 약간 따뜻함 · 신·방광경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">익신고정 · 축뇨</td><td>신허 양위<br>몽유<br>활정<br>요빈<br>대하과다</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li><span class="star">★</span> 신양을 보하면서 <b>음을 상하는 폐단이 없고</b>, 고삽하되 <b>응체하지 않음</b> → 하원 봉장.</li><li>사원자·산수유·검인 → 몽유활정. 상표초·익지·금앵자 → 유뇨. 상표초·익지·토사자·오미자·보골지 → 오자연종환.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">6~12g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">신허유화 소변단삽 금.</span></div></div></article>
+<article class="card mid" id="d90"><header><h3>해표초 (오적골)</h3><div class="bgs"><span class="bg pg">교과서 956~958쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">갑오징어과 갑오징어 또는 무침오적의 <b>뼈(골상각)</b>. 이명 <b>오적골</b>. 탄산칼슘 80% 이상.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">짜고 떫으며 따뜻함 · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">수렴지혈</td><td>폐위출혈<br>붕루</td></tr><tr><td class="ef">고정지대</td><td>유정<br>적백대하</td></tr><tr><td class="ef">제산지통</td><td>위통<br>신물을 토함</td></tr><tr><td class="ef">수습렴창</td><td>습진습창<br>궤양 고름</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li><span class="star">★</span> 부녀 간신부족·충임맥 불고의 <b>붕루·대하 → 부인과 요약</b>. 남자 유정엔 보좌.</li><li><span class="star">★</span> 위산과다 위통·토산 → <b>위산을 억제</b>해 통증 제거 → 단미 또는 <b>패모와 병용</b>(필기: 3:1). 약리: 탄산칼슘 → 제산제.</li><li>붕루·월경과다 → 생황기·산수유·오배자·천초 → <b>고충탕</b>. 대하 → 백지 → 백지산.</li><li>온삽 → 상음조열, 오래 먹으면 변비 → 윤장약 배합.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">5~9g, 산제 1회 1.5~3g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허다열 금.</span></div></div></article>
+<div class="box">
+<h3>18장 비교 한눈에</h3>
+<table class="tb">
+<thead><tr><th>묶음</th><th>포인트</th></tr></thead>
+<tbody>
+<tr><td>부소맥 vs 마황근</td><td>둘 다 자한·도한<br>부소맥: 익기제열 → 골증노열에도<br>마황근: 수렴만, 표사 금</td></tr>
+<tr><td>적석지 + 우여량</td><td>상수 → 적석지우여량탕 (구사구리·탈항)</td></tr>
+<tr><td>검인 vs 산약</td><td>검인: 수렴 우수, 비 보<br>산약: 보익 강, 폐 보</td></tr>
+<tr><td>검인 + 금앵자</td><td>수륙이선단</td></tr>
+<tr><td>사신환</td><td>보골지 · 오미자 · 오수유 · 육두구 → 비신허한 오경설사</td></tr>
+<tr><td>생용 vs 포제</td><td>가자: 염폐강화 생용 / 삽장 외숙<br>오미자: 염폐 생용 / 익신고정 주초<br>앵속각: 지해 밀자 / 지사·지통 초자</td></tr>
+<tr><td>회충 관련</td><td>오매(안회, 오매환) · 석류피(살충) · 저백피(살충)</td></tr>
+<tr><td>위산과다</td><td>해표초(오적골) + 패모</td></tr>
+</tbody></table>
+</div>
+<h2 class="ch" id="ch5">19장 용토약 (토하게 하는 약)</h2><p class="chsub">교과서 959~965쪽 · 녹음 없음 (교재 밑줄 기준)</p>
+<article class="card mid" id="d91"><header><h3>용토약 총론</h3><div class="bgs"><span class="bg pg">교과서 959쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>구토를 일으키거나 촉진(<b>최토약</b>). 내경 "높은 곳에 있는 것은 토하게 한다" → 인체 <b>상부(인후·흉격·위완)</b>에 독물·숙식·담연이 정체 → 토법으로 사기를 제거. (필기: 사기가 위쪽에 있을 때)</li><li>독물을 잘못 먹어 아직 흡수 전, 숙식 정체로 완부창만, 담연이 막아 중풍·호흡곤란·전간발광.</li><li>대부분 <b>준렬하고 독성</b> → 부작용. <b>기가 장실하고 사가 실한</b> 병증에만. 체질허약·소아·부녀 태산 전후·실혈 두현·심계·노수천해엔 금.</li><li>소량부터 점차 증량. 복용 후 뜨거운 물을 많이 마시거나 깃털로 인후를 자극해 구토를 도움.</li><li><span class="star">★</span> <b>구토가 멎지 않을 때 해독법</b>(필기: 각각의 해독법): 장자화 — <b>얼음물/찬물</b>을 마시면 해독. <b>여로</b>로 토해 멎지 않으면 <b>총백탕</b>. <b>광물성 약</b>(담반 등) → <b>감초·관중</b>. <b>초목</b>(과체 등) → <b>사향</b>.</li><li>토한 뒤 안정, 소화 어려운 음식 금지, 유동식으로 위기 회복. 위기를 손상 → 허약자, 토혈·객혈 병력, 애격반위, 임부 금.</li></ul></div>
+<div class="blk exam"><div class="bt">출제 예상</div><ul><li>용토약 해독법 짝짓기(여로→총백탕, 광물→감초·관중, 초목→사향).</li></ul></div></div></article>
+<article class="card mid" id="d92"><header><h3>과체</h3><div class="bgs"><span class="bg pg">교과서 960~961쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">박과 참외의 <b>열매꼭지</b>.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 차가우며 <b>독이 있음</b> · 비·위경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">용토담식</td><td>열담<br>숙식</td></tr><tr><td class="ef">흡비중 · 거습열</td><td>황달<br>습열두통</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>오직 <b>용토</b>에만. 열담 → 전간발광·후비천식·번조불면 / 숙식 정류 / 독물 오식 → 최토.</li><li><b>가루를 코에 불어넣으면</b> 습열을 끌어냄 → 황달(황수가 흐름).</li><li>표치법 → 허약·심질환 X. <span class="star">★</span> 과량 복용으로 구토가 멎지 않으면 <b>사향 0.1~0.5g</b>.</li><li>적소두·향시 → <b>과체산</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">2.5~5g, 환·산. 외용 취비 적량.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">체허, 실혈, 상부에 실사가 없으면 금.</span></div></div></article>
+<article class="card mid" id="d93"><header><h3>상산</h3><div class="bgs"><span class="bg pg">교과서 961~963쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">범의귀과 상산의 <b>뿌리</b>. 주상산, 초상산. (필기: 말라리아)</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 매우며 차가우며 <b>독이 있음</b> · 폐·간·심경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">용토담음</td><td>흉중 담음적취</td></tr><tr><td class="ef">절학 <span class="star">★</span></td><td>여러 종류의 <b>학질(말라리아)</b></td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>흉중의 담수를 토하고 협하의 담음을 몰아냄. <span class="star">★</span> 최근엔 토법을 잘 쓰지 않고 <b>학질</b>에 쓰며, 부작용을 줄이려 반하·진피 등 화위강역약 배합.</li><li><span class="star">★</span> <b>촉칠</b>(상산의 싹·잎)은 성미·효능이 같으나 용토가 더 강하고 <b>항학 작용은 상산보다 우수</b>.</li><li><span class="star">★</span> <b>생용하면 최토 맹렬, 식초로 볶으면 더 심함, 술로 찌면 완화</b> → 학질엔 <b>주제(술로 법제)</b>.</li><li>감초·백밀 → 최토. 초과·빈랑·후박 → 절학칠보산.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">5~10g, 용토엔 생품, 학질엔 주초.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">정기가 상했거나 오래 앓아 허약한 사람 신중.</span></div></div></article>
+<article class="card " id="d94"><header><h3>담반</h3><div class="bgs"><span class="bg pg">교과서 963~964쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">황산염류 광물 담반 결정체, 또는 인공 <b>함수황산동(CuSO4·5H2O)</b>.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">시고 매우며 차가우며 <b>독이 있음</b> · 간·담경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">용토 <span class="star">★</span></td><td>풍담옹색 후비·후풍·전간<br>독물 오식</td></tr><tr><td class="ef">해독수습</td><td>구창<br>아감<br>풍안적란</td></tr><tr><td class="ef">식창거부</td><td>악창불렴<br>노육</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>내복하면 풍담을 강렬하게 용토, 외용하면 조습수렴·식창거부.</li><li>열담 후비 → 백강잠 가루 코에 → 이성산.</li><li><span class="star">★</span> <b>최토엔 생용, 외용엔 하소(단용)</b>.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">내복 0.1~0.3g(따뜻한 물에 녹여), 외용 적량.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">유독 → 허약자 금.</span></div></div></article>
+<article class="card " id="d95"><header><h3>여로</h3><div class="bgs"><span class="bg pg">교과서 964~965쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">백합과 참여로 또는 박새의 <b>뿌리줄기·뿌리</b>.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">쓰고 매우며 차가우며 <b>독이 있음</b> · 폐·위·간경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">용토</td><td>담연용성<br>독물 오식</td></tr><tr><td class="ef">살충</td><td>개선<br>모기·파리·이 등</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>풍담을 토하게 해 막힌 것을 엶 → 중풍 담옹·전간의 <b>구급약</b>. 외용 살충지양.</li><li><span class="star">★</span> <b>독성이 강렬</b> → 내복 시 세심한 주의. 과체·방풍 → 삼성산.</li><li>(참고: 백작약 카드 — 여로는 작약과 <b>반(反)</b>)</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">0.3~0.9g, 환·산. 외용 적량.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">내복 신중, 체약자·실혈·<b>임부</b> 금. 약리: 혈압을 지속적으로 낮춤.</span></div></div></article>
+<h2 class="ch" id="ch6">20장 외용약</h2><p class="chsub">교과서 966~980쪽 · 녹음 없음 (교재 밑줄 기준)</p>
+<article class="card mid" id="d96"><header><h3>외용약 총론</h3><div class="bgs"><span class="bg pg">교과서 966쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>주로 몸 밖에 쓰는 약(내복도 있음). 해독소종·화부배농·생기렴창·살충지양 → 옹저창양, 개선, 외상, 사충교상, 오관질환.</li><li><span class="star">★</span> 대부분 <b>독성</b> → 신중. <b>외용할 때는 포제 후 사용, 내복할 때는 환·산제로 용량에 주의</b>해 중독을 막음.</li></ul></div></div></article>
+<article class="card mid" id="d97"><header><h3>유황</h3><div class="bgs"><span class="bg pg">교과서 966~968쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">원소광물 유황 또는 유황 함유 물질을 가공한 결정(황 98% 이상).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">시고 따뜻하며 <b>독이 있음</b> · 신·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">살충지양</td><td>개선<br>습진<br>피부소양</td></tr><tr><td class="ef">장양통변</td><td>신화쇠미<br>허랭변비</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li><span class="star">★</span> 포제: 외용엔 잡질만 제거, <b>내복엔 유황 100kg + 두부 200kg을 함께 삶아</b> 두부가 흑색·흑록색이 되면 꺼내 씻고 두부는 버림.</li><li>독으로 독을 공격 → 피부병. 내복하면 보화조양·거한통변 → 양허음한.</li><li>경분·웅황·고반·용뇌 → 유황산. 신양허쇠 → 단미 → 금액단. 부자·육계·침향·흑석 → 흑석단. 허랭변비 → 반하 → 반류환.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">내복 1~3g 환·산, 외용 적량.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">음허화왕, <b>임부</b> 금. 효과를 보면 중지, 오래 복용 X.</span></div></div></article>
+<article class="card " id="d98"><header><h3>비석</h3><div class="bgs"><span class="bg pg">교과서 968~970쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">산화물류 광물 비화(Arsenolite), 대개 비소 광석 가공품. 홍신석(주로 약용)·백신석. 토기에 진흙으로 밀봉해 붉게 달궈 극세말.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 시며 열하며 <b>독이 있음</b> · 폐·장·위경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">식창거부 · 살충</td><td>나력<br>악창 썩은 살<br>치창<br>주마아감<br>선질</td></tr><tr><td class="ef">겁담평천 · 절학</td><td>한담 효천<br>학질</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>대독 → 양을 넘기거나 잘못 먹으면 생명 위험. 외용 강렬한 부식, 내복 한담 제거.</li><li><span class="star">★</span> 내복 시 <b>녹두·두부와 함께 끓인 뒤</b> 사용, 환제엔 극소량, 병이 나으면 즉시 중지, 장복 X, <b>임부 금</b>.</li><li>담두시 → 자금단(한담효천). 유황·녹두 → 절학환.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">외용 적량, 내복 1회 <b>1~4mg</b>.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">대독 → 체약자·임부 금. 치사량 60~200mg.</span></div></div></article>
+<article class="card mid" id="d99"><header><h3>웅황</h3><div class="bgs"><span class="bg pg">교과서 970~972쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">황화광물 <b>계관석</b>(이황화비소 As2S2 90% 이상). 웅황분은 <b>수비법</b>으로.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 따뜻하며 <b>독이 있음</b> · 간·대장경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">공독조습살충</td><td>옹저정창<br>개선<br>충독·뱀교상<br>매창<br>마풍<br>충적복통</td></tr><tr><td class="ef">거담절학정경</td><td>효천<br>학질<br>경간<br>파상풍</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>해독살충·조습거담 → <b>외과의 요약</b>(주로 외용). 내복은 신중, 장복 X.</li><li><span class="star">★</span> <b>불로 달구면(하) 산화비소로 변해 독 → 사람을 죽임</b>. 웅황정이 최상품.</li><li>명반 → 이미발독산, 사향·유향·몰약 → 성소환(옹저), 오령지 → 웅황산(뱀교상), 매창 → 행인·경분 가루 + 돼지 쓸개즙.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">외용 적량, 내복 0.15~0.3g 환·산.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v"><span class="star">★</span> <b>탕제에 넣지 않음</b>, 대량·지속 복용 절대 X, 음허혈허·임부 금.</span></div></div></article>
+<article class="card " id="d100"><header><h3>경분</h3><div class="bgs"><span class="bg pg">교과서 972~974쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">할로겐화광물 감홍을 승화법으로 만든 <b>염화제일수은(Hg2Cl2)</b>. 빛에 회색으로 변함.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 차가우며 <b>독이 있음</b> · 간·신경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">공독살충</td><td>창양궤란<br><b>매창</b><br>개선<br>주사비<br>진창</td></tr><tr><td class="ef">이수통변</td><td>수종<br>고창</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>외용 → 살충지양·공독 → 외과 요약. 내복 → 대소변을 통해 수종.</li><li>독성 강렬 → 외용 위주, 내복은 신중, 과량·장기 X, 임부 금.</li><li>황백·합분·단석고 → 합분산(황수창). 대극·감수·원화 → 주거환(수종).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">외용 적량, 내복 1회 0.06~0.15g, 하루 2회 이내, 환·산·캡슐. <span class="star">★</span> <b>물에 달이면 독성이 강해져 탕제에 넣지 않음</b>.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">체약자·임부 금.</span></div></div></article>
+<article class="card " id="d101"><header><h3>연단</h3><div class="bgs"><span class="bg pg">교과서 974~975쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v"><b>납(鉛)</b>을 가공한 정제품, 사산화연(Pb3O4) 95% 이상.</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">맵고 짜며 약간 차가우며 <b>독이 있음</b> · 심·비·간경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">외용: 발독수렴 · 염창생기</td><td>옹저창양<br>습진개선<br>궤양불렴<br>황수습창<br>호취(액취)</td></tr><tr><td class="ef">내복: 추담진경 · 공독절학</td><td>경간전광<br>학질</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li>기름과 조화해 고약 → 외과 질환의 주약(발독·수렴·생기).</li><li>포제: 물로 헹궈 연분 제거, 모래는 수비법으로 제거, 문화로 볶아 열독 제거.</li><li>내복은 극히 드물게 → <b>납중독</b> 주의. 시호가용골모려탕(추담진경).</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">외용 적량, 내복 1회 0.3~0.6g.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">과량·장복 X, 납 축적 방지, 허약 체질 복용 금.</span></div></div></article>
+<article class="card " id="d102"><header><h3>노감석</h3><div class="bgs"><span class="bg pg">교과서 976~977쪽</span><span class="bg rc none">⏱ 녹음 없음</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">탄산염광물 <b>능아연석</b>(ZnCO3) 위주. 혀에 붙음(인습성). 단노감석 — <b>단쉬법</b>(붉게 달궈 물에 담그기 반복, 현탁액의 침전물 사용).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 평 · 간·비·폐경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">해독명목퇴예</td><td>목적종통<br>눈꺼풀 짓무름<br>예막·노육 (필기: 눈)</td></tr><tr><td class="ef">수습지양렴창</td><td>피부습양<br>궤양불렴<br>농수 (필기: 피부)</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li><span class="star">★</span> <b>오직 외용</b> → 명목퇴예, 안과 질환에 상용(점안약). 수습생기·방부렴창.</li><li>현명분 → 신화산, 해표초·편뇌 → 지루산, 주사·붕사·사향·용뇌 → 광명단.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">외용 적량, 점안엔 수비.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v"><b>내복하지 않음</b>, 오직 외용.</span></div></div></article>
+<article class="card mid" id="d103"><header><h3>섬수</h3><div class="bgs"><span class="bg pg">교과서 977~980쪽</span><span class="bg rc none">⏱ 녹음 없음</span><span class="bg mid">중요</span></div></header><div class="cb">
+<div class="kv lab"><span class="k">기원</span><span class="v">두꺼비과 두꺼비 또는 흑광섬서의 <b>독선(이후선·피부선) 분비물</b>. 섬수분, 주섬수, 유섬수(<b>우유</b>).</span></div>
+<div class="kv lab"><span class="k">성미·귀경</span><span class="v">달고 매우며 따뜻하며 <b>독이 있음</b> · 심·위경</span></div>
+<div class="blk eff"><div class="bt">효능 → 주치</div><table class="et"><thead><tr><th>효능</th><th>주치(어디에 쓰나)</th></tr></thead><tbody><tr><td class="ef">해독소종 · 지통</td><td>옹저정창<br>인후종통<br>암종<br>나력<br>각종 통증</td></tr><tr><td class="ef">개규벽예</td><td>사기창만<br>곽란복통<br><b>토사신혼</b></td></tr><tr><td class="ef">소적</td><td>소아감적</td></tr></tbody></table></div>
+<div class="blk book"><div class="bt">교재 밑줄 핵심</div><ul><li><span class="star">★</span> <b>외과 상용 요약</b> — 내복·외용 막론 강한 공독소종·지통. 벽예통규 → 서습예탁 토사복통·신지혼미 → <b>성신회소</b>.</li><li>신산·대독 → 많이·오래 X, <b>임부 금</b>.</li><li>섬수환(웅황·고반·사향·주사), <b>육신환</b>(우황·웅황·사향·빙편·진주 → 인후종통).</li><li>양호한 <b>마취지통</b> → 치통(아통일립환), 수술 점막 마취. 약리: 강심(디기탈리스 유사, 축적 없음), 국소마취(코카인의 30~60배), 항암.</li></ul></div>
+<div class="kv lab"><span class="k">용량·용법</span><span class="v">내복 0.015~0.03g 환·산, 외용 적량.</span></div>
+<div class="kv lab warn"><span class="k">사용 주의</span><span class="v">독 → 내복 신중, <b>임부 금, 외용 시 눈에 들어가지 않게</b>.</span></div></div></article>
+<div class="box">
+<h3>19·20장 비교 한눈에</h3>
+<table class="tb">
+<thead><tr><th>구분</th><th>포인트</th></tr></thead>
+<tbody>
+<tr><td>독이 있는 약</td><td>19장: 과체·상산·담반·여로 모두<br>20장: 유황·비석·웅황·경분·연단·섬수 (노감석은 독 표기 없음, 오직 외용)</td></tr>
+<tr><td>탕제에 넣지 않음</td><td>웅황 · 경분(물에 달이면 독성 증가)</td></tr>
+<tr><td>오직 외용</td><td>노감석</td></tr>
+<tr><td>절학(학질)</td><td>상산(촉칠 더 강함) · 비석 · 웅황 · 연단 · (18장 별갑)</td></tr>
+<tr><td>포제 특이</td><td>유황: 두부와 삶음<br>웅황·연단: 수비법<br>노감석: 단쉬법<br>섬수: 우유<br>상산: 술로 찌면 완화 / 식초로 볶으면 더 강함<br>담반: 최토 생용 / 외용 하소</td></tr>
+<tr><td>주요 성분</td><td>비석: 비소 / 웅황: 이황화비소 / 경분: 염화제일수은 / 연단: 사산화연 / 노감석: 탄산아연 / 담반: 황산구리</td></tr>
+</tbody></table>
+</div>
+<h2 class="ch" id="ch7">출제 예상 — 비교·공통점·모두 고르기 연습</h2><p class="chsub">녹음에서 길게 설명한 약재와 교재 비교 문단 위주로 뽑음</p>
+<div class="box">
+<h3>🎯 녹음 기준 최우선 암기 목록</h3>
+<ol>
+<li><b>인삼</b> — 대보원기(인삼에만 쓰는 말), 독삼탕(냉복), 삼부탕, 생맥산, 양의고, 사군자탕, 삼령백출산, 보중익기탕, 안신증지(허증) vs 석창포(실증), 노두 제거, 본초신편 배합표.</li>
+<li><b>감초</b> — 국로·조화백약, 자감초탕(맥결대), 감맥대조탕(감초가 주약, 장조증의 '조'는 조급할 조), 작약감초탕(작약과 상수, 2:1), 감길탕, 감두탕, 해수에 한열허실·유담무담 막론, 중만·수종 주의.</li>
+<li><b>녹용</b> — 기원 3종, 골질화 여부, 보신양·익정혈, 순양, 부자·육계와 비교(보양+생정 vs 부양+거한), 녹각·녹각교·녹각상 차이.</li>
+<li><b>사향</b> — 수컷 분비물, 개규성신·활혈산결·지통·최산, 사향 vs 우황, 0.03~0.1g, 임부 금기.</li>
+<li><b>석창포 · 용뇌 · 소합향</b> — 활담개규·총명탕 / 울화·청열지통·사향의 좌약 / 한폐·소합향원.</li>
+<li><b>대조</b> — 강삼조이(영위조화), 십조탕, 산조인과 비교.</li>
+<li><b>두충·속단·보골지·구척</b> — 강근골 vs 속근골, 안태, 파고지, 사초, 구척 vs 두충 vs 파극천.</li>
+<li><b>익지</b> — 비·신(비 먼저), 섭연, 사인과 비교, 축천환, 염수초.</li>
+<li><b>당귀</b> — 부위별(두·신·미)·포제별(주초·토초·초탄), 혈중기약, 혈병의 요약.</li>
+</ol>
+</div>
+
+<div class="box">
+<h3>✍️ 예상 문제 (중간고사 스타일 — 비교·공통점·모두 고르기)</h3>
+<p class="small">답을 먼저 떠올린 뒤 펼쳐 보세요.</p>
+
+<div class="q">1. 다음 중 <b>사향과 우황의 공통점</b>을 모두 고르면?<br>① 개규하는 요약 ② 성질이 따뜻함 ③ 외과 창양의 좋은 약 ④ 어혈응체에 씀 ⑤ 활담정경
+<details><summary>정답 보기</summary>①, ③ — 우황은 차갑고(청심활담·청열해독), 어혈응체에는 사향만 씀. 활담정경은 우황.</details></div>
+
+<div class="q">2. 개규약 중 <b>탕제(수전복)로 쓸 수 있는</b> 약은?
+<details><summary>정답 보기</summary>석창포(3~9g, 후하). 사향·용뇌·소합향·안식향은 환·산제.</details></div>
+
+<div class="q">3. <b>한폐·열폐 모두</b>에 쓸 수 있다고 교재에 나온 약을 모두 고르면? ① 사향 ② 용뇌 ③ 소합향 ④ 안식향
+<details><summary>정답 보기</summary>① 사향(청열약 배합 → 양개제, 거한약 배합 → 온개제), ② 용뇌(약효가 약해 열폐·한폐 모두). 소합향·안식향은 온개 → 열폐 금.</details></div>
+
+<div class="q">4. 인삼과 배합해 <b>기를 끌어올리려면</b>? <b>건비</b>하려면? <b>기침을 멎게</b> 하려면? (본초신편)
+<details><summary>정답 보기</summary>승마·시호 / 복령·백출 / 박하·소엽.</details></div>
+
+<div class="q">5. 처방과 구성을 짝지으시오: 삼부탕 · 생맥산 · 양의고 · 독삼탕
+<details><summary>정답 보기</summary>삼부탕 = 인삼+부자 / 생맥산 = 인삼+맥문동+오미자 / 양의고 = 인삼+숙지황 / 독삼탕 = 인삼 단미.</details></div>
+
+<div class="q">6. 감초가 <b>주약</b>으로 들어가는 처방은?
+<details><summary>정답 보기</summary>감맥대조탕(감초 + 소맥 + 대조) — 장조증.</details></div>
+
+<div class="q">7. 감초·대조·봉밀의 <b>공통점</b>을 모두 고르면? ① 단맛 ② 완화 작용 ③ 습이 많으면 중만 주의 ④ 폐로 들어가 윤폐지해 ⑤ 영위 조화
+<details><summary>정답 보기</summary>①, ②, ③ — 윤폐지해는 감초·봉밀, 영위조화는 대조(+생강).</details></div>
+
+<div class="q">8. 녹용이 부자·육계와 다른 점은?
+<details><summary>정답 보기</summary>녹용은 감온유윤하고 작용이 완만하며 보양하면서 생정(정수휴허에도 사용). 부자·육계는 신열강조하고 빠르며 거한(부양), 정수부족엔 부적합.</details></div>
+
+<div class="q">9. 보하는 힘이 강한 순서로: 녹각 · 녹각교 · 녹용 · 녹각상
+<details><summary>정답 보기</summary>녹용 > 녹각교 > 녹각 > 녹각상. (녹각교는 지혈, 녹각상은 수렴 — 삽정·지혈·염창)</details></div>
+
+<div class="q">10. <b>안태</b> 효능이 있는 약을 모두 고르면? ① 두충 ② 속단 ③ 골쇄보 ④ 백출 ⑤ 사향
+<details><summary>정답 보기</summary>①, ②, ④ — 골쇄보는 속단과 비슷하지만 안태가 없음. 사향은 오히려 최산(임부 금기).</details></div>
+
+<div class="q">11. 두충과 속단의 차이를 쓰시오.
+<details><summary>정답 보기</summary>두충: 강근골(영양을 넣어 강하게), 오직 신을 보하는 효능이 강해 신허요통에 최고, 혈압 강하. 속단: 속근골(끊어진 것을 이음)·활혈, 상과의 요약, 보하되 체하지 않고 통하되 새지 않으며 온하되 조하지 않음.</details></div>
+
+<div class="q">12. 보골지와 속단의 성질 차이(조燥 여부)는?
+<details><summary>정답 보기</summary>속단은 따뜻하되 건조하지 않음. 보골지는 온조 → 음허유화·대변조결 금.</details></div>
+
+<div class="q">13. 털이 많아 <b>사초(모래로 볶기)</b>하는 약을 고르면? ① 구척 ② 골쇄보 ③ 선복화 ④ 두충
+<details><summary>정답 보기</summary>①, ②, ③.</details></div>
+
+<div class="q">14. 익지와 사인의 공통점과 차이는?
+<details><summary>정답 보기</summary>공통: 생강과, 온비개위, 비위허한 설사. 차이: 사인은 쾌체행기(소화제), 익지는 산한(따뜻하게) + 섭연·고정축뇨 → 복냉 창통이 심하면 사인 배합.</details></div>
+
+<div class="q">15. 토사자에는 있고 사원자에는 없는 효능은?
+<details><summary>정답 보기</summary>지사(비경으로 들어감). 둘 다 보신고정·양간명목.</details></div>
+
+<div class="q">16. 성욕 촉진·음위 치료 효능이 강한 순서로: 합개 · 해마 · 음양곽
+<details><summary>정답 보기</summary>음양곽 > 해마 > 합개. (해마는 "합개보다 강하고 사상자·음양곽보다 약함")</details></div>
+
+<div class="q">17. 바다에서 나지만 <b>성질이 따뜻한</b> 약은?
+<details><summary>정답 보기</summary>해마(감온). (해구신은 함열)</details></div>
+
+<div class="q">18. 사상자: 내복 시 효능과 외용 시 효능을 구분하시오.
+<details><summary>정답 보기</summary>내복(주초) → 온신조양: 양위·궁랭불잉·한습대하·습비요통. 외용(생용) → 조습살충: 음양대하·습진·개선·피부소양.</details></div>
+
+<div class="q">19. 당귀의 부위·포제별 효능을 짝지으시오: 당귀두 · 당귀신 · 당귀미 · 주초 · 토초 · 초탄
+<details><summary>정답 보기</summary>당귀두 = 지혈(보통 제거) / 당귀신 = 보혈 / 당귀미 = 활혈거어·파혈 / 주초 = 활혈 증강 / 토초 = 혈허 변당 / 초탄 = 지혈.</details></div>
+
+<div class="q">20. 해구신과 녹용의 공통점·차이는?
+<details><summary>정답 보기</summary>공통: 동물성, 장양보정. 차이: 녹용이 약효가 훨씬 강함, 해구신은 대열 → 양위정냉. 해구신은 신경만.</details></div>
+
+<div class="q">21. 육종용과 쇄양 비교: 조양이 강한 것은? 윤장이 좋은 것은?
+<details><summary>정답 보기</summary>조양(흥양) = 쇄양 / 윤장·익정양혈 = 육종용(노인 변비).</details></div>
+
+<div class="q">22. 맥문동과 천문동: 위음에 쓰지 않는 것은? 신음허에 쓰지 않는 것은?
+<details><summary>정답 보기</summary>위음 → 천문동 X / 신음허 → 맥문동 X.</details></div>
+
+<div class="q">23. "보하되 끈적·체하지 않는다"는 특징이 교재에 적힌 약을 모두 고르면? ① 산약 ② 하수오 ③ 숙지황 ④ 옥죽 ⑤ 여정실
+<details><summary>정답 보기</summary>①, ②, ④, ⑤ — 숙지황은 점니(사인 배합).</details></div>
+
+<div class="q">24. 사신환의 구성 약물은?
+<details><summary>정답 보기</summary>보골지 · 오미자 · 오수유 · 육두구 (비신허한 오경설사). 이신환 = 보골지 + 육두구.</details></div>
+
+<div class="q">25. 용토약을 먹고 구토가 멎지 않을 때: 여로 → ? / 광물성 약 → ? / 초목 → ?
+<details><summary>정답 보기</summary>총백탕 / 감초·관중 / 사향.</details></div>
+
+<div class="q">26. 탕제에 넣지 않는 외용약을 고르면? ① 웅황 ② 경분 ③ 유황 ④ 노감석
+<details><summary>정답 보기</summary>①, ② (경분은 물에 달이면 독성 증가). 노감석은 내복 자체를 하지 않음.</details></div>
+</div>
+</main>
+</div>
+</body>
+</html>
