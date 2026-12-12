@@ -176,6 +176,15 @@
   .keys{ font-size:12px; color:#55555b; text-align:center; }
   .keys kbd{ border:1px solid var(--line); border-radius:4px; padding:1px 5px; font-family:inherit; color:var(--muted); }
 
+  .toast{
+    position:fixed; left:50%; bottom:80px; transform:translateX(-50%) translateY(10px);
+    background:var(--panel2); border:1px solid var(--line); color:var(--text);
+    padding:10px 16px; border-radius:12px; font-size:13px; opacity:0; pointer-events:none;
+    transition:all .3s; max-width:90vw; text-align:center; line-height:1.5; z-index:20;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  .icon-btn.on{ color:var(--accent); }
+
   @media (max-width:420px){
     .grid4{ grid-template-columns:repeat(2, 1fr); }
     .controls{ gap:16px; }
@@ -240,12 +249,15 @@
 
   <input class="task" id="task" placeholder="지금 할 일을 적어보세요" maxlength="60">
 
-  <div class="keys"><kbd>Space</kbd> 시작/정지 · <kbd>R</kbd> 초기화 · <kbd>S</kbd> 건너뛰기 · <kbd>+</kbd> 5분 추가 · <kbd>↑</kbd><kbd>↓</kbd> 시간 조절 · <kbd>F</kbd> 전체화면</div>
+  <div class="keys"><kbd>Space</kbd> 시작/정지 · <kbd>R</kbd> 초기화 · <kbd>S</kbd> 건너뛰기 · <kbd>+</kbd> 5분 추가 · <kbd>↑</kbd><kbd>↓</kbd> 시간 조절 · <kbd>F</kbd> 전체화면 · <kbd>P</kbd> 미니 창</div>
 </main>
 
 <footer>
   <div class="stats">오늘 완료 <b id="statPomo">0</b>회 · 집중 <b id="statMin">0</b>분</div>
   <div class="icons">
+    <button class="icon-btn" id="pipBtn" title="미니 창 · 항상 위 (P)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor" stroke="none"/></svg>
+    </button>
     <button class="icon-btn" id="fullscreen" title="전체화면 (F)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
     </button>
@@ -254,6 +266,8 @@
     </button>
   </div>
 </footer>
+
+<div class="toast" id="toast"></div>
 
 <!-- 설정 -->
 <div class="overlay" id="overlay">
@@ -334,6 +348,7 @@
   let cycle = store.get('pomo.cycle', 0);   // 현재 세트에서 완료한 집중 횟수 누계
   let msgIdx = 0, rafId = null, lastLit = -1;
   let dragFrac = null;
+  let pip = null, pipEls = null;
   const PRESETS = { focus: [25, 30, 50, 60, 90], short: [5, 10, 15], long: [20, 30] };
 
   // ---------- 요소 ----------
@@ -411,6 +426,14 @@
     if (timeEl.textContent !== t) timeEl.textContent = t;
     document.title = `${t} · ${LABEL[mode]}`;
     ringWrap.classList.toggle('warn', running && remaining <= 60000 && remaining > 0);
+
+    if (pipEls){
+      pipEls.ring.style.strokeDashoffset = C * (1 - frac);
+      pipEls.head.setAttribute('cx', 170 + R * Math.sin(a));
+      pipEls.head.setAttribute('cy', 170 - R * Math.cos(a));
+      pipEls.head.style.opacity = frac > 0.002 ? 1 : 0;
+      if (pipEls.time.textContent !== t) pipEls.time.textContent = t;
+    }
   }
 
   function renderStatic(){
@@ -447,6 +470,13 @@
     presetsEl.classList.toggle('locked', running);
     ringWrap.classList.toggle('editable', !running);
     $('adjHint').textContent = running ? '' : '링을 드래그하거나 시간을 클릭해서 바로 바꿀 수 있어요';
+
+    if (pipEls){
+      pipEls.doc.body.dataset.mode = mode;
+      pipEls.label.textContent = EN[mode];
+      pipEls.msg.textContent = msgEl.textContent;
+      pipEls.play.innerHTML = running ? ICON_PAUSE : ICON_PLAY;
+    }
 
     $('statPomo').textContent = stats.pomos;
     $('statMin').textContent = stats.focusMin;
@@ -533,6 +563,100 @@
     total += ADD;
     if (running) endAt += ADD; else remaining += ADD;
     if (!running) render(); renderStatic();
+  }
+
+  // ---------- 미니 창 (Document Picture-in-Picture) ----------
+  // 숨은 탭은 브라우저가 화면을 다시 그리지 않아 디스코드 화면 공유에서 멈춰 보임.
+  // 미니 창은 항상 위에 떠 있는 별도 창이라 계속 그려지고, 그 창을 공유하면 됨.
+  const PIP_CSS = `
+    :root{ --accent:#5cc4bd; --g1:#7fe3cf; --g2:#3f6fc4; }
+    body[data-mode="short"]{ --accent:#ebbd68; --g1:#f6dc8a; --g2:#e0a04a; }
+    body[data-mode="long"] { --accent:#e89d84; --g1:#f7c59f; --g2:#d9786a; }
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    html,body{ height:100%; }
+    body{ background:#08080a; color:#f3f3f1; overflow:hidden; display:flex; align-items:center; justify-content:center;
+      font-family:-apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; }
+    .wrap{ position:relative; width:min(94vw, 94vh); aspect-ratio:1; }
+    svg{ width:100%; height:100%; display:block; overflow:visible; }
+    .track{ fill:none; stroke:#1b1b1f; stroke-width:12; }
+    .progress{ fill:none; stroke:url(#pipGrad); stroke-width:12; stroke-linecap:round; }
+    .head{ fill:#eef6f4; }
+    .center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 18%; }
+    .label{ font-size:min(4vw,4vh); letter-spacing:.22em; color:var(--accent); font-weight:600; }
+    .time{ font-size:min(19vw,19vh); font-weight:200; font-variant-numeric:tabular-nums; line-height:1.05; }
+    .msg{ font-size:min(4.4vw,4.4vh); color:#cfcfcb; margin-top:2%; line-height:1.35; word-break:keep-all; }
+    .play{ margin-top:4%; width:min(13vw,13vh); height:min(13vw,13vh); border-radius:50%; border:none; cursor:pointer;
+      background:linear-gradient(135deg, var(--g1), var(--g2)); color:#0b0b0c; display:grid; place-items:center; }
+    .play svg{ width:45%; height:45%; }
+    body:not(:hover) .play{ opacity:.0; }   /* 공유 화면엔 버튼 숨김, 마우스 올리면 보임 */
+    .play{ transition:opacity .25s; }
+  `;
+  const PIP_HTML = `
+    <div class="wrap">
+      <svg viewBox="0 0 340 340">
+        <defs><linearGradient id="pipGrad" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="300" y2="300">
+          <stop offset="0%" style="stop-color:var(--g1)"/><stop offset="100%" style="stop-color:var(--g2)"/>
+        </linearGradient></defs>
+        <g transform="rotate(-90 170 170)">
+          <circle class="track" cx="170" cy="170" r="138"/>
+          <circle class="progress" id="pp" cx="170" cy="170" r="138"/>
+        </g>
+        <circle class="head" id="ph" r="7" cx="170" cy="32"/>
+      </svg>
+      <div class="center">
+        <div class="label" id="pl"></div>
+        <div class="time" id="pt"></div>
+        <div class="msg" id="pm"></div>
+        <button class="play" id="pb"></button>
+      </div>
+    </div>`;
+
+  function pipLoop(){
+    if (!pip) return;
+    if (running){
+      remaining = Math.max(0, endAt - Date.now());
+      render();
+      if (remaining <= 0) complete();
+    }
+    pip.requestAnimationFrame(pipLoop);
+  }
+
+  async function togglePip(){
+    if (pip){ pip.close(); return; }
+    if (!('documentPictureInPicture' in window)){
+      toast('이 브라우저는 미니 창을 지원하지 않아요.<br>크롬·엣지·웨일 최신 버전에서 사용해 주세요.');
+      return;
+    }
+    try{
+      pip = await documentPictureInPicture.requestWindow({ width: 320, height: 320 });
+    }catch(e){ toast('미니 창을 열지 못했어요.'); pip = null; return; }
+    const d = pip.document;
+    d.title = 'Pomodoro';
+    const st = d.createElement('style'); st.textContent = PIP_CSS; d.head.appendChild(st);
+    d.body.innerHTML = PIP_HTML;
+    pipEls = {
+      doc: d, ring: d.getElementById('pp'), head: d.getElementById('ph'),
+      time: d.getElementById('pt'), label: d.getElementById('pl'),
+      msg: d.getElementById('pm'), play: d.getElementById('pb')
+    };
+    pipEls.ring.style.strokeDasharray = C;
+    pipEls.play.addEventListener('click', toggle);
+    d.addEventListener('keydown', e => {
+      if (e.code === 'Space'){ e.preventDefault(); toggle(); }
+      else if (e.key === 'r' || e.key === 'R') setMode(mode);
+      else if (e.key === 's' || e.key === 'S') skip();
+    });
+    pip.addEventListener('pagehide', () => { pip = null; pipEls = null; $('pipBtn').classList.remove('on'); });
+    $('pipBtn').classList.add('on');
+    renderStatic(); render();
+    pipLoop();
+    toast('미니 창이 열렸어요. 디스코드에서는 이 미니 창(또는 전체 화면)을 공유하세요.');
+  }
+
+  let toastTimer = null;
+  function toast(html){
+    const el = $('toast'); el.innerHTML = html; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
   }
 
   // ---------- 빠른 시간 조절 ----------
@@ -701,6 +825,7 @@
   $('skip').addEventListener('click', skip);
   $('addMin').addEventListener('click', addMinute);
   $('fullscreen').addEventListener('click', fullscreen);
+  $('pipBtn').addEventListener('click', togglePip);
 
   taskEl.value = store.get('pomo.task', '');
   taskEl.addEventListener('input', () => store.set('pomo.task', taskEl.value));
@@ -715,6 +840,7 @@
     else if (e.key === 'r' || e.key === 'R') setMode(mode);
     else if (e.key === 's' || e.key === 'S') skip();
     else if (e.key === 'f' || e.key === 'F') fullscreen();
+    else if (e.key === 'p' || e.key === 'P') togglePip();
     else if (e.key === '+' || e.key === '=') addMinute();
     else if (e.key === 'ArrowUp' && !running){ e.preventDefault(); applyDuration(S[mode] + 1); }
     else if (e.key === 'ArrowDown' && !running){ e.preventDefault(); applyDuration(S[mode] - 1); }
