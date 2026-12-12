@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pomodoro</title>
+<style>
+  :root{
+    --bg:#08080a; --panel:#131316; --panel2:#1a1a1e; --line:#26262b;
+    --text:#f3f3f1; --muted:#85858c; --dim:#3a3a40;
+    /* 집중: 청록 → 청남 */
+    --accent:#5cc4bd; --g1:#7fe3cf; --g2:#3f6fc4;
+  }
+  /* 짧은 휴식: 연노랑 → 호박색 */
+  body[data-mode="short"]{ --accent:#ebbd68; --g1:#f6dc8a; --g2:#e0a04a; }
+  /* 긴 휴식: 살구 → 코랄 */
+  body[data-mode="long"] { --accent:#e89d84; --g1:#f7c59f; --g2:#d9786a; }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  /* 모드 색으로 은은하게 번지는 배경광 */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+    background:radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 9%, transparent) 0%, transparent 55%);
+    transition:background .8s;
+  }
+  body.flash::after{
+    content:""; position:fixed; inset:0; pointer-events:none;
+    background:var(--accent); animation:flash 1.4s ease-out forwards;
+  }
+  @keyframes flash{ 0%{opacity:.16} 100%{opacity:0} }
+
+  button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
+  input,textarea{ font:inherit; color:inherit; }
+
+  /* 상단 */
+  header{ width:100%; max-width:560px; padding:28px 20px 0; display:flex; justify-content:center; }
+  .tabs{ display:flex; gap:4px; padding:4px; background:var(--panel); border:1px solid var(--line); border-radius:999px; }
+  .tab{ padding:9px 18px; border-radius:999px; font-size:14px; color:var(--muted); transition:all .25s; }
+  .tab:hover{ color:var(--text); }
+  .tab.active{ background:linear-gradient(135deg, var(--g1), var(--g2)); color:#0b0b0c; font-weight:600; }
+
+  main{ flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; gap:26px; }
+
+  /* 원형 게이지 */
+  .ring-wrap{ position:relative; width:min(82vw, 420px); aspect-ratio:1; }
+  .ring-wrap svg{ width:100%; height:100%; display:block; overflow:visible; }
+  .track{ fill:none; stroke:#1b1b1f; stroke-width:10; }
+  .progress{
+    fill:none; stroke:url(#ringGrad); stroke-width:10; stroke-linecap:round;
+    filter:drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 35%, transparent));
+  }
+  .ring-grad stop{ transition:stop-color .8s; }
+  .head{ fill:#eef6f4; filter:drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 60%, transparent)); transition:opacity .3s; }
+  .tick{ stroke:var(--dim); stroke-width:2; stroke-linecap:round; transition:stroke .4s; }
+  .tick.major{ stroke-width:3; }
+  .tick.on{ stroke:color-mix(in srgb, var(--accent) 45%, #4a4a50); }
+  .ring-wrap.warn .progress{ animation:pulse 1s ease-in-out infinite; }
+  @keyframes pulse{ 50%{ opacity:.6; } }
+
+  .center{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:0 16%;
+  }
+  .mode-label{ font-size:13px; letter-spacing:.25em; color:var(--accent); font-weight:600; margin-bottom:6px; }
+  .time{
+    font-size:clamp(56px, 17vw, 92px); font-weight:200; letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums; line-height:1; cursor:default;
+  }
+  .status{ font-size:13px; color:var(--muted); margin-top:10px; min-height:18px; }
+  .msg-row{ display:flex; align-items:center; gap:6px; margin-top:14px; max-width:100%; }
+  .msg{
+    font-size:15px; color:#d8d8d4; line-height:1.45; padding:4px 8px; border-radius:8px;
+    outline:none; cursor:text; border:1px dashed transparent; transition:border-color .2s, background .2s;
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .msg:hover{ border-color:var(--line); }
+  .msg:focus{ border-color:var(--accent); background:var(--panel); }
+  .mini{ width:26px; height:26px; flex:none; border-radius:50%; color:var(--muted); display:grid; place-items:center; }
+  .mini:hover{ color:var(--text); background:var(--panel2); }
+  .mini svg{ width:14px; height:14px; }
+
+  /* 빠른 시간 조절 */
+  .ring-wrap.editable{ cursor:grab; }
+  .ring-wrap.dragging{ cursor:grabbing; }
+  .ring-wrap.editable .time{ cursor:pointer; }
+  .ring-wrap.editable .time:hover{ color:var(--accent); }
+  .time-input{
+    width:3.2ch; background:transparent; border:none; border-bottom:2px solid var(--accent); outline:none;
+    font-size:clamp(56px, 17vw, 92px); font-weight:200; text-align:center; font-variant-numeric:tabular-nums;
+    -moz-appearance:textfield; line-height:1;
+  }
+  .time-input::-webkit-inner-spin-button, .time-input::-webkit-outer-spin-button{ -webkit-appearance:none; margin:0; }
+  .presets{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; transition:opacity .3s; }
+  .presets.locked{ opacity:.3; pointer-events:none; }
+  .chip{
+    min-width:52px; padding:7px 12px; border-radius:999px; font-size:13px; color:var(--muted);
+    background:var(--panel); border:1px solid var(--line); transition:all .2s; font-variant-numeric:tabular-nums;
+  }
+  .chip:hover{ color:var(--text); border-color:#3a3a40; }
+  .chip.active{ color:#0b0b0c; border-color:transparent; background:linear-gradient(135deg, var(--g1), var(--g2)); font-weight:600; }
+  .adj-hint{ font-size:12px; color:#55555b; margin-top:-14px; text-align:center; min-height:16px; }
+
+  /* 세트 진행 점 */
+  .dots{ display:flex; gap:10px; }
+  .dot{ width:9px; height:9px; border-radius:50%; background:var(--dim); transition:background .3s, box-shadow .3s; }
+  .dot.on{ background:var(--accent); box-shadow:0 0 8px var(--accent); }
+
+  /* 컨트롤 */
+  .controls{ display:flex; align-items:center; gap:22px; }
+  .ctrl{ width:52px; height:52px; border-radius:50%; border:1px solid var(--line); background:var(--panel); display:grid; place-items:center; color:var(--muted); transition:all .2s; }
+  .ctrl:hover{ color:var(--text); border-color:#3a3a40; }
+  .ctrl svg{ width:20px; height:20px; }
+  .play{
+    width:78px; height:78px; border:none; background:linear-gradient(135deg, var(--g1), var(--g2)); color:#0b0b0c;
+    box-shadow:0 0 24px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .play:hover{ color:#0b0b0c; transform:scale(1.04); }
+  .play svg{ width:28px; height:28px; }
+  .plus{ font-size:13px; font-weight:600; }
+
+  .task{
+    width:min(90vw, 380px); background:transparent; border:none; border-bottom:1px solid var(--line);
+    text-align:center; padding:10px 4px; font-size:15px; outline:none; transition:border-color .2s;
+  }
+  .task::placeholder{ color:#55555b; }
+  .task:focus{ border-color:var(--accent); }
+
+  footer{
+    width:100%; max-width:560px; padding:0 20px 24px; display:flex; justify-content:space-between; align-items:center;
+    color:var(--muted); font-size:13px;
+  }
+  .stats b{ color:var(--text); font-weight:600; }
+  .icons{ display:flex; gap:6px; }
+  .icon-btn{ width:38px; height:38px; border-radius:10px; display:grid; place-items:center; color:var(--muted); }
+  .icon-btn:hover{ background:var(--panel); color:var(--text); }
+  .icon-btn svg{ width:18px; height:18px; }
+
+  /* 설정 모달 */
+  .overlay{ position:fixed; inset:0; background:rgba(0,0,0,.65); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:16px; z-index:10; }
+  .overlay.open{ display:flex; }
+  .modal{ width:100%; max-width:520px; max-height:90vh; overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px; }
+  .modal h2{ font-size:18px; font-weight:600; margin-bottom:18px; }
+  .sec{ margin-bottom:22px; }
+  .sec h3{ font-size:12px; letter-spacing:.12em; color:var(--muted); font-weight:600; margin-bottom:10px; }
+  .grid4{ display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+  .field label{ display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
+  .field input[type=number]{ width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:15px; outline:none; }
+  .field input:focus, textarea:focus{ border-color:var(--accent); }
+  .row{ display:flex; justify-content:space-between; align-items:center; padding:9px 0; font-size:14px; border-bottom:1px solid #1e1e22; }
+  .row:last-child{ border-bottom:none; }
+  .switch{ position:relative; width:40px; height:22px; flex:none; }
+  .switch input{ opacity:0; width:0; height:0; }
+  .switch span{ position:absolute; inset:0; background:var(--dim); border-radius:999px; transition:.2s; cursor:pointer; }
+  .switch span::after{ content:""; position:absolute; left:3px; top:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:.2s; }
+  .switch input:checked + span{ background:var(--accent); }
+  .switch input:checked + span::after{ transform:translateX(18px); }
+  input[type=range]{ accent-color:var(--accent); width:140px; }
+  .msg-edit label{ display:flex; align-items:center; gap:8px; font-size:13px; margin:12px 0 6px; }
+  .msg-edit label i{ width:8px; height:8px; border-radius:50%; display:inline-block; }
+  textarea{ width:100%; min-height:84px; resize:vertical; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:14px; line-height:1.5; outline:none; }
+  .hint{ font-size:12px; color:var(--muted); line-height:1.6; margin-top:8px; }
+  .hint code{ background:var(--panel2); padding:1px 5px; border-radius:4px; color:var(--text); }
+  .actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:6px; }
+  .btn{ padding:10px 16px; border-radius:10px; font-size:14px; border:1px solid var(--line); }
+  .btn:hover{ background:var(--panel2); }
+  .btn.primary{ background:linear-gradient(135deg, var(--g1), var(--g2)); color:#0b0b0c; border-color:transparent; font-weight:600; }
+  .btn.ghost{ margin-right:auto; color:var(--muted); }
+
+  .keys{ font-size:12px; color:#55555b; text-align:center; }
+  .keys kbd{ border:1px solid var(--line); border-radius:4px; padding:1px 5px; font-family:inherit; color:var(--muted); }
+
+  @media (max-width:420px){
+    .grid4{ grid-template-columns:repeat(2, 1fr); }
+    .controls{ gap:16px; }
+    .keys{ display:none; }
+  }
+</style>
+</head>
+<body data-mode="focus">
+
+<header>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-mode="focus">집중</button>
+    <button class="tab" data-mode="short">짧은 휴식</button>
+    <button class="tab" data-mode="long">긴 휴식</button>
+  </nav>
+</header>
+
+<main>
+  <div class="ring-wrap" id="ringWrap">
+    <svg viewBox="0 0 340 340" aria-hidden="true">
+      <defs>
+        <linearGradient id="ringGrad" class="ring-grad" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="300" y2="300">
+          <stop offset="0%"   style="stop-color:var(--g1)"/>
+          <stop offset="100%" style="stop-color:var(--g2)"/>
+        </linearGradient>
+      </defs>
+      <g id="ticks"></g>
+      <g transform="rotate(-90 170 170)">
+        <circle class="track" cx="170" cy="170" r="138"/>
+        <circle class="progress" id="progress" cx="170" cy="170" r="138"/>
+      </g>
+      <circle class="head" id="head" r="6" cx="170" cy="32"/>
+    </svg>
+    <div class="center">
+      <div class="mode-label" id="modeLabel">FOCUS</div>
+      <div class="time" id="time">25:00</div>
+      <div class="status" id="status">준비</div>
+      <div class="msg-row">
+        <div class="msg" id="msg" contenteditable="true" spellcheck="false" title="클릭해서 멘트 수정"></div>
+        <button class="mini" id="shuffle" title="다른 멘트">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="presets" id="presets"></div>
+  <div class="adj-hint" id="adjHint">링을 드래그하거나 시간을 클릭해서 바로 바꿀 수 있어요</div>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="controls">
+    <button class="ctrl" id="reset" title="초기화 (R)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <button class="ctrl play" id="play" title="시작/일시정지 (Space)"></button>
+    <button class="ctrl" id="skip" title="다음 단계로 (S)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5.5v13a1 1 0 0 0 1.5.86L16 13v5.5a1 1 0 0 0 2 0v-13a1 1 0 0 0-2 0V11L6.5 4.64A1 1 0 0 0 5 5.5z"/></svg>
+    </button>
+    <button class="ctrl plus" id="addMin" title="5분 추가 (+)">+5</button>
+  </div>
+
+  <input class="task" id="task" placeholder="지금 할 일을 적어보세요" maxlength="60">
+
+  <div class="keys"><kbd>Space</kbd> 시작/정지 · <kbd>R</kbd> 초기화 · <kbd>S</kbd> 건너뛰기 · <kbd>+</kbd> 5분 추가 · <kbd>↑</kbd><kbd>↓</kbd> 시간 조절 · <kbd>F</kbd> 전체화면</div>
+</main>
+
+<footer>
+  <div class="stats">오늘 완료 <b id="statPomo">0</b>회 · 집중 <b id="statMin">0</b>분</div>
+  <div class="icons">
+    <button class="icon-btn" id="fullscreen" title="전체화면 (F)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <button class="icon-btn" id="openSettings" title="설정">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+</footer>
+
+<!-- 설정 -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-label="설정">
+    <h2>설정</h2>
+
+    <div class="sec">
+      <h3>시간 (분)</h3>
+      <div class="grid4">
+        <div class="field"><label>집중</label><input type="number" id="s-focus" min="1" max="180"></div>
+        <div class="field"><label>짧은 휴식</label><input type="number" id="s-short" min="1" max="60"></div>
+        <div class="field"><label>긴 휴식</label><input type="number" id="s-long" min="1" max="120"></div>
+        <div class="field"><label>긴 휴식 간격</label><input type="number" id="s-interval" min="1" max="12"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>동작</h3>
+      <div class="row">집중 끝나면 휴식 자동 시작 <label class="switch"><input type="checkbox" id="s-autoBreak"><span></span></label></div>
+      <div class="row">휴식 끝나면 집중 자동 시작 <label class="switch"><input type="checkbox" id="s-autoFocus"><span></span></label></div>
+      <div class="row">종료 알림음 <label class="switch"><input type="checkbox" id="s-sound"><span></span></label></div>
+      <div class="row">알림음 크기 <input type="range" id="s-volume" min="0" max="1" step="0.05"></div>
+      <div class="row">브라우저 알림 (다른 탭에 있을 때) <label class="switch"><input type="checkbox" id="s-notify"><span></span></label></div>
+    </div>
+
+    <div class="sec msg-edit">
+      <h3>멘트 (한 줄에 하나씩 · 무작위로 표시)</h3>
+      <label><i style="background:linear-gradient(135deg,#7fe3cf,#3f6fc4)"></i>집중</label>
+      <textarea id="m-focus"></textarea>
+      <label><i style="background:linear-gradient(135deg,#f6dc8a,#e0a04a)"></i>짧은 휴식</label>
+      <textarea id="m-short"></textarea>
+      <label><i style="background:linear-gradient(135deg,#f7c59f,#d9786a)"></i>긴 휴식</label>
+      <textarea id="m-long"></textarea>
+      <p class="hint">
+        <code>{task}</code> 지금 할 일 · <code>{count}</code> 오늘 완료 횟수 · <code>{next}</code> 긴 휴식까지 남은 회차<br>
+        화면의 멘트를 직접 클릭해서 바로 고칠 수도 있어요.
+      </p>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" id="resetDefaults">기본값으로</button>
+      <button class="btn" id="cancel">취소</button>
+      <button class="btn primary" id="save">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---------- 기본값 & 저장소 ----------
+  const DEFAULTS = {
+    focus: 25, short: 5, long: 20, interval: 4,
+    autoBreak: true, autoFocus: false,
+    sound: true, volume: 0.6, notify: false,
+    msgs: {
+      focus: ["한 번에 하나만. 지금은 이것만.", "{task}, 지금 끝내자.", "폰은 뒤집어 두고, 집중!", "25분만 버티면 쉰다."],
+      short: ["잠깐 일어나서 스트레칭.", "물 한 잔 마시고 오기.", "눈 감고 깊게 세 번 숨쉬기."],
+      long:  ["수고했어요. 제대로 쉬어요.", "오늘 {count}회 완료! 잠시 충전.", "산책하고 와도 좋아요."]
+    }
+  };
+  const store = {
+    get(k, fb){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } },
+    set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const today = () => new Date().toLocaleDateString('sv'); // YYYY-MM-DD
+
+  let S = Object.assign(clone(DEFAULTS), store.get('pomo.settings', {}));
+  S.msgs = Object.assign(clone(DEFAULTS.msgs), S.msgs || {});
+  let stats = store.get('pomo.stats', null);
+  if (!stats || stats.date !== today()) stats = { date: today(), pomos: 0, focusMin: 0 };
+
+  const LABEL = { focus: "집중", short: "짧은 휴식", long: "긴 휴식" };
+  const EN    = { focus: "FOCUS", short: "SHORT BREAK", long: "LONG BREAK" };
+
+  // ---------- 상태 ----------
+  let mode = 'focus', total = 0, remaining = 0, running = false, endAt = 0;
+  let cycle = store.get('pomo.cycle', 0);   // 현재 세트에서 완료한 집중 횟수 누계
+  let msgIdx = 0, rafId = null, lastLit = -1;
+  let dragFrac = null;
+  const PRESETS = { focus: [25, 30, 50, 60, 90], short: [5, 10, 15], long: [20, 30] };
+
+  // ---------- 요소 ----------
+  const $ = id => document.getElementById(id);
+  const progress = $('progress'), head = $('head'), ringWrap = $('ringWrap');
+  const timeEl = $('time'), statusEl = $('status'), msgEl = $('msg'), modeLabel = $('modeLabel');
+  const playBtn = $('play'), dotsEl = $('dots'), taskEl = $('task');
+  const R = 138, C = 2 * Math.PI * R;
+  progress.style.strokeDasharray = C;
+
+  // 눈금 60개
+  const ticksG = $('ticks'); const ticks = [];
+  for (let i = 0; i < 60; i++){
+    const a = i / 60 * 2 * Math.PI, major = i % 5 === 0;
+    const r1 = major ? 152 : 155, r2 = 162;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', 170 + r1 * Math.sin(a)); l.setAttribute('y1', 170 - r1 * Math.cos(a));
+    l.setAttribute('x2', 170 + r2 * Math.sin(a)); l.setAttribute('y2', 170 - r2 * Math.cos(a));
+    l.setAttribute('class', 'tick' + (major ? ' major' : ''));
+    ticksG.appendChild(l); ticks.push(l);
+  }
+
+  const ICON_PLAY  = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>';
+
+  // ---------- 멘트 ----------
+  function fillTemplate(t){
+    const interval = Math.max(1, S.interval);
+    const left = interval - (cycle % interval);
+    return t.replace(/\{task\}/g, taskEl.value.trim() || '지금 할 일')
+            .replace(/\{count\}/g, stats.pomos)
+            .replace(/\{next\}/g, left);
+  }
+  function pickMessage(random = true){
+    const list = S.msgs[mode].filter(s => s.trim());
+    if (!list.length){ msgEl.textContent = ''; return; }
+    if (random && list.length > 1){
+      let n; do { n = Math.floor(Math.random() * list.length); } while (n === msgIdx);
+      msgIdx = n;
+    } else msgIdx = Math.min(msgIdx, list.length - 1);
+    msgEl.textContent = fillTemplate(list[msgIdx]);
+  }
+  // 화면에서 직접 수정 → 현재 멘트를 교체해서 저장
+  msgEl.addEventListener('focus', () => {
+    const list = S.msgs[mode];
+    if (list[msgIdx] !== undefined) msgEl.textContent = list[msgIdx]; // 템플릿 원문 보여주기
+  });
+  msgEl.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); msgEl.blur(); } if (e.key === 'Escape'){ msgEl.blur(); } });
+  msgEl.addEventListener('blur', () => {
+    const t = msgEl.textContent.trim();
+    if (t){
+      if (S.msgs[mode].length === 0) { S.msgs[mode].push(t); msgIdx = 0; }
+      else S.msgs[mode][msgIdx] = t;
+      store.set('pomo.settings', S);
+    }
+    pickMessage(false);
+  });
+  $('shuffle').addEventListener('click', () => pickMessage(true));
+
+  // ---------- 렌더 ----------
+  const fmt = ms => { const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+
+  function render(){
+    const frac = dragFrac !== null ? dragFrac : (total ? Math.max(0, Math.min(1, remaining / total)) : 0);
+    progress.style.strokeDashoffset = C * (1 - frac);
+    const a = frac * 2 * Math.PI;
+    head.setAttribute('cx', 170 + R * Math.sin(a));
+    head.setAttribute('cy', 170 - R * Math.cos(a));
+    head.style.opacity = frac > 0.002 ? 1 : 0;
+
+    const lit = Math.ceil(frac * 60);
+    if (lit !== lastLit){ ticks.forEach((t, i) => t.classList.toggle('on', i < lit)); lastLit = lit; }
+
+    const t = fmt(remaining);
+    if (timeEl.textContent !== t) timeEl.textContent = t;
+    document.title = `${t} · ${LABEL[mode]}`;
+    ringWrap.classList.toggle('warn', running && remaining <= 60000 && remaining > 0);
+  }
+
+  function renderStatic(){
+    document.body.dataset.mode = mode;
+    modeLabel.textContent = EN[mode];
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    playBtn.innerHTML = running ? ICON_PAUSE : ICON_PLAY;
+    if (running){
+      const end = new Date(endAt);
+      statusEl.textContent = `${String(end.getHours()).padStart(2,'0')}:${String(end.getMinutes()).padStart(2,'0')}에 끝나요`;
+    } else statusEl.textContent = remaining < total ? '일시정지' : '준비';
+
+    const interval = Math.max(1, S.interval);
+    const filled = mode === 'long' ? interval : cycle % interval;
+    dotsEl.innerHTML = '';
+    for (let i = 0; i < interval; i++){
+      const d = document.createElement('div'); d.className = 'dot' + (i < filled ? ' on' : ''); dotsEl.appendChild(d);
+    }
+    // 프리셋 칩
+    const presetsEl = $('presets');
+    presetsEl.innerHTML = '';
+    PRESETS[mode].forEach(m => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (S[mode] === m ? ' active' : '');
+      b.textContent = m + '분';
+      b.addEventListener('click', () => applyDuration(m));
+      presetsEl.appendChild(b);
+    });
+    if (!PRESETS[mode].includes(S[mode])){
+      const b = document.createElement('button');
+      b.className = 'chip active'; b.textContent = S[mode] + '분';
+      presetsEl.appendChild(b);
+    }
+    presetsEl.classList.toggle('locked', running);
+    ringWrap.classList.toggle('editable', !running);
+    $('adjHint').textContent = running ? '' : '링을 드래그하거나 시간을 클릭해서 바로 바꿀 수 있어요';
+
+    $('statPomo').textContent = stats.pomos;
+    $('statMin').textContent = stats.focusMin;
+  }
+
+  // ---------- 타이머 ----------
+  function loop(){
+    if (!running) return;
+    remaining = Math.max(0, endAt - Date.now());
+    render();
+    if (remaining <= 0) return complete();
+    rafId = requestAnimationFrame(loop);
+  }
+  // 백그라운드 탭에서도 종료 감지 (rAF는 백그라운드에서 멈춤)
+  setInterval(() => {
+    if (!running) return;
+    remaining = Math.max(0, endAt - Date.now());
+    if (document.hidden) render();
+    if (remaining <= 0) complete();
+  }, 500);
+
+  function start(){
+    if (running || remaining <= 0) return;
+    ensureAudio();
+    running = true; endAt = Date.now() + remaining;
+    renderStatic(); cancelAnimationFrame(rafId); loop();
+  }
+  function pause(){
+    if (!running) return;
+    remaining = Math.max(0, endAt - Date.now());
+    running = false; cancelAnimationFrame(rafId);
+    renderStatic(); render();
+  }
+  const toggle = () => running ? pause() : start();
+
+  function setMode(m, autoStart = false){
+    cancelAnimationFrame(rafId);
+    mode = m; running = false;
+    total = remaining = S[m] * 60000;
+    lastLit = -1;
+    pickMessage(true); renderStatic(); render();
+    if (autoStart) start();
+  }
+  function nextMode(){
+    if (mode === 'focus') return (cycle % Math.max(1, S.interval) === 0 && cycle > 0) ? 'long' : 'short';
+    return 'focus';
+  }
+
+  function complete(){
+    if (!running) return;
+    running = false; cancelAnimationFrame(rafId); remaining = 0; render();
+    const finished = mode;
+    if (finished === 'focus'){
+      cycle++; stats.pomos++; stats.focusMin += S.focus;
+      store.set('pomo.stats', stats); store.set('pomo.cycle', cycle);
+    }
+    chime(); flash();
+    const nm = nextMode();
+    notify(finished === 'focus' ? '집중 끝! 🎉' : '휴식 끝!', finished === 'focus' ? `${LABEL[nm]} 시간이에요.` : '다시 집중해 볼까요?');
+    setMode(nm, finished === 'focus' ? S.autoBreak : S.autoFocus);
+  }
+
+  function skip(){
+    // 건너뛰기는 기록에 넣지 않음
+    if (mode === 'focus') setMode('short');
+    else setMode('focus');
+  }
+  function addMinute(){
+    const ADD = 5 * 60000;
+    total += ADD;
+    if (running) endAt += ADD; else remaining += ADD;
+    if (!running) render(); renderStatic();
+  }
+
+  // ---------- 빠른 시간 조절 ----------
+  function applyDuration(min, persist = true){
+    if (running) return;
+    min = Math.max(1, Math.min(180, Math.round(min)));
+    S[mode] = min;
+    if (persist) store.set('pomo.settings', S);
+    total = remaining = min * 60000; lastLit = -1;
+    renderStatic(); render();
+  }
+
+  // 링 드래그: 시계 방향 한 바퀴 = 60분 (키친 타이머처럼)
+  let dragMin = null;
+  function pointToMin(e){
+    const r = ringWrap.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+    const dist = Math.hypot(x, y) / (r.width / 2) * 170;
+    let a = Math.atan2(x, -y); if (a < 0) a += 2 * Math.PI;
+    let m = Math.round(a / (2 * Math.PI) * 60);
+    // 12시 지점을 넘어갈 때 0↔60이 튀지 않게
+    if (dragMin !== null){
+      if (dragMin >= 45 && m <= 15) m = 60;
+      else if (dragMin <= 15 && m >= 45) m = 1;
+    }
+    return { dist, min: Math.max(1, Math.min(60, m || 60)) };
+  }
+  ringWrap.addEventListener('pointerdown', e => {
+    if (running || e.target.closest('.msg-row') || e.target.closest('.time-input')) return;
+    const { dist, min } = pointToMin(e);
+    if (dist < 112 || dist > 178) return;          // 링 근처만 드래그 영역
+    e.preventDefault();
+    ringWrap.setPointerCapture(e.pointerId);
+    ringWrap.classList.add('dragging');
+    dragMin = min; dragFrac = min / 60;
+    applyDuration(min, false);
+  });
+  ringWrap.addEventListener('pointermove', e => {
+    if (dragMin === null) return;
+    const { min } = pointToMin(e);
+    if (min === dragMin) return;
+    dragMin = min; dragFrac = min / 60;
+    applyDuration(min, false);
+  });
+  const endDrag = () => {
+    if (dragMin === null) return;
+    dragMin = null; dragFrac = null;
+    ringWrap.classList.remove('dragging');
+    store.set('pomo.settings', S);
+    render();
+  };
+  ringWrap.addEventListener('pointerup', endDrag);
+  ringWrap.addEventListener('pointercancel', endDrag);
+
+  // 휠로 1분씩
+  ringWrap.addEventListener('wheel', e => {
+    if (running) return;
+    e.preventDefault();
+    applyDuration(S[mode] + (e.deltaY < 0 ? 1 : -1));
+  }, { passive: false });
+
+  // 시간 클릭 → 분 직접 입력
+  timeEl.addEventListener('click', () => {
+    if (running || timeEl.querySelector('input')) return;
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.min = 1; inp.max = 180; inp.value = S[mode];
+    inp.className = 'time-input';
+    timeEl.textContent = ''; timeEl.appendChild(inp);
+    inp.focus(); inp.select();
+    let done = false;
+    const commit = ok => {
+      if (done) return; done = true;
+      const v = parseInt(inp.value, 10);
+      timeEl.textContent = '';
+      if (ok && !isNaN(v)) applyDuration(v); else render();
+    };
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') commit(true);
+      if (e.key === 'Escape') commit(false);
+      e.stopPropagation();
+    });
+    inp.addEventListener('blur', () => commit(true));
+  });
+
+  // ---------- 소리 / 알림 / 효과 ----------
+  let actx = null;
+  function ensureAudio(){
+    try{
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+    }catch(e){}
+  }
+  function chime(){
+    if (!S.sound || !actx) return;
+    const notes = [880, 1108.73, 1318.51];
+    [0, 0.9].forEach(offset => notes.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      const t = actx.currentTime + offset + i * 0.16;
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(Math.max(0.0001, S.volume * 0.35), t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 1.2);
+    }));
+  }
+  function notify(title, body){
+    if (!S.notify || !('Notification' in window) || Notification.permission !== 'granted') return;
+    try{ new Notification(title, { body }); }catch(e){}
+  }
+  function flash(){
+    document.body.classList.remove('flash'); void document.body.offsetWidth;
+    document.body.classList.add('flash');
+    setTimeout(() => document.body.classList.remove('flash'), 1500);
+  }
+  function fullscreen(){
+    try{
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }catch(e){}
+  }
+
+  // ---------- 설정 모달 ----------
+  const overlay = $('overlay');
+  const NUMS = ['focus', 'short', 'long', 'interval'];
+  const BOOLS = ['autoBreak', 'autoFocus', 'sound', 'notify'];
+  function fillForm(src){
+    NUMS.forEach(k => $('s-' + k).value = src[k]);
+    BOOLS.forEach(k => $('s-' + k).checked = !!src[k]);
+    $('s-volume').value = src.volume;
+    ['focus', 'short', 'long'].forEach(k => $('m-' + k).value = src.msgs[k].join('\n'));
+  }
+  function openSettings(){ fillForm(S); overlay.classList.add('open'); }
+  function closeSettings(){ overlay.classList.remove('open'); }
+
+  $('openSettings').addEventListener('click', openSettings);
+  $('cancel').addEventListener('click', closeSettings);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeSettings(); });
+  $('resetDefaults').addEventListener('click', () => fillForm(DEFAULTS));
+  $('s-notify').addEventListener('change', e => {
+    if (e.target.checked && 'Notification' in window && Notification.permission !== 'granted'){
+      Notification.requestPermission().then(p => { if (p !== 'granted') e.target.checked = false; });
+    }
+  });
+  $('save').addEventListener('click', () => {
+    const old = { focus: S.focus, short: S.short, long: S.long };
+    NUMS.forEach(k => {
+      const v = parseInt($('s-' + k).value, 10);
+      if (!isNaN(v) && v > 0) S[k] = Math.min(v, k === 'interval' ? 12 : 180);
+    });
+    BOOLS.forEach(k => S[k] = $('s-' + k).checked);
+    S.volume = parseFloat($('s-volume').value);
+    ['focus', 'short', 'long'].forEach(k => {
+      S.msgs[k] = $('m-' + k).value.split('\n').map(s => s.trim()).filter(Boolean);
+    });
+    store.set('pomo.settings', S);
+    closeSettings();
+    // 멈춰 있고 해당 모드 시간이 바뀌었으면 새 시간으로 반영
+    if (!running && old[mode] !== S[mode]) setMode(mode);
+    else { pickMessage(true); renderStatic(); }
+  });
+
+  // ---------- 이벤트 ----------
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  playBtn.addEventListener('click', toggle);
+  $('reset').addEventListener('click', () => setMode(mode));
+  $('skip').addEventListener('click', skip);
+  $('addMin').addEventListener('click', addMinute);
+  $('fullscreen').addEventListener('click', fullscreen);
+
+  taskEl.value = store.get('pomo.task', '');
+  taskEl.addEventListener('input', () => store.set('pomo.task', taskEl.value));
+  taskEl.addEventListener('change', () => pickMessage(false));
+  taskEl.addEventListener('keydown', e => { if (e.key === 'Enter') taskEl.blur(); });
+
+  document.addEventListener('keydown', e => {
+    const tag = e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return;
+    if (overlay.classList.contains('open')){ if (e.key === 'Escape') closeSettings(); return; }
+    if (e.code === 'Space'){ e.preventDefault(); toggle(); }
+    else if (e.key === 'r' || e.key === 'R') setMode(mode);
+    else if (e.key === 's' || e.key === 'S') skip();
+    else if (e.key === 'f' || e.key === 'F') fullscreen();
+    else if (e.key === '+' || e.key === '=') addMinute();
+    else if (e.key === 'ArrowUp' && !running){ e.preventDefault(); applyDuration(S[mode] + 1); }
+    else if (e.key === 'ArrowDown' && !running){ e.preventDefault(); applyDuration(S[mode] - 1); }
+  });
+
+  // 자정이 지나면 오늘 기록 초기화
+  setInterval(() => {
+    if (stats.date !== today()){ stats = { date: today(), pomos: 0, focusMin: 0 }; store.set('pomo.stats', stats); renderStatic(); }
+  }, 60000);
+
+  setMode('focus');
+})();
+</script>
+</body>
+</html>
